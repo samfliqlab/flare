@@ -1,0 +1,40 @@
+{
+ "_note": "Prototype tuning. Numbers follow docs/prototype-script-v1.md (Prototype numbers) and docs/core-loop.md.",
+ "wallet": { "gems": 150, "coins": 500 },
+ "prices": { "chest": 100, "tenPull": 1000, "reroll": 50, "roll": 100 },
+ "odds": { "common": 0.92, "rare": 0.07, "legendary": 0.01 },
+ "pity": { "softFrom": 60, "hard": 70, "softStep": 0.09 },
+ "testLegendaryOnPull": 3,
+ "charges": { "common": 50, "rare": 8, "legendary": 8, "dupCommon": 10, "dupRare": 3, "seasonCommon": 3, "seasonRare": 1 },
+ "score": { "tasteMax": 30, "settingMax": 30, "boost": { "common": 0.05, "rare": 0.15, "legendary": 0.3 }, "boostCap": 1.5 },
+ "results": {
+  "HIGH": { "min": 45, "gems": 3, "coins": 95, "stab": 1 },
+  "PASS": { "min": 25, "gems": 3, "coins": 65, "stab": 0 },
+  "FAIL": { "min": 0, "gems": 0, "coins": 20, "stab": -2.5 }
+ },
+ "powerUpChem": { "1": 4, "2": 6, "3": 9 },
+ "seasonGate": 200,
+ "stability": { "start": 100, "afterSplit": 50, "crashRestoreTo": 20 },
+ "coinsPerGem": 100,
+ "basicSwapCoins": 5,
+ "live": {
+  "proxyUrl": "https://flare-live.sam-712.workers.dev",
+  "revealTimeoutMs": 30000,
+  "lineTimeoutMs": 9000
+ },
+ "store": {
+  "gemPacks": [
+   { "id": "gems_50", "gems": 50, "price": "$1.99" },
+   { "id": "gems_140", "gems": 140, "price": "$4.99" },
+   { "id": "gems_300", "gems": 300, "price": "$9.99", "tag": "Popular" },
+   { "id": "gems_650", "gems": 650, "price": "$19.99" },
+   { "id": "gems_1800", "gems": 1800, "price": "$49.99" },
+   { "id": "gems_4700", "gems": 4700, "price": "$99.99", "tag": "Best value" }
+  ],
+  "starter": { "id": "starter", "gems": 250, "coins": 1500, "price": "$3.99", "title": "Storm Starter Pack", "desc": "250 gems, 1,500 coins. Once only." },
+  "coinPacks": [
+   { "id": "coins_1000", "coins": 1000, "price": "$0.99" },
+   { "id": "coins_6000", "coins": 6000, "price": "$4.99" }
+  ]
+ }
+}

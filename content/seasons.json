@@ -1,0 +1,24 @@
+{
+ "_note": "Season 1 per timeline. Only episode 1 is playable in the prototype; the rest show as locked ('Episode coming soon').",
+ "DANIEL": { "title": "Season 1: Almost", "tagline": "Five years of almost. College, snow, and bad timing.", "episodes": [
+  { "id": "D01", "title": "The Winter Formal" },
+  { "id": "D02", "title": "Study Group of Two" },
+  { "id": "D03", "title": "Spring Break, Separately" },
+  { "id": "D04", "title": "The Other Plus-One" },
+  { "id": "D05", "title": "Snow Day" }
+ ]},
+ "THEO": { "title": "Season 1: Wet Paint", "tagline": "Your brother hunts LUMEN. You know who he is.", "episodes": [
+  { "id": "T01", "title": "Wet Paint" },
+  { "id": "T02", "title": "Red Hook Run" },
+  { "id": "T03", "title": "Sunday Dinner with a Cop" },
+  { "id": "T04", "title": "The Gallery Job" },
+  { "id": "T05", "title": "Lights Out" }
+ ]},
+ "KAI": { "title": "Season 1: Not Yet", "tagline": "Your mother is alive. He knows what you are.", "episodes": [
+  { "id": "K01", "title": "The Vellistra Gala" },
+  { "id": "K02", "title": "The Observatory" },
+  { "id": "K03", "title": "Mamá's Kitchen" },
+  { "id": "K04", "title": "Between Floors" },
+  { "id": "K05", "title": "Not Yet" }
+ ]}
+}

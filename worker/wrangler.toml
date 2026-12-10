@@ -1,0 +1,16 @@
+name = "flare-live"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://samfliqlab.github.io,http://localhost:5173,http://localhost:4173"
+ASSET_HOSTS = "samfliqlab.github.io,raw.githubusercontent.com"
+IMAGE_MODEL = "bfl:flux@3-image-klein"
+TEXT_MODEL = "anthropic:claude@haiku-5.5"
+ANTHROPIC_MODEL = "claude-haiku-5-5"
+DAILY_CAP = "3000"
+
+# Secrets (never in this file):
+#   RUNWARE_API_KEY    required: wrangler secret put RUNWARE_API_KEY (or the GitHub Action, or the dashboard)
+#   ANTHROPIC_API_KEY  optional: power-up lines via Claude directly instead of Runware text

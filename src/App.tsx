@@ -1,0 +1,31 @@
+import { useGame } from './state/store';
+import { StoryScreen } from './screens/Story';
+import { Hub, TimelineScreen } from './screens/Hub';
+import { Design, MemoryBoard, Wardrobe } from './screens/Wardrobe';
+import { MemoryViewer, PullOverlay } from './screens/Pull';
+import { Confirm, Crash, Dev, EndCard, PurchaseConfirm, Store, Title } from './screens/Meta';
+import { Toasts } from './components/Bits';
+
+export default function App() {
+  const screen = useGame((s) => s.screen);
+  return (
+    <div className="frame">
+      {screen === 'title' && <Title />}
+      {screen === 'story' && <StoryScreen />}
+      {screen === 'hub' && <Hub />}
+      {screen === 'timeline' && <TimelineScreen />}
+      {screen === 'wardrobe' && <Wardrobe />}
+      {screen === 'memories' && <MemoryBoard />}
+      {screen === 'design' && <Design />}
+      {screen === 'end' && <EndCard />}
+      <PullOverlay />
+      <MemoryViewer />
+      <Store />
+      <PurchaseConfirm />
+      <Confirm />
+      <Crash />
+      <Dev />
+      <Toasts />
+    </div>
+  );
+}

@@ -1,0 +1,167 @@
+// Flare live-generation proxy (Cloudflare Worker).
+// Holds the Runware key so the game page never sees it. Two endpoints:
+//   POST /reveal  { dateId, setting, who, venue, face, items:[{name,slot,thumb}] } -> { url, prompt }
+//       Renders the player's styled look into the date venue (Flux Klein edit with references).
+//   POST /line    { guy, cat, stars, scene, options:[a,b], examples } -> { choice, reply, thought }
+//       Writes a power-up choice and his reaction in his voice.
+//   GET  /health  -> { ok, image, text }
+// Secrets: RUNWARE_API_KEY (required), ANTHROPIC_API_KEY (optional, used for /line if set).
+// Vars: ALLOWED_ORIGINS (comma list), ASSET_HOSTS (comma list of hosts allowed in image URLs),
+//       IMAGE_MODEL, TEXT_MODEL, ANTHROPIC_MODEL, DAILY_CAP.
+
+const STYLE = 'Photoreal cinematic film still, warm glowing romantic colour grade, soft bloom, gentle aurora green and violet accents in the light, 35mm film grain, shallow depth of field. No text, no captions, no logos, no watermark.';
+
+const VOICES = {
+  DANIEL: 'Daniel Chen, 20, college sophomore in this timeline. Warm, careful, chooses words because he means them. Dry, almost accidental humour. Trails off mid-sentence when something hits him ("I. Um."). Secretly in love with Alicia since freshman year.',
+  THEO: 'Theo, 24, the secret street artist LUMEN. Unhurried, imagistic, warm; reaches for sensory details and metaphors. Playful and daring at night. Every word lands. Her brother Connor, a cop, is hunting him.',
+  KAI: 'Kai Vellistra, 22, a guarded young billionaire and her childhood friend. Restrained, precise, clipped at the edges; calm on the surface, clearly not calm underneath. Slight formal elegance. Starts sentences he does not finish. Says "Not yet."',
+};
+const CATS = {
+  ALLURE: 'seductive, charged, a pull toward him',
+  POISE: 'calm, luxurious confidence that builds trust; secrets shared',
+  EASE: 'sporty, chill, playful, breaking tension with fun',
+  CHAOS: 'loud, odd, outrageous, public and wild',
+  TENDER: 'soft, vintage, vulnerable, sweet honesty',
+  EDGE: 'dark, teasing, calling him out, making him chase',
+};
+const STAR = { 1: 'small and light', 2: 'a real step forward', 3: 'huge, the boldest possible move' };
+
+// soft abuse guard (per isolate)
+const hits = new Map();
+let day = '';
+let dayCount = 0;
+
+function cors(origin, env) {
+  const allowed = (env.ALLOWED_ORIGINS || 'https://samfliqlab.github.io,http://localhost:5173,http://localhost:4173').split(',').map((s) => s.trim());
+  const ok = allowed.includes(origin);
+  return {
+    ok,
+    headers: {
+      'Access-Control-Allow-Origin': ok ? origin : allowed[0],
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Max-Age': '86400',
+      Vary: 'Origin',
+    },
+  };
+}
+const json = (obj, status, headers) => new Response(JSON.stringify(obj), { status, headers: { ...headers, 'Content-Type': 'application/json' } });
+const clip = (s, n) => String(s ?? '').replace(/[\u0000-\u001f]/g, ' ').slice(0, n);
+
+function assetOk(url, env) {
+  try {
+    const u = new URL(url);
+    const hosts = (env.ASSET_HOSTS || 'samfliqlab.github.io,raw.githubusercontent.com').split(',').map((s) => s.trim());
+    return u.protocol === 'https:' && hosts.includes(u.hostname);
+  } catch { return false; }
+}
+
+async function runware(env, task) {
+  const res = await fetch('https://api.runware.ai/v1', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.RUNWARE_API_KEY}` },
+    body: JSON.stringify([{ taskUUID: crypto.randomUUID(), ...task }]),
+  });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok || j.errors?.length) throw new Error(`Runware ${res.status}: ${JSON.stringify(j.errors ?? j).slice(0, 300)}`);
+  return j.data[0];
+}
+
+async function reveal(body, env) {
+  if (!assetOk(body.venue, env)) throw new Error('venue url not allowed');
+  const refs = [body.venue];
+  const notes = ['Image 1 is the venue: keep its place, light and mood.'];
+  if (body.face) {
+    if (!assetOk(body.face, env)) throw new Error('face url not allowed');
+    refs.push(body.face);
+    notes.push(`Image ${refs.length} is ${body.who === 'her' ? 'the young woman' : 'the young man'}: keep the same face and hair exactly.`);
+  }
+  const items = (Array.isArray(body.items) ? body.items : []).slice(0, 6).map((i) => ({ name: clip(i.name, 60), slot: clip(i.slot, 12), thumb: i.thumb }));
+  // the two biggest pieces go in as pictures; the rest are described
+  const pictured = items.filter((i) => ['dress', 'jacket', 'shirt', 'pants'].includes(i.slot) && assetOk(i.thumb, env)).slice(0, 2);
+  for (const p of pictured) { refs.push(p.thumb); notes.push(`Image ${refs.length} is the ${p.name.toLowerCase()} they wear.`); }
+  const outfit = items.map((i) => i.name.toLowerCase()).join(', ');
+  const person = !body.face ? 'A tall fashion model, face partly in shadow,' : body.who === 'her' ? 'The young woman' : 'The young man';
+  const prompt = `${STYLE}\nScene: ${clip(body.setting, 200)}. ${person} stands in the venue in a full-length shot, wearing exactly this outfit: ${outfit}. A confident, romantic moment, looking toward the camera like someone special just saw them.\n${notes.join(' ')}`;
+  const r = await runware(env, {
+    taskType: 'imageInference', model: env.IMAGE_MODEL || 'bfl:flux@3-image-klein', width: 768, height: 1376, numberResults: 1, outputFormat: 'JPG',
+    positivePrompt: prompt, inputs: { referenceImages: refs },
+  });
+  return { url: r.imageURL, prompt };
+}
+
+function linePrompt(b) {
+  const g = VOICES[b.guy];
+  const cat = CATS[b.cat];
+  if (!g || !cat) throw new Error('bad guy or category');
+  const stars = Math.max(1, Math.min(3, Number(b.stars) || 1));
+  const system = 'You write choices for a romance visual novel (soft sci-fi, warm, light soap, softcore vibe but tasteful; never explicit, never cheating). Reply with JSON only.';
+  const user = `Love interest: ${g}
+Player: Alicia, 23, warm, wry, Gen Z, sometimes says "Dios mío".
+Scene so far: ${clip(b.scene, 400)}
+The two scripted options are: A) ${clip(b.options?.[0], 160)} B) ${clip(b.options?.[1], 160)}
+Write a THIRD option, a power-up choice of type ${b.cat} (${cat}), strength ${stars} star (${STAR[stars]}). Example of this strength: ${clip(b.examples?.[0], 80)}.
+Return JSON: {"choice": "what Alicia does or says, max 14 words", "reply": "his reaction line in his voice, max 26 words", "thought": "Alicia's inner voice after, max 18 words"}`;
+  return { system, user };
+}
+
+function parseLine(text) {
+  const m = String(text).match(/\{[\s\S]*\}/);
+  if (!m) throw new Error('no json in reply');
+  const j = JSON.parse(m[0]);
+  if (!j.choice || !j.reply) throw new Error('incomplete reply');
+  return { choice: clip(j.choice, 140), reply: clip(j.reply, 220), thought: clip(j.thought, 160) };
+}
+
+async function line(body, env) {
+  const { system, user } = linePrompt(body);
+  if (env.ANTHROPIC_API_KEY) {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model: env.ANTHROPIC_MODEL || 'claude-haiku-5-5', max_tokens: 300, system, messages: [{ role: 'user', content: user }] }),
+    });
+    const j = await res.json();
+    if (!res.ok) throw new Error(`Anthropic ${res.status}: ${JSON.stringify(j).slice(0, 200)}`);
+    return { ...parseLine(j.content?.[0]?.text ?? ''), prompt: user };
+  }
+  const r = await runware(env, {
+    taskType: 'textInference', model: env.TEXT_MODEL || 'anthropic:claude@haiku-5.5',
+    messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+  });
+  const text = r.text ?? r.content ?? r.message?.content ?? r.choices?.[0]?.message?.content ?? JSON.stringify(r);
+  return { ...parseLine(text), prompt: user };
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    const { ok, headers } = cors(req.headers.get('Origin') || '', env);
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers });
+    if (url.pathname === '/health') {
+      return json({ ok: true, image: !!env.RUNWARE_API_KEY, text: env.ANTHROPIC_API_KEY ? `anthropic:${env.ANTHROPIC_MODEL || 'claude-haiku-5-5'}` : `runware:${env.TEXT_MODEL || 'anthropic:claude@haiku-5.5'}` }, 200, headers);
+    }
+    if (req.method !== 'POST') return json({ error: 'not found' }, 404, headers);
+    if (!ok) return json({ error: 'origin not allowed' }, 403, headers);
+    if (!env.RUNWARE_API_KEY) return json({ error: 'RUNWARE_API_KEY secret not set on the worker' }, 503, headers);
+
+    const ip = req.headers.get('CF-Connecting-IP') || 'x';
+    const now = Date.now();
+    const h = (hits.get(ip) || []).filter((t) => now - t < 60_000);
+    if (h.length >= 20) return json({ error: 'slow down' }, 429, headers);
+    hits.set(ip, [...h, now]);
+    const today = new Date().toISOString().slice(0, 10);
+    if (today !== day) { day = today; dayCount = 0; }
+    if (++dayCount > Number(env.DAILY_CAP || 3000)) return json({ error: 'daily cap reached' }, 429, headers);
+
+    let body;
+    try { body = await req.json(); } catch { return json({ error: 'bad json' }, 400, headers); }
+    try {
+      if (url.pathname === '/reveal') return json(await reveal(body, env), 200, headers);
+      if (url.pathname === '/line') return json(await line(body, env), 200, headers);
+      return json({ error: 'not found' }, 404, headers);
+    } catch (e) {
+      return json({ error: String(e.message || e).slice(0, 300) }, 502, headers);
+    }
+  },
+};

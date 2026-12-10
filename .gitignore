@@ -1,0 +1,6 @@
+node_modules
+dist
+art/raw
+*.local
+.DS_Store
+worker/.wrangler

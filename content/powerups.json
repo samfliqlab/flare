@@ -1,0 +1,109 @@
+{
+ "_note": "Fallback power-up choices, used when the live line generator (worker /line) is off or slow. One per guy x category x star. 'choice' is what Alicia does or says; 'reply' is his reaction; 'thought' is her inner voice.",
+ "categories": {
+  "ALLURE": { "label": "Allure", "icon": "♥", "color": "#ff6f9f", "examples": ["A lingering look", "Pull him close", "\"Take me home\""] },
+  "POISE": { "label": "Poise", "icon": "◆", "color": "#e8c27a", "examples": ["A calm, knowing answer", "Share a secret", "He tells you something he's never said aloud"] },
+  "EASE": { "label": "Ease", "icon": "☀", "color": "#7ee0b2", "examples": ["A joke to break the tension", "A spontaneous detour", "Ditch the plan entirely"] },
+  "CHAOS": { "label": "Chaos", "icon": "✸", "color": "#ffb347", "examples": ["An outrageous comment", "A scene in public", "Something wild, like gate-crashing a wedding"] },
+  "TENDER": { "label": "Tender", "icon": "❀", "color": "#c9a7ff", "examples": ["Hold his hand", "Admit you're scared", "Say \"I love you\" first"] },
+  "EDGE": { "label": "Edge", "icon": "✦", "color": "#8fb3ff", "examples": ["Tease him", "Call him out", "Walk away so he has to chase you"] }
+ },
+ "lines": {
+  "DANIEL": {
+   "ALLURE": [
+    { "choice": "Hold his gaze a beat too long.", "reply": "You're, um. You're doing the look. The one where I forget words.", "thought": "Five years and I've never let myself look at him like this." },
+    { "choice": "Hook a finger in his tie and pull him close.", "reply": "Okay. Okay, hi. The tie was a good call after all.", "thought": "His heart is going so fast I can feel it through the blazer." },
+    { "choice": "“Walk me home. The long way.”", "reply": "The long way. Right. I know a very long way.", "thought": "We both know there's no long way back to my dorm. He takes it anyway." }
+   ],
+   "POISE": [
+    { "choice": "Smile like you already know what he's thinking.", "reply": "That's unfair. You always know. I never know.", "thought": "I do know. I've always known." },
+    { "choice": "Tell him the secret: you kept the pen he lent you freshman year.", "reply": "You kept... Ally. That was a two-dollar pen.", "thought": "It was the best two dollars anyone ever spent on me." },
+    { "choice": "Ask him the question you've never asked.", "reply": "Honestly? I almost asked you out. Freshman year. Week two. I chickened out and lent you a pen instead.", "thought": "Five years. Five years of a pen." }
+   ],
+   "EASE": [
+    { "choice": "Do your terrible impression of the dean.", "reply": "Stop. Stop, people are looking. Do it again.", "thought": "His laugh is my favourite sound on this campus." },
+    { "choice": "Steal two cocoas from the catering table and run.", "reply": "We are going to get expelled for cocoa. Worth it.", "thought": "Snow, stolen cocoa, him. That's the whole memory. That's enough." },
+    { "choice": "“Forget the formal. Let's go sledding on lunch trays.”", "reply": "In formalwear? ...I'll get the trays.", "thought": "He's already running. He always runs toward the bad ideas I like." }
+   ],
+   "CHAOS": [
+    { "choice": "Loudly request the most dramatic slow song in existence.", "reply": "You did not. Ally. You did not request power ballads.", "thought": "I did. And he's blushing all the way down his neck." },
+    { "choice": "Climb on a chair and toast “tragic legends everywhere”.", "reply": "To tragic legends! ...Get down before you break your neck.", "thought": "Half the room cheers. He holds the chair steady anyway." },
+    { "choice": "Start a snowball war with the entire senior class.", "reply": "I'm on your side. I'm always on your side. Duck!", "thought": "We lose spectacularly. Best night of the year." }
+   ],
+   "TENDER": [
+    { "choice": "Slip your hand into his.", "reply": "...Oh. Okay. Yeah. That's. Yeah.", "thought": "Warm. Steady. Like he's been holding the space for it all along." },
+    { "choice": "Admit you were scared he'd say no tonight.", "reply": "Say no? To you? I've never said no to you. Not once.", "thought": "In my real life he never had to. Here, it means everything." },
+    { "choice": "Tell him you've wanted this since freshman year.", "reply": "Since... me too. Since the pen. Since week two.", "thought": "Five years of almost. Not this time." }
+   ],
+   "EDGE": [
+    { "choice": "Tease him about the ugly tie.", "reply": "It's a statement tie. It states that I am brave.", "thought": "It's hideous. I'd die for it." },
+    { "choice": "Call him out: “You never ask me to dance. Why?”", "reply": "Because if you said no I'd have to transfer schools.", "thought": "He says it like a joke. His eyes don't." },
+    { "choice": "Walk off toward the dance floor without him.", "reply": "Hey, wait! Ally. Wait up. I'm coming.", "thought": "I don't look back. I hear him following." }
+   ]
+  },
+  "THEO": {
+   "ALLURE": [
+    { "choice": "Let your eyes drop to his mouth. Then back up.", "reply": "Careful. I paint what I see. You don't want that on a wall.", "thought": "Maybe I do." },
+    { "choice": "Pull him close by the collar you just fixed.", "reply": "You dressed me just so you could do that.", "thought": "Not just. Mostly." },
+    { "choice": "“Take me somewhere nobody's ever seen.”", "reply": "I know a roof. Nobody's been up there but me. And now you.", "thought": "Dangerous. Absolutely. I don't care." }
+   ],
+   "POISE": [
+    { "choice": "Answer him calmly, like none of this scares you.", "reply": "You're good at that. Looking steady while the world shakes.", "thought": "I learned it young. He sees right through it." },
+    { "choice": "Tell him something true: you dream about auroras.", "reply": "Me too. Since I was a kid. I paint them so they'll stop.", "thought": "Same sky. Same ache." },
+    { "choice": "Ask why he really paints at night.", "reply": "In the dark nobody's watching me. Only the work. You're the first person I've wanted to watch me.", "thought": "He's never said that out loud. I can tell." }
+   ],
+   "EASE": [
+    { "choice": "Make a terrible pun about wet paint.", "reply": "That was awful. Do another one.", "thought": "Laughing on a crime scene. Peak me." },
+    { "choice": "Detour for 2 a.m. dumplings.", "reply": "Fugitive dumplings. My favourite kind.", "thought": "Steam on the window, his knee against mine." },
+    { "choice": "“Forget the plan. Show me every wall you've ever painted.”", "reply": "Every wall? It's a long night, Al. I'll get the bikes.", "thought": "We ride through Brooklyn like it belongs to us." }
+   ],
+   "CHAOS": [
+    { "choice": "Wave at the patrol car. Big, sweeping wave.", "reply": "You're out of your mind. I love it. Keep walking.", "thought": "Connor waves back. Dios mío." },
+    { "choice": "Fake a dramatic couple's fight to distract the cops.", "reply": "“And ANOTHER thing!” This is the best night of my life.", "thought": "The officers look away from us, embarrassed. It works." },
+    { "choice": "Tag your own name next to his. In green.", "reply": "Now we're both wanted. Co-conspirators.", "thought": "My hand is shaking. Not from fear." }
+   ],
+   "TENDER": [
+    { "choice": "Wipe the paint off his cheek with your thumb.", "reply": "Leave a little. I like that you were here.", "thought": "His skin is warm under the cold paint." },
+    { "choice": "Tell him you're scared of what you're feeling.", "reply": "Good. Means it's real. I'm terrified too.", "thought": "We stand there, two terrified people, not letting go." },
+    { "choice": "Tell him he's the first thing tonight that felt real.", "reply": "There you are. I've been waiting for you to say that for years.", "thought": "How does he always know?" }
+   ],
+   "EDGE": [
+    { "choice": "Tease him: “Some outlaw. You blush.”", "reply": "Only around designers who dress me.", "thought": "He's still blushing." },
+    { "choice": "Call him out: “You hide behind the paint.”", "reply": "...Yeah. Yeah, I do. You're not supposed to see that.", "thought": "But I do. And he lets me." },
+    { "choice": "Walk away toward the street. Let him chase.", "reply": "Al! Wait. Don't leave so fast. Not again.", "thought": "Not again. Something in me knows that line." }
+   ]
+  },
+  "KAI": {
+   "ALLURE": [
+    { "choice": "Hold his gaze until he looks away first.", "reply": "You win. Don't get used to it.", "thought": "He's never lost a staring contest in his life. Until now." },
+    { "choice": "Fix his bow tie, slowly.", "reply": "It was straight. You know it was straight.", "thought": "It was. I don't stop." },
+    { "choice": "“Get me out of here. Your place.”", "reply": "...The car's downstairs. I'm not thinking clearly. Neither are you.", "thought": "He doesn't say no." }
+   ],
+   "POISE": [
+    { "choice": "Answer the donor with calm, perfect charm.", "reply": "Twelve million and he asked for your card. You're dangerous.", "thought": "I learned it watching him. He doesn't know that." },
+    { "choice": "Tell him a secret: you still have his old telescope drawing.", "reply": "You kept that? I was seven. It was terrible.", "thought": "It was perfect. It still is." },
+    { "choice": "Ask him what he's never said aloud.", "reply": "That I built all of this so I'd never lose anyone again. And I'm losing you anyway. Slowly. I can see it.", "thought": "His voice breaks on 'slowly'." }
+   ],
+   "EASE": [
+    { "choice": "Whisper a rude joke about the string quartet.", "reply": "Don't. Don't make me laugh in front of the board.", "thought": "His shoulders shake. Mission accomplished." },
+    { "choice": "Drag him to the kitchens for stolen dessert.", "reply": "I own this event. We are stealing from me.", "thought": "Kai Vellistra, eating tiramisu with his hands." },
+    { "choice": "“Ditch the gala. Let's get pizza like we're twelve.”", "reply": "...Extra olives. Like we're twelve.", "thought": "He loosens his tie in the elevator, grinning." }
+   ],
+   "CHAOS": [
+    { "choice": "Ask the billionaire beside you if he's ever been dumped.", "reply": "That man owns a bank. You're incredible. Do it again.", "thought": "Kai turns away to hide a laugh. I see it." },
+    { "choice": "Hijack the solar footage screen with a karaoke video.", "reply": "Security is coming. I'm not stopping them. I'm watching you.", "thought": "Four hundred donors watch me sing. He only watches me." },
+    { "choice": "Kiss his cheek in front of every camera.", "reply": "That'll be everywhere tomorrow. ...Good.", "thought": "Flashes go off. He doesn't flinch." }
+   ],
+   "TENDER": [
+    { "choice": "Lay your hand over his on the railing.", "reply": "Your hands are cold. Here.", "thought": "He wraps both of his around mine. No glass between us." },
+    { "choice": "Admit you're scared of what's happening to you.", "reply": "I know. I'm scared too. I'm not going anywhere.", "thought": "For once, he sounds sure." },
+    { "choice": "Tell him you've always loved him.", "reply": "...Not yet. Please. If you say it now I won't be able to... Say it again.", "thought": "He asks me to stop and asks me to say it again in one breath." }
+   ],
+   "EDGE": [
+    { "choice": "Tease him: “You're nervous. The great Kai Vellistra.”", "reply": "I'm composed. Visibly composed.", "thought": "His ears are red." },
+    { "choice": "Call him out: “Stop deciding what I can handle.”", "reply": "...You're right. You were always stronger than me.", "thought": "The wall cracks. Just a little." },
+    { "choice": "Walk off alone onto the balcony. Make him follow.", "reply": "Alicia. Wait. I'm here. I'm always going to follow.", "thought": "I hear his footsteps on the glass before I hear his voice." }
+   ]
+  }
+ }
+}

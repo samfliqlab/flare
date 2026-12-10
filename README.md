@@ -1,0 +1,60 @@
+# Flare: playable prototype
+
+A romance visual novel where the dates are the game: style Alicia (or him) for each date, and the outfits you pull change how it goes.
+
+**Play:** https://samfliqlab.github.io/flare/
+
+Content comes straight from `docs/prototype-script-v1.md`: the opening (OP00), the hub intro (HUB00) and the first episode of each timeline (Daniel D01, Theo T01, Kai K01). The rest of each first season shows in the timeline menu as locked ("Episode coming soon").
+
+## Dev menu
+
+Triple-tap the **Flare** logo (title screen or top bar). Tabs:
+
+- **Story:** jump to any episode or scene, and force the next date result (High, Pass or Fail).
+- **Wallet:** add or remove gems and coins, or reset the prototype.
+- **Chem:** chemistry and stability sliders per guy.
+- **Gacha:** force rarity, the "legendary on pull N" switch, and pity.
+- **AI:** live on/off, the proxy URL, a health check and a log of live calls.
+
+The store sells dummy gem and coin packs. Purchases are free and only change the local save.
+
+## Live AI (the proxy)
+
+The page never holds a key. Live calls go to a Cloudflare Worker (`worker/`), deployed as `flare-live` at `https://flare-live.sam-712.workers.dev`:
+
+- `POST /reveal` renders the styled look in the date venue: Runware Flux Klein with the venue plate, the face reference and item thumbnails from `public/live/`. If it fails or times out, the game uses the pre-built `REVEAL.<date>` image.
+- `POST /line` writes a power-up choice, his reply and Alicia's thought. If it fails, the game uses the lines in `content/powerups.json`.
+- `GET /health`
+
+**Secrets** (set them on the Worker, never in the repo):
+
+1. `RUNWARE_API_KEY` (required). Set it in the Cloudflare dashboard (Workers → flare-live → Settings → Variables and Secrets → add a Secret), or add these repo secrets and run the **Deploy live proxy** workflow:
+   - `CLOUDFLARE_API_TOKEN`
+   - `CLOUDFLARE_ACCOUNT_ID`
+   - `RUNWARE_API_KEY`
+2. `ANTHROPIC_API_KEY` (optional). When set, `/line` uses Claude directly. Otherwise it uses Runware text inference (`TEXT_MODEL`).
+
+The Worker only accepts requests from `samfliqlab.github.io` and localhost, only accepts reference images hosted there, and rate-limits each IP.
+
+## Art pipeline
+
+All art is generated with Runware from clay bases plus the face references in `art/refs/`. The references are the source of truth for faces.
+
+```
+npm run manifest     # content/media-manifest.json (every shot and its prompt)
+npm run gen:media    # generate the missing shots into public/media (flags: --only CODE,CODE --group item --force)
+npm run live         # rebuild public/live reference JPGs for the proxy
+```
+
+In CI, the **Generate media** workflow (manual) does the same with the `RUNWARE_API_KEY` repo secret and commits the results.
+
+## Develop
+
+```
+npm install
+npm run dev
+npm test
+npm run parse        # re-parse docs/prototype-script-v1.md into content/story.json and items.json
+```
+
+The **Deploy to GitHub Pages** workflow deploys `main`. In the repo settings, set Pages → Source to **GitHub Actions**.

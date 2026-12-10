@@ -1,0 +1,24 @@
+name: Deploy live proxy (Cloudflare Worker)
+# Needs repo secrets: CLOUDFLARE_API_TOKEN (Workers edit), CLOUDFLARE_ACCOUNT_ID, RUNWARE_API_KEY.
+# Optional: ANTHROPIC_API_KEY (power-up lines via Claude directly).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [worker/**]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          secrets: |
+            RUNWARE_API_KEY
+            ANTHROPIC_API_KEY
+        env:
+          RUNWARE_API_KEY: ${{ secrets.RUNWARE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

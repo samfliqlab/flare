@@ -1,0 +1,21 @@
+{
+ "_note": "Alicia's studio (the hub). Aesthetic-style design: 3 slots x 3 options, filled in order (walls -> floor -> furniture) because each image is an edit of the one before. Images: STUDIO.<walls><floor><furniture>, '0' = the starting look. The first change is free, then each new piece costs what it says. Owned pieces are free to put back.",
+ "basePrompt": "A large Brooklyn fashion design studio at night, portrait composition, eye-level camera from the doorway. Plain whitewashed walls, a bare grey concrete floor, a huge skylight in the ceiling showing a green and violet aurora. Left: simple steel clothing racks with garments. Right wall: a big corkboard covered in photos and sketches. Back wall: three empty gilt portrait frames in a row. Near the corkboard: a tall cracked glass panel glowing faintly. A long cutting table in the middle with fabric. Warm lamps. No people.",
+ "slots": [
+  { "id": "walls", "label": "Walls", "edit": "walls (and nothing else)", "options": [
+   { "id": "1", "label": "Brooklyn Brick", "desc": "warm exposed red brick walls with trailing ivy and string lights", "price": { "coins": 300 } },
+   { "id": "2", "label": "Aurora Mural", "desc": "walls covered in a hand-painted mural of green and violet aurora ribbons, like Theo's prints", "price": { "coins": 450 } },
+   { "id": "3", "label": "Midnight Velvet", "desc": "deep midnight-blue velvet wall panels with thin brass trim", "price": { "gems": 30 } }
+  ]},
+  { "id": "floor", "label": "Floor", "edit": "floor and rug (and nothing else)", "options": [
+   { "id": "1", "label": "Herringbone Oak", "desc": "honey herringbone oak floorboards with a faded vintage Persian rug", "price": { "coins": 300 } },
+   { "id": "2", "label": "Moon Terrazzo", "desc": "polished pale terrazzo floor with a round cream rug shaped like a full moon", "price": { "coins": 400 } },
+   { "id": "3", "label": "Cloud Shag", "desc": "a plush cream shag carpet with sheepskin throws scattered around", "price": { "gems": 25 } }
+  ]},
+  { "id": "furniture", "label": "Furniture", "edit": "furniture and clothing racks (and nothing else)", "options": [
+   { "id": "1", "label": "Brass Atelier", "desc": "brass clothing racks and an emerald velvet chaise longue beside the cutting table", "price": { "coins": 400 } },
+   { "id": "2", "label": "Rattan & Fern", "desc": "vintage rattan racks, a peacock rattan chair and lush potted ferns and monstera everywhere", "price": { "coins": 400 } },
+   { "id": "3", "label": "Glass Couture", "desc": "sleek glass and chrome display racks with lit shelves and a white leather daybed", "price": { "gems": 40 } }
+  ]}
+ ]
+}
