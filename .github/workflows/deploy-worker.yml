@@ -3,9 +3,6 @@ name: Deploy live proxy (Cloudflare Worker)
 # Optional: ANTHROPIC_API_KEY (power-up lines via Claude directly).
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [worker/**]
 jobs:
   deploy:
     runs-on: ubuntu-latest
