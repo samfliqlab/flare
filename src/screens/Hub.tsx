@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useGame } from '../state/store';
 import { Backdrop, Img } from '../components/Media';
-import { Bubble, Orb, TopBar } from '../components/Bits';
+import { Bubble, Orb, StabMeter, TopBar } from '../components/Bits';
 import { config, firstEpisodeOf, GUY_INFO, GUYS, seasons, type Guy } from '../content';
 import { audio } from '../audio/audio';
 
@@ -27,7 +27,7 @@ export function Hub() {
     <div className="screen hub">
       <Backdrop code={`STUDIO.${s.studio.design}`} push={false} />
       {s.stab < 40 && <div className="ambient-glitch" style={{ opacity: (40 - s.stab) / 40 }} />}
-      <TopBar />
+      <TopBar><StabMeter onClick={() => set({ bubble: { text: `Timeline Stability: ${s.stab}. Great dates push it up, bad ones push it down. If it hits zero, the episode snaps back.`, key: Date.now() } })} /></TopBar>
 
       <div className="portraits">
         {GUYS.map((g) => {

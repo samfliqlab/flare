@@ -416,3 +416,22 @@ img { user-select: none; -webkit-user-drag: none; }
 .memcard h3 { margin: 4px 0 0; font-family: var(--display); font-size: 30px; color: var(--accent); }
 .memcard p { margin: 0 0 4px; }
 .shot-ph.empty { background: #000; }
+
+/* stability pop-up: every rise or drop; the big one at the split counts 100 -> 50 and flashes */
+.stab-pop { position: absolute; left: 0; right: 0; margin-inline: auto; top: calc(var(--safe-top) + 64px); z-index: 80; width: 200px; padding: 12px 16px 14px; border-radius: 18px; text-align: center; background: rgba(10, 8, 20, 0.82); border: 1px solid var(--line-strong); backdrop-filter: blur(14px); pointer-events: none; animation: rise 0.35s ease both; }
+.stab-pop .lbl { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); font-weight: 700; }
+.stab-pop .num { font-family: var(--display); font-size: 44px; font-weight: 600; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.stab-pop .bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin-top: 4px; }
+.stab-pop .bar i { display: block; height: 100%; border-radius: 3px; }
+.stab-pop .delta { margin-top: 6px; font-weight: 800; font-size: 14px; }
+.stab-pop.drop { animation: rise 0.35s ease both, popFlash 0.5s 0.3s ease 3; }
+.stab-pop.rise { box-shadow: 0 0 30px rgba(125, 255, 196, 0.35); }
+.stab-pop.big { top: 0; bottom: 0; margin: auto; height: fit-content; width: 250px; padding: 18px 20px 20px; border-color: var(--danger); animation: fadeIn 0.3s ease both, bigFlash 0.45s 0.6s ease 6; }
+.stab-pop.big .num { font-size: 80px; }
+.stab-pop.big .bar { height: 8px; }
+@keyframes popFlash { 50% { border-color: var(--danger); box-shadow: 0 0 34px rgba(255, 123, 123, 0.7); } }
+@keyframes bigFlash { 50% { background: rgba(80, 10, 20, 0.88); box-shadow: 0 0 60px rgba(255, 123, 123, 0.8); } }
+.title-screen { cursor: pointer; }
+.title-tap { margin-bottom: 96px; font-size: 13px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: #fff; text-shadow: 0 0 14px rgba(0, 0, 0, 0.9), 0 0 24px rgba(125, 255, 196, 0.5), 0 1px 3px rgba(0, 0, 0, 0.8); animation: tapPulse 2.4s ease-in-out infinite; }
+@keyframes tapPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.title-reset { margin-top: -78px; background: none; border: 0; color: rgba(233, 227, 255, 0.5); font: inherit; font-size: 12px; letter-spacing: 0.08em; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 6px 10px; }

@@ -89,3 +89,38 @@ export function ItemCard({ item, on, out, hints, onClick }: { item: Item; on?: b
 }
 
 export const itemOf = (id: string) => itemById.get(id)!;
+
+/** Pops up whenever Timeline Stability rises or drops: the number counts to its new value. */
+export function StabPop() {
+  const pop = useGame((x) => x.stabPop);
+  const [v, setV] = useState(0);
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    if (!pop) return;
+    setShow(true); setV(pop.from);
+    const delay = pop.big ? 900 : 300;
+    const dur = pop.big ? 1800 : 900;
+    let raf = 0; const t0 = performance.now() + delay;
+    const step = (t: number) => {
+      const k = Math.max(0, Math.min(1, (t - t0) / dur));
+      const e = 1 - Math.pow(1 - k, 3);
+      setV(Math.round((pop.from + (pop.to - pop.from) * e) * 10) / 10);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    const hide = setTimeout(() => setShow(false), delay + dur + (pop.big ? 1800 : 1300));
+    return () => { cancelAnimationFrame(raf); clearTimeout(hide); };
+  }, [pop?.key]);
+  if (!pop || !show) return null;
+  const drop = pop.to < pop.from;
+  const col = v > 40 ? '#7dffc4' : v >= 20 ? '#ffcf6b' : '#ff7b7b';
+  const delta = Math.round((pop.to - pop.from) * 10) / 10;
+  return (
+    <div key={pop.key} className={`stab-pop ${pop.big ? 'big' : ''} ${drop ? 'drop' : 'rise'}`}>
+      <div className="lbl">Timeline Stability</div>
+      <div className="num" style={{ color: col }}>{v.toFixed(v % 1 ? 1 : 0)}</div>
+      <div className="bar"><i style={{ width: `${v}%`, background: col }} /></div>
+      {!pop.big && <div className="delta" style={{ color: drop ? 'var(--danger)' : 'var(--ok)' }}>{delta > 0 ? '+' : ''}{delta}</div>}
+    </div>
+  );
+}

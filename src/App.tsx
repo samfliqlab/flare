@@ -4,7 +4,7 @@ import { Hub, TimelineScreen } from './screens/Hub';
 import { Design, MemoryBoard, Wardrobe } from './screens/Wardrobe';
 import { MemCard, MemoryViewer, PullOverlay } from './screens/Pull';
 import { Confirm, Crash, Dev, EndCard, PurchaseConfirm, Store, Title } from './screens/Meta';
-import { Toasts } from './components/Bits';
+import { StabPop, Toasts } from './components/Bits';
 
 export default function App() {
   const screen = useGame((s) => s.screen);
@@ -26,6 +26,7 @@ export default function App() {
       <Confirm />
       <Crash />
       <Dev />
+      <StabPop />
       <Toasts />
     </div>
   );

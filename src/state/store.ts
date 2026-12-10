@@ -26,6 +26,7 @@ interface UI {
   toasts: Toast[];
   bubble: { text: string; key: number } | null;
   crash: boolean;
+  stabPop: { from: number; to: number; key: number; big: boolean } | null;
   confirm: { title: string; body: string; ok: string; onOk: () => void } | null;
   purchase: { title: string; price: string; grant: () => void } | null;
   memCard: { ids: string[]; resume: 'pull' | 'run' | null } | null;
@@ -158,9 +159,14 @@ export const useGame = create<State>((set, get) => {
   };
 
   const addStab = (n: number, setTo?: number) => {
+    const from = get().save.stab;
     patch((s) => ({ ...s, stab: Math.max(0, Math.min(100, setTo ?? Math.round((s.stab + n) * 10) / 10)) }));
     const s = get().save;
-    if (s.stabVisible && n !== 0 && setTo === undefined) toast(`Timeline Stability ${n > 0 ? '+' : ''}${n}`, 'stab', n > 0 ? '#7ee0b2' : '#ff8f8f');
+    // every rise or drop pops the meter up; the split (a set, not a step) gets the big version
+    if (s.stab !== from) {
+      set({ stabPop: { from, to: s.stab, key: Date.now(), big: setTo !== undefined } });
+      audio.sfx(s.stab < from ? 'glitch' : 'chem');
+    }
     if (s.stab <= 0 && s.run) set({ crash: true });
   };
 
@@ -346,7 +352,7 @@ export const useGame = create<State>((set, get) => {
   };
 
   return {
-    screen: 'title', timelineGuy: null, storeOpen: false, devOpen: false, pullShow: null, memoryView: null, toasts: [], bubble: null, crash: false, confirm: null, purchase: null, memCard: null,
+    screen: 'title', timelineGuy: null, storeOpen: false, devOpen: false, pullShow: null, memoryView: null, toasts: [], bubble: null, crash: false, confirm: null, purchase: null, memCard: null, stabPop: null,
     save: load(),
     set: (p) => set(p),
     go: (screen) => {

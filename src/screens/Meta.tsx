@@ -13,18 +13,19 @@ export function Title() {
   useEffect(() => { audio.play('main'); }, []);
   const start = (f: () => void) => { audio.unlock(); audio.play('main'); f(); };
   return (
-    <div className="screen title-screen">
+    <div className="screen title-screen" onClick={(e) => {
+      if ((e.target as HTMLElement).closest('.logo, .title-reset')) return;
+      start(started ? continueGame : newGame);
+    }}>
       <div className="shot-layer">
         <video className="shot" src={mediaUrl('TITLE.SKY').replace('.webp', '.mp4')} poster={mediaUrl('TITLE.SKY')} autoPlay muted loop playsInline />
       </div>
       <div className="title-center"><Logo size={64} /></div>
       <div className="title-foot">
-        {started ? (
-          <>
-            <button className="btn primary wide" onClick={() => start(continueGame)}>Continue your journey</button>
-            <button className="btn ghost small" onClick={() => useGame.getState().set({ confirm: { title: 'Start over?', body: 'Your progress, wardrobe and gems reset.', ok: 'Start over', onOk: () => start(newGame) } })}>Start over</button>
-          </>
-        ) : <button className="btn primary wide" onClick={() => start(newGame)}>Begin your journey</button>}
+        <div className="title-tap">Tap to enter the timeline</div>
+        {started && (
+          <button className="title-reset" onClick={() => useGame.getState().set({ confirm: { title: 'Start over?', body: 'Your progress, wardrobe and gems reset.', ok: 'Start over', onOk: () => start(newGame) } })}>Start over</button>
+        )}
       </div>
     </div>
   );
