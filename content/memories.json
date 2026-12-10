@@ -1,0 +1,93 @@
+{
+ "R01": { "guy": "THEO", "title": "Four A.M. Colours", "beats": [
+  { "img": "Point of view at 4 a.m. in a cluttered art studio lit by one warm lamp: the man, sleeves rolled, bent over a long table painting silk with aurora greens and violets, paint on his forearms.", "lines": [{ "who": "NAR", "text": "His studio. Four a.m. I wasn't supposed to see this." }] },
+  { "img": "Point of view: the man looks up from the painted silk, startled, then smiles slowly, a brush still in his hand, lamp light on his face.", "lines": [{ "who": "THEO", "text": "You weren't supposed to be awake." }, { "who": "ALICIA", "text": "Neither were you." }] },
+  { "img": "Close on a long strip of silk on the table, painted in glowing aurora colours, still wet, the man's paint-stained fingers smoothing it.", "lines": [{ "who": "THEO", "text": "I kept seeing you in these colours. I couldn't stop." }] },
+  { "img": "Point of view: the man holds out the first strip of damp painted silk with both hands, offering it like something fragile.", "lines": [{ "who": "THEO", "text": "First one's always yours." }] },
+  { "img": "Point of view: her hands holding the damp aurora silk against the lamp light, the man's blurred smile beyond it.", "lines": [{ "who": "NAR", "text": "It was still wet. I didn't care. I held it like a heartbeat." }] }
+ ]},
+ "R02": { "guy": "THEO", "title": "Don't Breathe", "beats": [
+  { "img": "Night street, point of view running beside the man, his hand gripping hers, blue police lights flaring at the end of the block.", "lines": [{ "who": "THEO", "text": "Left. Left! Okay, not left." }] },
+  { "img": "Point of view: pressed into a narrow doorway at night, the man's black hoodie hood pulled up over both their heads, his face inches away, grinning.", "lines": [{ "who": "THEO", "text": "Don't breathe." }] },
+  { "img": "Close, in the shadow of the hood: the man trying not to laugh, eyes crinkling, blue light sliding across the brick behind him.", "lines": [{ "who": "NAR", "text": "I can feel him laughing. Silently. Against me." }] },
+  { "img": "Through a gap past his shoulder, a patrol car rolls slowly by on the wet street.", "lines": [{ "who": "NAR", "text": "Three seconds. Four. Five." }] },
+  { "img": "Point of view: the man pushes the hood back, hair a mess, breathless and delighted, streetlight gold on his face.", "lines": [{ "who": "THEO", "text": "You can breathe now. Or don't. You look good holding your breath." }] }
+ ]},
+ "R03": { "guy": "THEO", "title": "The One He Won't Sell", "beats": [
+  { "img": "Morning on a tar rooftop with fairy lights and paint cans, the man in a peach silk kimono-style shirt carrying two coffees, sunrise behind him.", "lines": [{ "who": "THEO", "text": "Morning. Coffee first. Then I show you something." }] },
+  { "img": "Point of view: the man pulls a sheet off a canvas leaning against the water tower, looking back nervously.", "lines": [{ "who": "THEO", "text": "I've never shown anyone this." }] },
+  { "img": "A painted canvas in soft golden light: a woman asleep on a couch, hair across the cushion, painted with tenderness, the woman is the reference woman.", "her": true, "lines": [{ "who": "NAR", "text": "It's me. Asleep. A night I don't remember." }] },
+  { "img": "The man sitting on the rooftop edge beside the canvas, looking at it, not at her, quiet and open.", "lines": [{ "who": "THEO", "text": "Everyone can buy everything else. Not this one." }] },
+  { "img": "Point of view: his hand reaching to tuck her hair behind her ear, sunrise flaring through his fingers.", "lines": [{ "who": "THEO", "text": "You looked like you trusted the world. I wanted to keep that." }] }
+ ]},
+ "R04": { "guy": "THEO", "title": "Aurora on Skin", "beats": [
+  { "img": "Night in a candle-lit art loft, the man in paint-kissed overalls and no shirt, dipping one finger in a jar of glowing green paint.", "lines": [{ "who": "THEO", "text": "Hold still. Artist at work." }] },
+  { "img": "Close-up: the man's paint-tipped finger drawing a tiny aurora swirl on the inside of a woman's wrist.", "lines": [{ "who": "NAR", "text": "Cold paint. Warm hands." }] },
+  { "img": "Point of view: the man looking up from her wrist, eyes dark and soft, a smudge of green on his cheekbone.", "lines": [{ "who": "THEO", "text": "Collarbone next. If you want." }] },
+  { "img": "Close: his fingertip tracing a line of glowing violet paint along a woman's collarbone, candle bokeh, tasteful and intimate.", "lines": [{ "who": "THEO", "text": "Tell me to stop." }, { "who": "ALICIA", "text": "No." }] },
+  { "img": "Point of view: the man very close, foreheads almost touching, paint glowing faintly on both of them.", "lines": [{ "who": "NAR", "text": "I didn't want him to stop. I still don't." }] }
+ ]},
+ "R05": { "guy": "DANIEL", "title": "Save Me", "beats": [
+  { "img": "A junior formal in a decorated college gym, balloons and fairy lights, the man in a tailored varsity formal tux standing stiffly beside a dance floor.", "lines": [{ "who": "NAR", "text": "Junior formal. He came with someone else. That was fine. That was totally fine." }] },
+  { "img": "Across the crowded dance floor, the man catches the camera's eye, a helpless half-smile.", "lines": [{ "who": "NAR", "text": "Across the room, he finds me. Like he always does." }] },
+  { "img": "Close on the man mouthing two words across the room, eyebrows raised, pleading and funny.", "lines": [{ "who": "DANIEL", "text": "(mouthing) Save me." }] },
+  { "img": "Later at the edge of the dance floor, the man loosening his tie, sitting on the stage steps alone, relieved.", "lines": [{ "who": "DANIEL", "text": "We called it. Mutually. Very mature. I'm a free man." }] },
+  { "img": "Point of view: the man standing and holding out his hand toward the camera as a slow song starts, fairy lights behind him.", "lines": [{ "who": "DANIEL", "text": "Fast songs only, right? This one's... kind of fast." }] }
+ ]},
+ "R06": { "guy": "DANIEL", "title": "Finals Week, 3 A.M.", "beats": [
+  { "img": "A university library at 3 a.m. during finals: green desk lamps, stacks of books, the man in a cashmere sweater yawning over his notes.", "lines": [{ "who": "DANIEL", "text": "Ten more minutes. Then I'm a functioning human again." }] },
+  { "img": "Point of view: the man's head slowly tipping onto her shoulder, eyes closed, a highlighter still in his hand.", "lines": [{ "who": "NAR", "text": "Ten minutes later, he's asleep. On me." }] },
+  { "img": "Close on the sleeping man's face on a cream cashmere wrap draped over her shoulder, lamp light, peaceful.", "lines": [{ "who": "NAR", "text": "I could move. My arm is numb. I don't move." }] },
+  { "img": "The library clock on the wall reading just past four, the man still sleeping on her shoulder in the foreground blur.", "lines": [{ "who": "NAR", "text": "An hour. I stayed still for an hour so I wouldn't wake him." }] },
+  { "img": "Point of view: the man waking, blinking up, embarrassed and soft, hair messy.", "lines": [{ "who": "DANIEL", "text": "Did I... how long was I... you should've woken me." }, { "who": "ALICIA", "text": "Nah." }] }
+ ]},
+ "R07": { "guy": "DANIEL", "title": "Caps in the Air", "beats": [
+  { "img": "University graduation outdoors, a sea of black gowns, caps flying into a bright blue sky, confetti.", "lines": [{ "who": "NAR", "text": "Graduation. Everyone screaming. Everyone hugging everyone." }] },
+  { "img": "The man in a graduation gown pushing through the crowd toward the camera, cap in hand, determined, sunlight behind him.", "lines": [{ "who": "NAR", "text": "And then he finds me in the crowd. He's not smiling. He's serious." }] },
+  { "img": "Point of view: the man right in front of her, breathless, holding both her hands.", "lines": [{ "who": "DANIEL", "text": "Ally. I need to tell you something. Since freshman year, I've been —" }] },
+  { "img": "Point of view, tilting away: friends' arms pulling her backwards into a group hug, the man left standing with his mouth open, hand still out.", "lines": [{ "who": "NAR", "text": "My friends drag me away. Photos. Screaming. Champagne." }] },
+  { "img": "Across the crowd, the man standing alone among flying caps, watching her go with a sad, fond smile.", "lines": [{ "who": "NAR", "text": "I never heard the end of that sentence. In this life, I'm still waiting for it." }] }
+ ]},
+ "R08": { "guy": "KAI", "title": "His Father's Name", "beats": [
+  { "img": "A glittering gala, the man in a midnight-blue tuxedo at a podium on a glass stage, the audience in black tie, a giant image of the sun behind him.", "lines": [{ "who": "KAI", "text": "This foundation exists because someone I loved looked at the sky, and never came home." }] },
+  { "img": "Close on the man at the podium, jaw tight, eyes searching the crowd, finding the camera.", "lines": [{ "who": "NAR", "text": "He doesn't say his father's name. Only I know who he means." }] },
+  { "img": "Backstage in a dim corridor after the speech, the man leaning against the wall, tie loosened, unable to speak.", "lines": [{ "who": "NAR", "text": "Afterwards he can't talk. He just looks at the floor." }] },
+  { "img": "Close-up: a woman's hand in a midnight silk sleeve slipping into his, his fingers tightening around it.", "lines": [{ "who": "NAR", "text": "So I don't say anything either. I just hold his hand." }] },
+  { "img": "Point of view: the man finally looking up, eyes wet, a small broken smile.", "lines": [{ "who": "KAI", "text": "Thank you. For not... saying anything." }] }
+ ]},
+ "R09": { "guy": "KAI", "title": "The Observatory", "beats": [
+  { "img": "A private observatory dome at night, a huge telescope, the man in a long midnight wool coat opening a heavy door, hesitant.", "lines": [{ "who": "KAI", "text": "I didn't want you to see this." }] },
+  { "img": "The curved observatory walls covered floor to ceiling in solar storm charts, old newspaper clippings and red string, lit by a single lamp.", "lines": [{ "who": "NAR", "text": "Fifteen years of storms. Every wall. Every inch." }] },
+  { "img": "The man standing among the charts, back half-turned, hand resting on a faded photograph of a man and a little boy.", "lines": [{ "who": "KAI", "text": "I didn't want you to think I'm like him. Obsessed. Lost." }] },
+  { "img": "Point of view: the man turning to face her, the dome open above showing a faint aurora, guarded but pleading.", "lines": [{ "who": "ALICIA", "text": "You're not lost, Kai. You're looking." }] },
+  { "img": "Close on the man's face in starlight, something in him easing for the first time.", "lines": [{ "who": "KAI", "text": "...Say that again. Slower." }] }
+ ]},
+ "R10": { "guy": "KAI", "title": "Between Floors", "beats": [
+  { "img": "A sleek mirrored penthouse elevator, the man in a charcoal silk shirt pressing buttons, the lights flickering as it jolts to a stop.", "lines": [{ "who": "KAI", "text": "That's... not supposed to happen." }] },
+  { "img": "The man staring at the dead elevator panel, completely without a plan for once, almost offended.", "lines": [{ "who": "NAR", "text": "Kai. Who controls everything. Has no plan." }] },
+  { "img": "The man starting to laugh, really laugh, head tipped back against the mirrored wall.", "lines": [{ "who": "KAI", "text": "I own the building. I own the building and I'm stuck in it." }] },
+  { "img": "Point of view: stepping close to him in the small mirrored space, his laughter fading into a look, he does not step back.", "lines": [{ "who": "NAR", "text": "I step in. He doesn't step back." }] },
+  { "img": "Close: the man's face inches away in soft emergency light, silk collar open, eyes on her lips.", "lines": [{ "who": "KAI", "text": "Take your time. Apparently we have it." }] }
+ ]},
+ "L01": { "guy": "DANIEL", "title": "It Was Always You", "beats": [
+  { "img": "Years later, snow falling on a campus rooftop at blue hour, the old college buildings below, the man, a little older, in a tailored camel coat, waiting.", "lines": [{ "who": "NAR", "text": "The roof where we first met. Years later. Snow, like that first winter." }] },
+  { "img": "Point of view: the man turning toward her, snow in his hair, nervous and certain all at once.", "lines": [{ "who": "DANIEL", "text": "I had a speech. Five pages. I threw it out." }] },
+  { "img": "Low angle: the man kneeling in the snow with an open ring box, no speech at all, eyes shining.", "lines": [{ "who": "DANIEL", "text": "It was always you." }] },
+  { "img": "Close two-shot: the woman crying and laughing, kissing him in the falling snow, his hands on her face.", "her": true, "lines": [{ "who": "ALICIA", "text": "Yes. Dios mío, yes." }] },
+  { "img": "Wide: the two of them embracing on the snowy rooftop as the city lights behind them switch on one by one, warm gold against blue.", "her": true, "lines": [{ "who": "NAR", "text": "Behind him, the whole city turns its lights on. One by one. Like it was waiting too." }] }
+ ]},
+ "L02": { "guy": "THEO", "title": "LUMEN's Last Wall", "beats": [
+  { "img": "Night: a giant glowing mural covering an entire building, two lovers painted in aurora colours, a crowd gathering in the street below with phones raised.", "her": true, "lines": [{ "who": "NAR", "text": "The whole building. Us. Glowing over Brooklyn." }] },
+  { "img": "Sirens and red-blue lights washing over the crowd, police cars pulling up, the man in a black hoodie and mask standing at the front.", "lines": [{ "who": "NAR", "text": "Sirens. Of course sirens. He doesn't run." }] },
+  { "img": "Close: the man pulling down his mask in front of the crowd, police lights on his face, looking only at the camera.", "lines": [{ "who": "THEO", "text": "Everyone wanted to know who LUMEN is. Fine." }] },
+  { "img": "Two-shot: the man pulling the woman close and kissing her in the street as police lights wash over them, phones flashing all around.", "her": true, "lines": [{ "who": "THEO", "text": "He's the guy who's in love with her." }] },
+  { "img": "Point of view: the man's forehead against hers, laughing breathlessly, cuffs not yet on, the mural glowing above.", "lines": [{ "who": "THEO", "text": "I don't run anymore. Not from you." }] }
+ ]},
+ "L03": { "guy": "KAI", "title": "Every Word", "beats": [
+  { "img": "A glass rooftop high above Manhattan at night under a faint green aurora, the man in a midnight storm tuxedo standing alone at the edge.", "lines": [{ "who": "NAR", "text": "His roof. The sky is doing it again. Faintly." }] },
+  { "img": "Point of view: the man turning to her, his usual control gone, breathing hard.", "lines": [{ "who": "KAI", "text": "My father never said it. Not once. It tore him apart." }] },
+  { "img": "Close on the man's face, eyes wet and fierce, aurora light rippling across his scar.", "lines": [{ "who": "KAI", "text": "So I'm saying every word. I love you. I have loved you since we were seven. I'm terrified. I love you." }] },
+  { "img": "Two-shot: the man kissing the woman as the aurora flares bright above them, light wrapping around both of them like a ribbon.", "her": true, "lines": [{ "who": "NAR", "text": "The aurora flares. For one second it looks like it's holding us both together." }] },
+  { "img": "Wide from behind: the two of them standing close on the glass rooftop under the fading aurora, his jacket around her shoulders, the city glittering below.", "her": true, "lines": [{ "who": "KAI", "text": "Not yet, I used to say. I was wrong. Now." }] }
+ ]}
+}

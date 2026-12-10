@@ -1,0 +1,799 @@
+# Flare prototype script v1
+
+Dec 10, 2026 · @Sam
+
+## Script format
+
+Every script block is plain text, one command per line, so Claude Code can parse it straight into JSON. Story follows [Flare: series bible v2](https://claude.ai/artifact/EZ3EvAmVzJtETNqkrYRyf3); rules follow [the concept doc](https://claude.ai/artifact/Cy54B5JM9kb4DEkg5rrNoP).
+
+**Commands**
+
+| Command | Meaning |
+| --- | --- |
+| `== EPISODE id \| title \| timeline` | Starts an episode. Timeline: MAIN, DANIEL, THEO, KAI |
+| `# SCENE id \| location \| time` | New scene. Location ids are listed in Notes |
+| `IMG: ...` | The clay image to show. Camera, who is in frame (outfit id), pose, expression, light. Visual novel shots, Love and Deepspace style: close, warm, POV-leaning |
+| `CHAR: name outfit pos expr` | Character sprite on screen. pos = L, C, R |
+| `NAR: ...` | Alicia's inner voice (italic box) |
+| `NAME: line` | Dialogue. NAME in caps |
+| `FX: ...` | Screen effect: GLITCH, FLICKER, CRACK3, FLASH, FADE, HUM, SHAKE |
+| `CHOICE id` then `A:` / `B:` lines | Free choice. `-> effect` after each |
+| `PU: CATEGORY` | Marks where power-up choices can appear at this choice point (dates only). Text is generated from the category and star level |
+| `ROLL` | Shows the roll button at this choice point (dates only) |
+| `CHEM: GUY +n` | Chemistry change |
+| `STAB: +n / -n / =n` | Timeline Stability change, or set to a value |
+| `PULL: FREE / PAID / GIFT` | Opens the pull screen |
+| `DATE: id` | Opens the styling level. Brief is in the episode's DATE block |
+| `RESULT: HIGH / PASS / FAIL` | Branch after the date score |
+| `GOTO id` / `UNLOCK id` / `END` | Flow |
+| `PLACEHOLDER: ...` | Screen we have not built yet, such as a cinematic |
+
+**DATE block (one per episode)**
+
+```text
+DATE id
+  WHO: HER / HIM
+  GUY: DANIEL / THEO / KAI
+  SETTING: venue + moment, one line
+  SETTING_TAGS: tags that score for setting fit (up to 30)
+  TASTE_TAGS: tags this guy loves (up to 30)
+  CLASS: SWEET / DEVOTED / ACHE / SPICE (memory cards of this class and guy boost)
+  SLOTS: which slots are filled
+  BRIEF: what the player is told, one or two lines
+```
+
+**Item rows**
+
+Items are tables, one row per item: `id | name | for | slot | guy | taste tags | setting tags | class | power-up | memory`. The memory text is what the photo, scene or cinematic shows.
+
+## Prototype numbers
+
+Numbers follow the concept doc, sized for a 5-episode prototype. All are tunable.
+
+**Date score (chemistry gained)**
+
+- Taste fit: up to 30. Each worn item with one of his TASTE\_TAGS adds points; spread evenly over the filled slots.
+- Setting fit: up to 30. Same, with SETTING\_TAGS.
+- Base max 60. Then add memory boosts from worn items whose memory is with this guy and whose class matches the date: common +5%, rare +15%, legendary +30%. Added together, then applied once. Cap x1.5.
+
+| Result | Score | Chemistry | Gems | Coins | Stability |
+| --- | --- | --- | --- | --- | --- |
+| HIGH | 45 or more | = score | 3 | 95 | +1 |
+| PASS | 25 to 44 | = score | 3 | 65 | 0 |
+| FAIL | under 25 | 0 | 0 | 20 | -2.5, replay the date |
+
+- Basics alone reach about 40 to 50 on a well-styled date, so HIGH is reachable for free.
+
+**Timeline Stability**
+
+- Hidden during the opening. Set to 100.
+- At the split: drops to 50 on screen (FX: GLITCH).
+- Shown first in the hub intro.
+- Each episode played: -0.5.
+- Scripted glitch in each first episode: -1 (marked in script).
+- Prototype path at best: about 46 by the end. Crash at 0 is not reachable in the prototype.
+
+**Wallet at start (after the opening)**
+
+- Gems: 150. Coins: 500.
+- Chest: 100 gems. 10-pull: 1,000 gems. Free pull before every date.
+- Discounted re-roll at the pre-date pull: 50 gems, once per date.
+- "Get more gems" is a fake door: shows prices, first tap grants 100 gems, later taps show "coming soon".
+
+**Charges**
+
+- Commons: 50 charges, then +3 per season.
+- Rares and legendaries: 5 to 10 charges, +1 per season.
+- Starter basics: unlimited.
+
+**Pull odds (prototype)**
+
+- Common 92%, rare 7%, legendary 1%. Pity: rising from pull 60, legendary guaranteed at 70.
+- Inside a timeline, pulls give only that guy's items. Wardrobe pulls give any guy.
+- Test switch: legendary guaranteed on the 3rd pull, so testers see one.
+
+## Starter basics
+
+Given in the opening, the same for every player. No memory, no power-up, unlimited charges. Each basic carries one taste tag so any guy can be styled for decently.
+
+**Tag vocabulary (used by every item)**
+
+- Daniel taste: CLASSIC, WARM, KNIT, TAILORED
+- Theo taste: ARTSY, LINEN, PASTEL, VINTAGE
+- Kai taste: MIDNIGHT, SLEEK, SILK, FORMAL
+- Setting: CASUAL, CAMPUS, COSY, STREET, NIGHT, ROOFTOP, GALA, OUTDOOR
+
+**Hers (18)**
+
+| id | name | slot | taste | setting |
+| --- | --- | --- | --- | --- |
+| HB01 | Oatmeal knit midi | dress | KNIT | COSY, CAMPUS |
+| HB02 | Blush linen sundress | dress | LINEN | OUTDOOR, CASUAL |
+| HB03 | Black slip dress | dress | SLEEK | NIGHT, GALA |
+| HB04 | White sneakers | shoes | ARTSY | CASUAL, STREET |
+| HB05 | Tan loafers | shoes | CLASSIC | CAMPUS, COSY |
+| HB06 | Black strappy heels | shoes | SLEEK | NIGHT, GALA |
+| HB07 | White tee | shirt | CLASSIC | CASUAL, CAMPUS |
+| HB08 | Lavender cardigan | shirt | PASTEL | COSY, CAMPUS |
+| HB09 | Black silk cami | shirt | SILK | NIGHT, ROOFTOP |
+| HB10 | Straight blue jeans | pants | CLASSIC | CASUAL, STREET |
+| HB11 | Cream wide-leg trousers | pants | LINEN | OUTDOOR, ROOFTOP |
+| HB12 | Black tailored trousers | pants | FORMAL | NIGHT, GALA |
+| HB13 | Canvas tote | handbag | ARTSY | CASUAL, CAMPUS |
+| HB14 | Tan crossbody | handbag | WARM | CASUAL, COSY |
+| HB15 | Black clutch | handbag | MIDNIGHT | NIGHT, GALA |
+| HB16 | Denim jacket | jacket | VINTAGE | STREET, CASUAL |
+| HB17 | Camel wool coat | jacket | WARM | COSY, OUTDOOR |
+| HB18 | Black blazer | jacket | TAILORED | NIGHT, GALA |
+
+**His (12, worn by any guy)**
+
+| id | name | slot | taste | setting |
+| --- | --- | --- | --- | --- |
+| MB01 | White sneakers | shoes | ARTSY | CASUAL, STREET |
+| MB02 | Brown leather boots | shoes | CLASSIC | COSY, OUTDOOR |
+| MB03 | Black oxfords | shoes | FORMAL | GALA, NIGHT |
+| MB04 | Grey crewneck sweater | shirt | KNIT | COSY, CAMPUS |
+| MB05 | Paint-flecked white tee | shirt | ARTSY | STREET, CASUAL |
+| MB06 | Black dress shirt | shirt | SLEEK | NIGHT, GALA |
+| MB07 | Dark jeans | pants | CLASSIC | CASUAL, STREET |
+| MB08 | Cream linen trousers | pants | LINEN | OUTDOOR, ROOFTOP |
+| MB09 | Charcoal suit trousers | pants | TAILORED | GALA, NIGHT |
+| MB10 | Black hoodie | jacket | VINTAGE | STREET, NIGHT |
+| MB11 | Camel overcoat | jacket | WARM | COSY, OUTDOOR |
+| MB12 | Navy blazer | jacket | MIDNIGHT | GALA, ROOFTOP |
+
+## Opening: storm day to the split
+
+Introduces all three guys in the main timeline before the proposal, gives the gift pull and starter basics, and ends on the three-way crack.
+
+```text
+== EPISODE OP00 | Storm Day | MAIN
+
+# SCENE OP00.1 | FIELD_PAST | night, 15 years ago
+PLACEHOLDER: Cinematic flashback. Young Alicia (8) and Maya lie in a field under a green-violet aurora. Nearby, young Kai (7) and Luca. Maya glows, looks at Alicia, dissolves into light. Alicia reaches for her. Cut to white.
+FX: FADE
+
+# SCENE OP00.2 | ALICIA_APT_BEDROOM | dawn
+IMG: Close on Alicia (Alicia.2) waking with a gasp, morning light, phone buzzing on the pillow. Lock screen: SPACE WEATHER ALERT, STRONGEST STORM IN A GENERATION, AURORA VISIBLE OVER NYC TONIGHT.
+NAR: Same dream. Same field. Same light.
+NAR: Everyone says I made it up. I was eight. Kids make things up.
+NAR: But tonight it's coming back. And I am not going to miss it.
+
+# SCENE OP00.3 | LITTLE_BEAN | morning
+IMG: Warm corner cafe, sun through the bay window. Kai (Kai.main1: navy overshirt, white tee, silver watch) already at their usual table, two cups waiting. He looks up, half-smile.
+CHAR: KAI Kai.main1 R smile
+KAI: Oat latte. Extra shot. You look like you didn't sleep.
+ALICIA: I slept. I just also dreamed. Loudly.
+KAI: The field again?
+NAR: Kai is the only person who never told me I was crazy. He was there that night too. He just doesn't talk about it.
+KAI: My dad's locked himself in his office. Blackout blinds. He does this every big storm.
+CHOICE OP00.C1
+  A: "Do you want me to come check on him?" -> CHEM: KAI +2
+  B: "Come watch it with me tonight. Like old times." -> CHEM: KAI +2
+KAI: (beat) You've got plans. Daniel's been texting me about lighting rigs for a week.
+KAI: Wear something warm. It's going to be... a big night.
+NAR: He says it like it costs him something. I don't ask why.
+
+# SCENE OP00.4 | ASTRA_STUDIO | late morning
+IMG: Bright Brooklyn studio, exposed brick, rolling racks. Mannequins in Alicia's flare collection: silk in aurora greens and violets. A big moodboard of storm photos.
+CHAR: ALICIA Alicia.2 L focused
+NAR: Astra Studio. My collection. Eight years of sketching the sky.
+IMG: Theo (Theo.main1: salmon linen shirt, sleeves rolled, ink on his fingers) leans in the doorway holding a flat portfolio.
+CHAR: THEO Theo.main1 R grin
+THEO: Delivery for the woman who's been staring at the sun all week.
+ALICIA: You're not supposed to stare at the sun, Theo.
+THEO: Then stop being so bright. Open it.
+NAR: Theo makes the prints for my fabrics. He's also my work husband. Everyone says it. He says it loudest.
+PULL: GIFT
+  RESULT_FIXED: R01 Aurora Print Slip Dress (rare, Theo memory)
+THEO: I painted it at four a.m. Couldn't stop seeing you in it.
+CHOICE OP00.C2
+  A: "It's perfect. You're perfect. Don't let it go to your head." -> CHEM: THEO +2
+  B: "Four a.m.? Theo. Sleep exists." -> CHEM: THEO +2
+
+# SCENE OP00.5 | ASTRA_STUDIO | afternoon
+IMG: A fit model stands on the studio platform. Racks wheeled in behind her.
+NAR: Preview shoot at five. One look to open the collection.
+SYSTEM: GRANT starter basics HB01-HB18, MB01-MB12
+DATE: TUT01
+RESULT: ANY
+  ALICIA: That's it. That's the storm.
+
+DATE TUT01
+  WHO: HER (styling the model; uses her items)
+  GUY: NONE (tutorial, no chemistry, always passes)
+  SETTING: collection preview shoot, storm theme
+  SETTING_TAGS: NIGHT, ROOFTOP, GALA
+  TASTE_TAGS: SILK, SLEEK (stands in for "the collection")
+  CLASS: NONE
+  SLOTS: dress, shoes, handbag, jacket
+  BRIEF: Open the show with the storm. Dark, sleek, a little dangerous.
+  TUTORIAL_TIPS: slot tabs, tags shown on items, score bar fills live, try R01 for the bonus look
+
+# SCENE OP00.6 | ASTRA_STUDIO | dusk
+IMG: Daniel (Daniel.main1: camel overcoat over cream knit) in the studio doorway, nervous smile, holding a thermos and a wool blanket.
+CHAR: DANIEL Daniel.main1 R nervous
+DANIEL: Hey. You ready? I have, um. A rooftop. And snacks. And a blanket, because you'll forget to be cold until you're freezing.
+ALICIA: You planned something.
+DANIEL: I plan everything. That's my whole thing.
+NAR: Daniel. Freshman year, second week, he lent me a pen and never asked for it back. Six years. He's the only person I've ever been with.
+CHOICE OP00.C3
+  A: Kiss his cheek. "Lead the way, planner." -> CHEM: DANIEL +2
+  B: "Snacks plural? Okay, I'm in." -> CHEM: DANIEL +2
+
+# SCENE OP00.7 | BLOOM_TERRACE | night
+IMG: Wide. Fairy-lit rooftop garden, Brooklyn skyline. The sky is starting to ripple green. Alicia (Alicia.1) wrapped in the blanket, face tilted up.
+FX: HUM (faint)
+ALICIA: Daniel. Look. It's happening.
+IMG: Close on Alicia, aurora light on her face, eyes wet.
+NAR: Mom, it's back.
+IMG: Low angle. Daniel (Daniel.1) down on one knee, ring box open, hands shaking.
+DANIEL: I had this whole speech. But honestly, just... will you?
+NAR: Everything I planned. Everything that looks right.
+NAR: So why can't I breathe?
+FX: FLICKER
+IMG: Same angle. It is Kai on one knee now (Kai.1, midnight tux), ring box open, eyes burning.
+KAI: Alicia.
+FX: FLICKER
+IMG: Same angle. Theo on one knee (Theo.1, linen, barefoot on the gravel), smiling like he already knows the answer.
+THEO: There you are.
+FX: GLITCH
+IMG: Back to Daniel, confused, still kneeling. The aurora above pulses white.
+ALICIA: I... don't...
+FX: FLASH
+FX: CRACK3
+STAB: =50 (meter flashes on screen for one second, then hides)
+
+# SCENE OP00.8 | SPLIT_SCREEN | n/a
+IMG: The screen cracks into three vertical shards. Left: Daniel in a college library, younger, laughing. Centre: Theo on a ladder at night, spray can, hood up. Right: Kai on a glass balcony above Manhattan, tux, alone.
+NAR: Three lives. All of them mine.
+SYSTEM: tap a shard to enter that timeline
+  DANIEL -> GOTO D01
+  THEO -> GOTO T01
+  KAI -> GOTO K01
+AFTER_FIRST_EPISODE -> GOTO HUB00 (plays once, whichever guy is first)
+```
+
+## Hub intro: the studio and the Fragment
+
+Plays once, right after the player's first episode, whichever guy it was. Ends with the hub unlocked and the other two timelines waiting.
+
+```text
+== EPISODE HUB00 | Something Followed Me Home | MAIN
+
+# SCENE HUB00.1 | BLOOM_TERRACE | night
+FX: FLASH
+IMG: Back on the rooftop. Daniel (Daniel.1) still kneeling, ring box open, the aurora fading. Seconds have passed here.
+DANIEL: Ally? You're shaking. Was that a no? Is it, um. Too soon?
+NAR: How long was I gone? A minute? A whole life?
+CHOICE HUB00.C1
+  A: "I need a minute. I'm sorry. I'm so sorry." -> CHEM: DANIEL +1
+  B: "Don't move. I'll be right back." -> CHEM: DANIEL +0
+IMG: Alicia runs for the stairwell door, blanket falling off. Daniel half-stands, hand out, ring still open.
+
+# SCENE HUB00.2 | ASTRA_HALLWAY | night
+IMG: Shaky POV down the dark studio hallway, lights flickering in time with her breath.
+FX: SHAKE
+NAR: Run run run run. Don't think. Doors lock. Locks are good.
+
+# SCENE HUB00.3 | ASTRA_STUDIO | night
+IMG: Alicia (Alicia.1) back against the closed door, sliding to the floor. The studio is dark except for the aurora through the skylight.
+ALICIA: Okay. Okay. Breathe. You're a logical person. You're an extremely logical person.
+FX: HUM (rising)
+IMG: A ribbon of green-gold light peels out of Alicia's chest and snaps into a small spark the size of a fist, hovering at eye level. It has no face, but it clearly has an attitude.
+CHAR: FRAGMENT spark C annoyed
+FRAGMENT: Oh, finally. Do you know how long I've been stuck in there? It's cramped. You think very loudly.
+ALICIA: ...I'm having a stroke.
+FRAGMENT: You're having a timeline collapse. Totally different. Way worse.
+CHOICE HUB00.C2
+  A: "What ARE you?"
+  B: Throw a fabric swatch at it.
+  -> FRAGMENT: (A) Great question. No idea. (B) Rude. Also, no idea who I am. Next question.
+
+# SCENE HUB00.4 | ASTRA_STUDIO | night
+FRAGMENT: Here's what I do know. The storm hit. You were torn. Like, really torn. And you split.
+FRAGMENT: You should have dropped out of existence. Poof. Gone. Instead, something grabbed you.
+ALICIA: Something?
+FRAGMENT: Me. I think. I don't remember deciding to. I just... did.
+FRAGMENT: Want to see? I can show you. I've got exactly one memory, and it's yours.
+SYSTEM: UNLOCK memory card M00 "The Catch" (main timeline, Fragment)
+MEMORY: M00
+  IMG: POV from inside the light. The rooftop below, frozen. Alicia's body glowing, cracking into three beams that pull in three directions. A spark dives from a dark seam in the sky, wraps around the cracks and holds them. The beams bend but don't break.
+  FRAGMENT (V.O.): Something told me: not her. Not this one. Not again.
+FRAGMENT: "Not again." No idea what that means. Don't ask.
+NAR: Not again. My chest goes cold. I don't ask.
+
+# SCENE HUB00.5 | ASTRA_STUDIO | night
+IMG: The studio lights up around them. HUB UI fades in: Wardrobe (racks), Memory Board (corkboard), three portrait frames (Daniel, Theo, Kai), and a cracked glass meter on the wall.
+STAB: show (current value, about 48.5)
+FRAGMENT: That cracked thing is Timeline Stability. It was a hundred before tonight. Now look at it.
+FRAGMENT: You're bouncing between lives. They weren't built for that. Every jump wears them down. Hit zero and everything snaps back. Hard.
+ALICIA: So how do I stop jumping?
+FRAGMENT: You figure out why you split. And until then, you hold the timelines together.
+ALICIA: How?
+FRAGMENT: The same way anything holds together. Connection. Each of those men pulls one life toward you. Make the pull stronger, the life gets sturdier. Also, honestly? I get a little less blurry when you do.
+SYSTEM: tutorial highlights in order
+  1. Portraits: chemistry with each guy. Separate scores. Seasons unlock at chemistry gates.
+  2. Wardrobe: your outfits. Pull for more here. Outfits from a guy's timeline carry his memories.
+  3. Memory Board: memories you collect. Matching memories boost a date.
+  4. Stability: high-scoring dates push it up. Failed dates push it down.
+FRAGMENT: And dress well. Apparently that matters in every reality. I don't make the rules.
+
+# SCENE HUB00.6 | ASTRA_STUDIO | night
+IMG: Two of the three portraits glow (the guys not yet visited). Knocking on the studio door, soft.
+DANIEL (O.S.): Ally? I'm not mad. I'm just... I'm out here. Whenever.
+FRAGMENT: Cute. Not now. Pick a door.
+NAR: I don't know what I want. That's apparently the problem.
+SYSTEM: return to hub, the two unvisited timelines open
+END
+```
+
+## Daniel episode 1: The Winter Formal
+
+Sophomore year. Best friends, both stood up for the formal, going together "as friends". Tone: nostalgic, warm, aching. Style: HER.
+
+```text
+== EPISODE D01 | The Winter Formal | DANIEL
+
+# SCENE D01.1 | DORM_ROOM | evening, 5 years ago
+FX: GLITCH
+IMG: Alicia (Alicia.college1: oversized grey hoodie, messy bun) blinks awake at a cluttered dorm desk. Sketchbooks, fabric swatches, a mini fridge with polaroids. Snow outside.
+NAR: This is my dorm. Sophomore year. I can smell the burnt popcorn.
+NAR: I know this life. I remember it. I also remember not living it.
+IMG: Phone on the desk lights up. Text from DANIEL: "Mine bailed too. Formal as losers? I'll wear the tie you hate."
+NAR: In this life we never got together. Five years of almost.
+CHOICE D01.C1
+  A: Reply: "Only if you let me fix the tie." -> CHEM: DANIEL +2
+  B: Reply: "Losers is a strong word. Tragic legends." -> CHEM: DANIEL +2
+
+# SCENE D01.2 | DORM_ROOM | evening
+IMG: Roommate's mirror, Alicia holding up dresses against herself. Snow on the window.
+NAR: It's not a date. It's two friends whose dates cancelled. That's a normal thing.
+NAR: So why do I want to look perfect?
+PULL: FREE (pre-date; Daniel-timeline pool)
+DATE: D01
+
+DATE D01
+  WHO: HER
+  GUY: DANIEL
+  SETTING: campus winter formal in the old library hall, string lights and snow
+  SETTING_TAGS: CAMPUS, GALA, COSY
+  TASTE_TAGS: CLASSIC, WARM, KNIT, TAILORED
+  CLASS: SWEET
+  SLOTS: dress, shoes, handbag, jacket
+  BRIEF: Daniel thinks the formal is overrated and secretly loves it. Warm, classic, nothing trying too hard.
+
+RESULT: HIGH
+  IMG: Daniel (Daniel.college1: camel blazer, cream knit, the ugly tie) at the bottom of the dorm stairs. He looks up and forgets what he was going to say.
+  DANIEL: Oh. Wow. Okay. Hi. I mean. You look... hi.
+RESULT: PASS
+  IMG: Same, Daniel smiles warmly.
+  DANIEL: Look at you. Okay, now I'm underdressed.
+RESULT: FAIL
+  DANIEL: You look great. You... maybe you'll be cold though?
+  NAR: He's right. Try again. -> replay DATE D01
+
+# SCENE D01.3 | LIBRARY_HALL | night
+IMG: Wide. Old library hall turned ballroom, string lights between bookshelves, snow on tall windows. Couples dancing badly.
+DANIEL: Rules. No dancing to the slow ones. We agreed freshman year.
+ALICIA: We were eighteen. We agreed to a lot of dumb things.
+CHOICE D01.C2 (date choice 1)
+  A: "Fine. Fast songs only." -> CHEM: DANIEL +2
+  B: "Rules are for people with dates." -> CHEM: DANIEL +3
+  PU: TENDER, EASE, POISE
+  ROLL
+
+# SCENE D01.4 | LIBRARY_HALL | night
+IMG: The music slows. Daniel hesitates, hand half out, half back.
+NAR: In my real life, he never hesitates. He's sure of me. Here, he isn't. It's kind of beautiful.
+CHOICE D01.C3 (date choice 2)
+  A: Take his hand. -> CHEM: DANIEL +3
+  B: "Break the rule. Just once." -> CHEM: DANIEL +3
+  PU: ALLURE, TENDER
+  ROLL
+IMG: Close two-shot, slow dancing, his chin near her temple, snow behind them.
+DANIEL: (quiet) You're the only person I'd break a rule for. Which is. Um. A weird thing to say at a library dance.
+
+# SCENE D01.5 | LIBRARY_STEPS | night
+IMG: Outside on snowy stone steps, sharing his blazer. The sky clear, no aurora.
+FX: FLICKER
+IMG: For one frame Daniel is the main-timeline Daniel (Daniel.1), kneeling with the ring.
+STAB: -1 (scripted glitch)
+FX: GLITCH
+IMG: Back to college Daniel, puzzled.
+DANIEL: You okay? You just looked at me like I was somebody else.
+CHOICE D01.C4 (date choice 3)
+  A: "You are somebody else. Somewhere." -> CHEM: DANIEL +2
+  B: "I'm good. I'm just really glad it's you." -> CHEM: DANIEL +3
+  PU: TENDER, POISE, CHAOS
+  ROLL
+DANIEL: Next year. If neither of us has a date. Same deal?
+NAR: Next year he'll have a girlfriend. I already know. I lived it.
+NAR: But not this time. Maybe not this time.
+STAB: -0.5 (episode creep)
+FX: FLASH -> GOTO HUB00 if first episode, else HUB
+END
+```
+
+Note: power-up choice text is generated from category and star. Example for TENDER 2 star at D01.C3: "Tell him you've wanted this since freshman year."
+
+## Theo episode 1: Wet Paint
+
+Alicia was adopted; her brother Connor is NYPD and hunting the street artist LUMEN. She catches LUMEN mid-mural. It's Theo. Tone: thrilling, playful. Style: HIM (disguise him to walk past the patrol).
+
+```text
+== EPISODE T01 | Wet Paint | THEO
+
+# SCENE T01.1 | DOYLE_KITCHEN | night
+FX: GLITCH
+IMG: A warm, cluttered family kitchen in Queens. Alicia (Alicia.theo1: denim jacket, black jeans) at the counter. Connor (Connor.1: NYPD sweatshirt, 28, broad, buzzcut) eating leftovers standing up.
+NAR: This is my brother. I have a brother. The Doyles adopted me when I was nine.
+NAR: I remember the orphanage. I also remember leaving it. Both are true. My head hurts.
+CONNOR: Third one this month. LUMEN. Big glowing sky thing on a warehouse in Red Hook. Captain's losing his mind.
+ALICIA: Is it good?
+CONNOR: It's vandalism, Al.
+ALICIA: That's not what I asked.
+CHOICE T01.C1
+  A: "Maybe the city likes it." -> CHEM: THEO +1 (offscreen)
+  B: "Be careful out there." -> CONNOR trust +1
+CONNOR: I'm on night patrol in Bushwick. If you see a guy with a spray can, call me. Don't be a hero.
+
+# SCENE T01.2 | BUSHWICK_STREET | 1 a.m.
+IMG: Empty street, wet asphalt, sodium light. On a huge brick wall, a half-finished mural: two figures in a green-violet aurora. A ladder. A hooded figure at the top.
+NAR: I should call Connor. I should definitely call Connor.
+IMG: The figure turns. Hood falls. Theo (Theo.T1: paint-flecked black hoodie, cream linen pants, mask around his neck). Paint on his cheek.
+THEO: (soft, not surprised) There you are.
+ALICIA: You're LUMEN?
+THEO: Don't say it so loud. And yes. Also, that's you. On the wall.
+IMG: Close on the mural: the woman's face is unmistakably Alicia's.
+CHOICE T01.C2
+  A: "You painted me? You don't even know me." -> CHEM: THEO +2
+  B: "My brother is literally hunting you." -> CHEM: THEO +2
+THEO: I know your face. I've known it for years. I just never had a name for it.
+FX: HUM
+NAR: Sirens. Two blocks away. Getting closer.
+
+# SCENE T01.3 | BUSHWICK_ALLEY | 1 a.m.
+IMG: Behind a dumpster, a duffel bag of clothes Theo keeps for exactly this. Blue lights sweeping the wall.
+THEO: Cops look for a guy in a hoodie. They don't look for a guy walking his girl home from a bar.
+ALICIA: I'm not your girl.
+THEO: For the next two blocks you are. Dress me. You're the designer.
+PULL: FREE (pre-date; Theo-timeline pool)
+DATE: T01
+
+DATE T01
+  WHO: HIM
+  GUY: THEO
+  SETTING: 1 a.m., walking past a police patrol in Bushwick like a couple coming home from a bar
+  SETTING_TAGS: NIGHT, STREET, CASUAL
+  TASTE_TAGS: ARTSY, LINEN, PASTEL, VINTAGE
+  CLASS: SPICE
+  SLOTS: shirt, pants, shoes, jacket
+  BRIEF: Make him look like a sweet, harmless boyfriend. Not an outlaw. He'll still want to feel like himself.
+
+RESULT: HIGH
+  IMG: Theo steps out of the alley transformed, smoothing a collar, looking at her like she made him.
+  THEO: Huh. I'd arrest me. For other reasons.
+RESULT: PASS
+  THEO: Not bad. I look like a guy who owns a sourdough starter. Perfect.
+RESULT: FAIL
+  THEO: Al. I look like a guy who just painted a wall.
+  NAR: He's right. Try again. -> replay DATE T01
+
+# SCENE T01.4 | BUSHWICK_STREET | 1 a.m.
+IMG: Two-shot walking, Theo's arm loosely around her shoulders. Ahead, a patrol car, Connor leaning on the door.
+NAR: Of course it's Connor. Of course.
+CHOICE T01.C3 (date choice 1)
+  A: Wave at Connor like nothing's wrong. -> CHEM: THEO +2
+  B: Lean into Theo and keep walking. -> CHEM: THEO +3
+  PU: ALLURE, CHAOS, EASE
+  ROLL
+CONNOR: Al? It's one in the morning. Who's this?
+THEO: (warm, easy) Theo. Big fan of your sister. Bigger fan of sleep.
+
+# SCENE T01.5 | ROOFTOP_BUSHWICK | 2 a.m.
+IMG: A tar rooftop, fairy lights someone forgot to take down, the half-finished mural glowing across the street.
+THEO: You didn't call him.
+ALICIA: I didn't call him.
+THEO: Why?
+CHOICE T01.C4 (date choice 2)
+  A: "Because it's beautiful. Finish it." -> CHEM: THEO +3
+  B: "I haven't decided yet." -> CHEM: THEO +2
+  PU: TENDER, EDGE, ALLURE
+  ROLL
+FX: FLICKER
+IMG: For one frame, the painted face on the mural changes to Kai's.
+STAB: -1 (scripted glitch)
+FX: GLITCH
+ALICIA: Did you just... did the wall just...
+THEO: The wall's fine. You're the one who keeps disappearing. I see it, you know. When you look at me like you're somewhere else.
+CHOICE T01.C5 (date choice 3)
+  A: "Don't leave so fast this time. That's your line, right?" -> CHEM: THEO +3
+  B: Take the spray can from his hand. "Teach me." -> CHEM: THEO +3
+  PU: CHAOS, TENDER, POISE
+  ROLL
+IMG: Close: their hands on the same spray can, green light hissing onto brick.
+NAR: Connor would kill me. I'm smiling anyway.
+STAB: -0.5 (episode creep)
+FX: FLASH -> GOTO HUB00 if first episode, else HUB
+END
+```
+
+## Kai episode 1: The Vellistra Gala
+
+Maya is alive here. Kai is a self-made billionaire hosting a gala, with Alicia as his plus-one "for appearances". He is the only one who can tell she is split. Tone: polished, charged. Style: HER.
+
+```text
+== EPISODE K01 | The Vellistra Gala | KAI
+
+# SCENE K01.1 | ALICIA_APT_KAI | evening
+FX: GLITCH
+IMG: A bright, plant-filled apartment, framed childhood photos on the wall. Alicia (Alicia.kai1: silk robe, hair in a towel) holding a buzzing phone. Caller ID: MAMÁ.
+NAR: No. No no no.
+NAR: Answer it. Answer it before it stops.
+MAYA (V.O. on phone): Mija? Are you ready? Kai sent a car. Don't make that poor boy wait, he's nervous enough.
+IMG: Close on Alicia, eyes filling, hand over her mouth.
+CHOICE K01.C1
+  A: "Mom. Say something else. Anything."
+  B: "I love you. I just... I love you."
+  -> MAYA (V.O.): (laughs) Ay, what's gotten into you? I love you too. Go. Be beautiful.
+NAR: I can't go see her. Not tonight. I don't know what I'd do. But she's here. In this life, she's here.
+IMG: A garment bag hanging on the door, a card pinned to it in sharp handwriting: "Wear whatever you want. You always do. K."
+PULL: FREE (pre-date; Kai-timeline pool)
+DATE: K01
+
+DATE K01
+  WHO: HER
+  GUY: KAI
+  SETTING: black-tie charity gala on a glass rooftop above Manhattan, the Vellistra Foundation
+  SETTING_TAGS: GALA, NIGHT, ROOFTOP
+  TASTE_TAGS: MIDNIGHT, SLEEK, SILK, FORMAL
+  CLASS: DEVOTED
+  SLOTS: dress, shoes, handbag, jacket
+  BRIEF: Kai's world: cameras, donors, money. He'll pretend not to notice what you wear. He'll notice.
+
+RESULT: HIGH
+  IMG: Kai (Kai.1, midnight tux) at the top of a glass staircase. He stops mid-sentence with a donor and doesn't start again.
+  KAI: (quiet) You did that on purpose.
+RESULT: PASS
+  KAI: You look... yes. Good. Come on, they're waiting.
+RESULT: FAIL
+  KAI: You'll be cold up there. And photographed. Mostly photographed.
+  NAR: Try again. -> replay DATE K01
+
+# SCENE K01.2 | VELLISTRA_ROOFTOP | night
+IMG: Wide. Glass rooftop ballroom, candles, a string quartet, a huge screen showing slow-moving solar footage. Donors in black.
+NAR: The Vellistra Foundation for Solar Research. In this life, Kai turned his dad's disappearance into a billion dollars and a telescope.
+KAI: Smile at the man in the bow tie. He's giving us twelve million.
+ALICIA: For what?
+KAI: For listening to the sun.
+CHOICE K01.C2 (date choice 1)
+  A: Charm the donor. -> CHEM: KAI +2
+  B: "Steal me a drink and get me out of here." -> CHEM: KAI +3
+  PU: POISE, CHAOS, EASE
+  ROLL
+FX: FLICKER
+IMG: For one frame, among the donors, Daniel (Daniel.1) stands holding a ring box, searching the crowd.
+STAB: -1 (scripted glitch)
+FX: GLITCH
+
+# SCENE K01.3 | VELLISTRA_BALCONY | night
+IMG: A quiet glass balcony, the city below, Kai's tie loosened. He studies her like a hard problem.
+KAI: You flinched. Just now. Like you saw something that wasn't there.
+ALICIA: It's been a weird night.
+KAI: It's been a weird life. (beat) You're not all here, are you?
+CHOICE K01.C3 (date choice 2)
+  A: "What does that mean?" -> CHEM: KAI +2
+  B: "Tell me what you know, Kai." -> CHEM: KAI +3
+  PU: EDGE, TENDER, ALLURE
+  ROLL
+KAI: I've read every account of every storm for fifteen years. People who glowed. People who vanished.
+KAI: Some of them... came apart slowly. Flickering. Like you.
+KAI: Something is holding you together. I don't know what. I don't know how long it lasts.
+ALICIA: Kai, you're scaring me.
+KAI: Good. (then softer) No. Not good. I'm sorry.
+
+# SCENE K01.4 | VELLISTRA_BALCONY | night
+IMG: Close two-shot. He reaches for her hand and stops an inch short, like there's glass between them.
+CHOICE K01.C4 (date choice 3)
+  A: Close the inch. -> CHEM: KAI +3
+  B: "Why do you always stop?" -> CHEM: KAI +3
+  PU: ALLURE, TENDER, EDGE
+  ROLL
+KAI: Because the last person in my family who wanted something that badly... (he doesn't finish)
+KAI: Not yet. Whatever this is. Not yet.
+NAR: He knows. Not everything. But more than anyone.
+NAR: And my mother is alive twenty blocks from here.
+STAB: -0.5 (episode creep)
+FX: FLASH -> GOTO HUB00 if first episode, else HUB
+END
+```
+
+## Fragment hub barks
+
+Short lines the Fragment says in the hub. Pick one at random per trigger; never repeat the last one.
+
+| Trigger | Lines |
+| --- | --- |
+| Enter hub | "Back already? Which life did you break this time." / "Oh good, you're alive. Mostly." / "I counted the seconds you were gone. Don't ask why. I don't know why." |
+| Open Wardrobe | "Clothes. The fate of reality rests on clothes. Fine." / "Wear the shiny one. Trust me. I have no idea why I trust me." |
+| Free pull ready | "Free pull. Even I can't complain about free." |
+| Pull: common | "Cute. Practical. Like a cardigan with feelings." |
+| Pull: rare | "Ooh. That one hums. I like things that hum." |
+| Pull: legendary | "...Okay. Okay. I felt that one. Don't look at me." |
+| Memory Board | "Every memory's a thread. Pull enough threads, maybe I find my name." |
+| Stability above 40 | "Holding. Barely. Like your posture." |
+| Stability 20 to 40 | "The walls are getting thin. I can hear the other lives breathing." |
+| Stability under 20 | "Alicia. I'm serious now. Do something good. Fast." |
+| After a HIGH date | "See? Connection. Told you. Also, nice outfit." / "I felt that. Something clicked back into place." |
+| After a FAIL | "That cost us. I felt it in my... whatever I have." |
+| Idle 30 s | "Three men. One you. Zero answers. Love that for us." / "Daniel's still outside, by the way. He brought soup." |
+| Chemistry milestone (any guy) | "Something came back. A smell. Oranges? Doesn't matter. Keep going." |
+
+## Commons for her (50)
+
+Worn by Alicia. Each carries one POV photo memory of one guy (shown with a one-line caption). Slot "pants" covers all bottoms. 5 of 50 carry a 1-star power-up.
+
+| id | name | slot | guy | taste | setting | class | power-up | memory (POV photo) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| HC01 | Cream cable-knit dress | dress | DANIEL | KNIT, WARM | COSY, CAMPUS | SWEET | - | Daniel outside the library, snow in his hair, holding out a cocoa |
+| HC02 | Camel wrap coat | jacket | DANIEL | WARM, CLASSIC | OUTDOOR, COSY | DEVOTED | - | Daniel scraping ice off your windshield at 7 a.m., grinning |
+| HC03 | Brown suede loafers | shoes | DANIEL | CLASSIC | CAMPUS, CASUAL | SWEET | - | Daniel asleep on his chemistry textbook |
+| HC04 | Oatmeal turtleneck | shirt | DANIEL | KNIT | COSY, CAMPUS | SWEET | TENDER 1 | Daniel wrapping his scarf around your neck without asking |
+| HC05 | Plaid wool midi skirt | pants | DANIEL | CLASSIC, WARM | CAMPUS, COSY | SWEET | - | Daniel in the dining hall, stealing your fries |
+| HC06 | Tan leather satchel | handbag | DANIEL | CLASSIC | CAMPUS, CASUAL | DEVOTED | - | Daniel carrying your portfolio across the quad in the rain |
+| HC07 | Ivory silk blouse | shirt | DANIEL | TAILORED | GALA, CAMPUS | DEVOTED | - | Daniel in the front row of your first student show, clapping too hard |
+| HC08 | Chocolate corduroy trousers | pants | DANIEL | WARM | CASUAL, COSY | SWEET | - | Daniel reading on the dorm lounge couch, feet on the table |
+| HC09 | Butter-yellow cardigan | jacket | DANIEL | KNIT, WARM | COSY, CASUAL | ACHE | - | Daniel waving from a train window, going home for winter break |
+| HC10 | Navy ballet flats | shoes | DANIEL | CLASSIC | CAMPUS, GALA | SWEET | - | Daniel teaching you to waltz in an empty classroom |
+| HC11 | Camel tea dress | dress | DANIEL | WARM, TAILORED | OUTDOOR, CASUAL | DEVOTED | - | Daniel at a farmers market, holding up two jars of honey to compare |
+| HC12 | Burgundy knit beret bag | handbag | DANIEL | KNIT | COSY, OUTDOOR | SWEET | - | Daniel laughing at a pumpkin patch, holding the ugliest pumpkin |
+| HC13 | Grey wool pea coat | jacket | DANIEL | TAILORED, CLASSIC | OUTDOOR, GALA | ACHE | - | Daniel under a streetlight, about to say something, not saying it |
+| HC14 | Cognac riding boots | shoes | DANIEL | WARM, CLASSIC | OUTDOOR, CAMPUS | SWEET | - | Daniel offering a hand over a muddy creek on a hike |
+| HC15 | Cream pleated trousers | pants | DANIEL | TAILORED | GALA, CAMPUS | DEVOTED | POISE 1 | Daniel fixing his tie in a mirror before your graduation |
+| HC16 | Heather knit sweater dress | dress | DANIEL | KNIT | COSY, CASUAL | ACHE | - | Daniel on the dorm stairs at 2 a.m., talking you through a breakup |
+| HC17 | Gingham button-down | shirt | DANIEL | CLASSIC | CASUAL, OUTDOOR | SWEET | - | Daniel at a picnic, sunburnt nose, peeling you an orange |
+| HC18 | Paint-splash denim dress | dress | THEO | ARTSY, VINTAGE | STREET, CASUAL | SWEET | - | Theo with a smear of green paint on his jaw, laughing |
+| HC19 | Lilac linen shirt | shirt | THEO | LINEN, PASTEL | CASUAL, OUTDOOR | SWEET | - | Theo sketching you on a napkin at a diner |
+| HC20 | High-top canvas sneakers | shoes | THEO | ARTSY | STREET, NIGHT | SPICE | - | Theo dropping from a fire escape, landing right in front of you |
+| HC21 | Vintage band tee | shirt | THEO | VINTAGE | STREET, CASUAL | SWEET | - | Theo at a record store, holding up an album cover next to your face |
+| HC22 | Peach wide-leg linen pants | pants | THEO | LINEN, PASTEL | ROOFTOP, OUTDOOR | SWEET | - | Theo on a rooftop at sunrise, paint cans around his feet |
+| HC23 | Patchwork tote | handbag | THEO | ARTSY, VINTAGE | STREET, CASUAL | SWEET | - | Theo pulling spray cans out of your tote like a magician |
+| HC24 | Oversized bomber jacket | jacket | THEO | VINTAGE | NIGHT, STREET | SPICE | EDGE 1 | Theo with his hood up, finger to his lips, sirens behind him |
+| HC25 | Mint slip dress | dress | THEO | PASTEL | ROOFTOP, NIGHT | SPICE | - | Theo watching you from across a dark gallery, not looking away |
+| HC26 | Cuffed painter overalls | pants | THEO | ARTSY | STREET, CASUAL | SWEET | - | Theo stencilling a tiny heart on your sneaker |
+| HC27 | Beaded mini bag | handbag | THEO | PASTEL, VINTAGE | NIGHT, ROOFTOP | SWEET | - | Theo on a fire escape, eating noodles from the carton |
+| HC28 | Retro platform sandals | shoes | THEO | VINTAGE, PASTEL | OUTDOOR, ROOFTOP | SWEET | - | Theo on Coney Island boardwalk, holding two melting cones |
+| HC29 | Cropped linen blazer | jacket | THEO | LINEN | CASUAL, GALA | DEVOTED | - | Theo hanging your sketch in his secret studio |
+| HC30 | Tie-dye crop top | shirt | THEO | ARTSY, PASTEL | STREET, CASUAL | SPICE | CHAOS 1 | Theo tagging a subway poster while you keep watch, both grinning |
+| HC31 | Floral sundress | dress | THEO | PASTEL, LINEN | OUTDOOR, CASUAL | SWEET | - | Theo in a community garden, flowers tucked behind his ear |
+| HC32 | Washed black jeans | pants | THEO | VINTAGE | NIGHT, STREET | SPICE | - | Theo leaning on a wet brick wall, mask pulled down, smirking |
+| HC33 | Velvet scrunchie bag | handbag | THEO | VINTAGE | NIGHT, CASUAL | ACHE | - | Theo looking at a painted-over mural, quiet |
+| HC34 | Green suede boots | shoes | THEO | ARTSY | STREET, NIGHT | SPICE | - | Theo pulling you into a doorway as headlights sweep past |
+| HC35 | Midnight satin cami | shirt | KAI | SILK, MIDNIGHT | NIGHT, GALA | SPICE | - | Kai loosening his tie in an elevator, eyes on you |
+| HC36 | Black column gown | dress | KAI | SLEEK, FORMAL | GALA, NIGHT | DEVOTED | - | Kai offering his arm at the top of a staircase |
+| HC37 | Silver strappy heels | shoes | KAI | SLEEK | GALA, ROOFTOP | SPICE | - | Kai kneeling to fix the strap of your shoe |
+| HC38 | Navy tailored trousers | pants | KAI | FORMAL, MIDNIGHT | GALA, NIGHT | DEVOTED | - | Kai at a long glass desk, city behind him, looking up |
+| HC39 | Cropped tuxedo jacket | jacket | KAI | FORMAL, SLEEK | GALA, NIGHT | SPICE | ALLURE 1 | Kai draping his jacket over your bare shoulders |
+| HC40 | Pearl minaudiere | handbag | KAI | SLEEK, SILK | GALA, NIGHT | DEVOTED | - | Kai handing you a velvet box, refusing to explain |
+| HC41 | Ink-blue silk slip | dress | KAI | SILK, MIDNIGHT | NIGHT, ROOFTOP | SPICE | - | Kai on a private terrace, city lights in his eyes |
+| HC42 | White silk shirt | shirt | KAI | SILK | GALA, CASUAL | DEVOTED | - | Kai asleep in a car after a long flight, hand still holding yours |
+| HC43 | Black leather trousers | pants | KAI | SLEEK, MIDNIGHT | NIGHT, ROOFTOP | SPICE | - | Kai on a motorbike at 3 a.m., helmet under his arm |
+| HC44 | Black patent pumps | shoes | KAI | FORMAL | GALA, NIGHT | DEVOTED | - | Kai giving a speech, finding you in the crowd |
+| HC45 | Midnight cape coat | jacket | KAI | MIDNIGHT, FORMAL | OUTDOOR, GALA | ACHE | - | Kai alone on a dark observatory roof, staring at the sky |
+| HC46 | Silver chain bag | handbag | KAI | SLEEK | NIGHT, GALA | SPICE | - | Kai stealing a sip of your champagne |
+| HC47 | Navy wrap dress | dress | KAI | MIDNIGHT | NIGHT, CASUAL | ACHE | - | Kai as a boy, holding a telescope too big for him |
+| HC48 | Charcoal cashmere sweater | shirt | KAI | SLEEK | COSY, CASUAL | DEVOTED | - | Kai in your old kitchen, eating your mom's empanadas |
+| HC49 | Silk palazzo pants | pants | KAI | SILK | ROOFTOP, GALA | SPICE | - | Kai turning from a balcony rail, tie gone, collar open |
+| HC50 | Black velvet blazer | jacket | KAI | FORMAL, MIDNIGHT | NIGHT, GALA | DEVOTED | - | Kai in a hospital corridor at dawn, waiting for you |
+
+## Commons for him (50)
+
+Worn by any guy on HIM dates. The memory is always with the named guy, so boosts only count on his dates. Slots: shoes, shirt, pants, jacket. 5 of 50 carry a 1-star power-up.
+
+| id | name | slot | guy | taste | setting | class | power-up | memory (POV photo) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MC01 | Cream cable-knit sweater | shirt | DANIEL | KNIT, WARM | COSY, CAMPUS | SWEET | - | Daniel by a dorm window, sleeves over his hands, smiling at you |
+| MC02 | Camel suit jacket | jacket | DANIEL | TAILORED, WARM | GALA, CAMPUS | DEVOTED | - | Daniel adjusting your corsage with shaky fingers |
+| MC03 | Brown Chelsea boots | shoes | DANIEL | CLASSIC | CASUAL, OUTDOOR | SWEET | - | Daniel jumping in a puddle to make you laugh |
+| MC04 | Tan chinos | pants | DANIEL | CLASSIC | CAMPUS, CASUAL | SWEET | - | Daniel on the quad lawn, book over his face |
+| MC05 | Oxford blue shirt | shirt | DANIEL | CLASSIC, TAILORED | CAMPUS, GALA | DEVOTED | - | Daniel practising a presentation on you, nervous |
+| MC06 | Shearling-collar jacket | jacket | DANIEL | WARM | OUTDOOR, COSY | SWEET | TENDER 1 | Daniel opening his jacket so you can share the warmth |
+| MC07 | Navy knit polo | shirt | DANIEL | KNIT | CASUAL, OUTDOOR | SWEET | - | Daniel at a bowling alley, celebrating a gutter ball |
+| MC08 | Grey flannel trousers | pants | DANIEL | TAILORED, WARM | GALA, COSY | DEVOTED | - | Daniel at Thanksgiving with your friends, carving badly |
+| MC09 | White leather sneakers | shoes | DANIEL | CLASSIC | CASUAL, CAMPUS | SWEET | - | Daniel jogging backwards in front of you, teasing |
+| MC10 | Corduroy trucker jacket | jacket | DANIEL | WARM, CLASSIC | CASUAL, OUTDOOR | ACHE | - | Daniel walking away after a fight, turning back once |
+| MC11 | Fair Isle sweater | shirt | DANIEL | KNIT | COSY, OUTDOOR | SWEET | - | Daniel wearing a terrible holiday sweater, proud |
+| MC12 | Dark selvedge jeans | pants | DANIEL | CLASSIC | CASUAL, STREET | SWEET | - | Daniel building a bookshelf, instructions upside down |
+| MC13 | Cognac brogues | shoes | DANIEL | TAILORED | GALA, CAMPUS | DEVOTED | POISE 1 | Daniel standing up for you in a seminar |
+| MC14 | Camel cashmere crewneck | shirt | DANIEL | WARM, KNIT | COSY, CASUAL | DEVOTED | - | Daniel making you soup when you had the flu |
+| MC15 | Olive field jacket | jacket | DANIEL | CLASSIC | OUTDOOR, CAMPUS | ACHE | - | Daniel at the airport gate, waving one last time |
+| MC16 | Khaki pleated trousers | pants | DANIEL | TAILORED | CAMPUS, GALA | SWEET | - | Daniel dancing badly at a wedding, pulling you in |
+| MC17 | Suede desert boots | shoes | DANIEL | WARM | OUTDOOR, CASUAL | SWEET | - | Daniel carrying you piggyback after a twisted ankle |
+| MC18 | Salmon linen shirt | shirt | THEO | LINEN, PASTEL | OUTDOOR, ROOFTOP | SWEET | - | Theo barefoot on a pier, sleeves rolled, reaching for you |
+| MC19 | Paint-splattered work jacket | jacket | THEO | ARTSY | STREET, CASUAL | SPICE | - | Theo pinning you gently against a fresh wall, paint still wet |
+| MC20 | Cream linen trousers | pants | THEO | LINEN | ROOFTOP, OUTDOOR | SWEET | - | Theo lying on a rooftop, pointing out shapes in the clouds |
+| MC21 | Beat-up high-tops | shoes | THEO | ARTSY, VINTAGE | STREET, NIGHT | SPICE | - | Theo vaulting a fence, offering you a hand over it |
+| MC22 | Vintage bowling shirt | shirt | THEO | VINTAGE, PASTEL | CASUAL, NIGHT | SWEET | - | Theo winning you a stuffed bear at a street fair |
+| MC23 | Black hoodie with tag | jacket | THEO | VINTAGE | NIGHT, STREET | SPICE | EDGE 1 | Theo's eyes above a black mask, glinting |
+| MC24 | Rolled painter pants | pants | THEO | ARTSY | STREET, CASUAL | SWEET | - | Theo in his studio, music loud, dancing with a brush |
+| MC25 | Woven leather sandals | shoes | THEO | LINEN | OUTDOOR, ROOFTOP | SWEET | - | Theo's feet next to yours, dangling off a water tower |
+| MC26 | Lilac knit vest | shirt | THEO | PASTEL | CASUAL, COSY | SWEET | - | Theo reading poetry aloud, badly, on purpose |
+| MC27 | Washed denim jacket | jacket | THEO | VINTAGE | STREET, CASUAL | ACHE | - | Theo watching cops paint over his mural, jaw tight |
+| MC28 | Soft salmon blazer | jacket | THEO | PASTEL, LINEN | GALA, CASUAL | DEVOTED | - | Theo at his first legit show, looking only at you |
+| MC29 | Black cargo pants | pants | THEO | VINTAGE | NIGHT, STREET | SPICE | CHAOS 1 | Theo grinning, sirens behind you, both running |
+| MC30 | Paint-flecked loafers | shoes | THEO | ARTSY, LINEN | CASUAL, GALA | SWEET | - | Theo teaching you to stencil on your kitchen floor |
+| MC31 | Open-collar camp shirt | shirt | THEO | LINEN, ARTSY | ROOFTOP, NIGHT | SPICE | - | Theo in a doorway at midnight, paint on his collarbone |
+| MC32 | Patched corduroy jacket | jacket | THEO | VINTAGE, ARTSY | COSY, STREET | SWEET | - | Theo asleep on a couch covered in sketches |
+| MC33 | Drawstring linen shorts | pants | THEO | LINEN, PASTEL | OUTDOOR, CASUAL | SWEET | - | Theo running into the ocean fully clothed |
+| MC34 | Midnight-blue tuxedo jacket | jacket | KAI | MIDNIGHT, FORMAL | GALA, NIGHT | DEVOTED | - | Kai at the foot of a glass staircase, holding out a hand |
+| MC35 | Charcoal silk shirt | shirt | KAI | SILK, SLEEK | NIGHT, ROOFTOP | SPICE | - | Kai unbuttoning his cuffs, slowly, watching you |
+| MC36 | Slim black trousers | pants | KAI | SLEEK, FORMAL | GALA, NIGHT | DEVOTED | - | Kai pacing his office, on the phone, stopping when you walk in |
+| MC37 | Polished black derbies | shoes | KAI | FORMAL | GALA, NIGHT | DEVOTED | - | Kai stepping out of a car into camera flashes |
+| MC38 | Navy double-breasted suit jacket | jacket | KAI | MIDNIGHT, TAILORED | GALA, ROOFTOP | SPICE | ALLURE 1 | Kai leaning close to whisper something, not touching you |
+| MC39 | Black turtleneck | shirt | KAI | SLEEK | NIGHT, CASUAL | ACHE | - | Kai on a dark balcony, alone, rain on the glass |
+| MC40 | Midnight wool overcoat | jacket | KAI | MIDNIGHT | OUTDOOR, NIGHT | DEVOTED | - | Kai holding an umbrella over you, getting soaked himself |
+| MC41 | Pleated navy trousers | pants | KAI | MIDNIGHT, TAILORED | GALA, CASUAL | DEVOTED | - | Kai at your old childhood swing set, sitting on the too-small seat |
+| MC42 | Velvet slippers | shoes | KAI | SLEEK, SILK | COSY, NIGHT | SPICE | - | Kai in his penthouse kitchen at 2 a.m., making you pasta |
+| MC43 | White silk dress shirt | shirt | KAI | SILK, FORMAL | GALA, NIGHT | DEVOTED | - | Kai's tie undone, top button open, laughing for once |
+| MC44 | Black leather jacket | jacket | KAI | SLEEK, MIDNIGHT | NIGHT, STREET | SPICE | POISE 1 | Kai on a motorbike, tossing you the spare helmet |
+| MC45 | Grey cashmere joggers | pants | KAI | SLEEK | COSY, CASUAL | SWEET | - | Kai on his couch with a telescope manual, glasses on |
+| MC46 | Navy suede loafers | shoes | KAI | MIDNIGHT | CASUAL, ROOFTOP | SWEET | - | Kai skipping a board meeting to walk with you |
+| MC47 | Navy silk pyjama shirt | shirt | KAI | SILK, MIDNIGHT | COSY, NIGHT | SPICE | - | Kai half-asleep, reaching for you in the dark |
+| MC48 | Charcoal dinner jacket | jacket | KAI | FORMAL | GALA, NIGHT | ACHE | - | Kai at his father's empty desk, hand on the chair |
+| MC49 | Midnight tux trousers | pants | KAI | MIDNIGHT, FORMAL | GALA, ROOFTOP | DEVOTED | - | Kai straightening your necklace before you walk in |
+| MC50 | Black Chelsea boots | shoes | KAI | SLEEK | STREET, NIGHT | ACHE | - | Kai walking away in the rain, then stopping |
+
+## Rares (10) and legendaries (3)
+
+Rares carry a short visual novel memory scene (4 to 8 beats). Legendaries carry a full POV cinematic and two 3-star power-ups. Scene and cinematic outlines below are briefs for the writer and video team.
+
+**Rares**
+
+| id | name | for | slot | guy | taste | setting | class | power-up | memory scene |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| R01 | Aurora Print Slip Dress | her | dress | THEO | ARTSY, SILK | NIGHT, ROOFTOP | SWEET | TENDER 2 | GIFT PULL. Theo's studio at 4 a.m., painting the print. He says he couldn't stop seeing her in the colours. He hands her the first strip of fabric, still damp |
+| R02 | Midnight Mural Hoodie | him | jacket | THEO | VINTAGE, ARTSY | NIGHT, STREET | SPICE | CHAOS 2 | Theo and Alicia hide from a patrol in a narrow doorway, his hood over both their heads. She can feel him laughing. He whispers: don't breathe |
+| R03 | Peach Silk Kimono | her | jacket | THEO | PASTEL, SILK | ROOFTOP, COSY | DEVOTED | none | Morning on Theo's roof. He shows her the one painting he will never sell: her, asleep, from a night she doesn't remember |
+| R04 | Paint-Kissed Overalls | him | pants | THEO | ARTSY, LINEN | STREET, CASUAL | SPICE | ALLURE 3 | Theo paints a small aurora on her wrist with his finger. Then on her collarbone. He asks if he should stop. She says no |
+| R05 | Varsity Formal Tux | him | jacket | DANIEL | TAILORED, CLASSIC | GALA, CAMPUS | ACHE | TENDER 1 | Junior formal. Daniel came with someone else; they break up by the end of the night. He catches Alicia's eye across the room and mouths: save me |
+| R06 | Library Cashmere Wrap | her | jacket | DANIEL | KNIT, WARM | COSY, CAMPUS | SWEET | POISE 2 | Finals week, 3 a.m., the library. Daniel falls asleep on her shoulder. She stays still for an hour so she doesn't wake him |
+| R07 | Graduation Day Dress | her | dress | DANIEL | CLASSIC, TAILORED | OUTDOOR, GALA | DEVOTED | TENDER 3 | Graduation. Daniel finds her in the crowd, caps flying. He starts to say he's been in love with her since freshman year, and her friends drag her away |
+| R08 | Vellistra Gala Gown | her | dress | KAI | MIDNIGHT, SILK | GALA, NIGHT | DEVOTED | POISE 3 | Kai's first gala. He gives a speech about his father without saying his name. Only Alicia knows. Afterwards he can't speak, and she just holds his hand |
+| R09 | Observatory Coat | him | jacket | KAI | MIDNIGHT, FORMAL | OUTDOOR, ROOFTOP | ACHE | EDGE 2 | Kai's private observatory. Fifteen years of storm charts on the walls. He says he didn't want her to see it, didn't want her to think he's like his father |
+| R10 | Silk Midnight Shirt | him | shirt | KAI | SILK, SLEEK | NIGHT, ROOFTOP | SPICE | ALLURE 2 | The elevator stalls between floors. Kai, who controls everything, has no plan. He laughs, really laughs, and doesn't step back when she steps in |
+
+**Legendaries**
+
+| id | name | for | slot | guy | taste | setting | class | power-ups | cinematic (POV) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| L01 | The Proposal Coat | him | jacket | DANIEL | TAILORED, WARM | ROOFTOP, GALA | DEVOTED | TENDER 3 + POISE 3 | Daniel's timeline, years later. Snow on a campus rooftop where they first met. Daniel, older, kneels with no speech at all, just "It was always you." She says yes. The lights of the city go on one by one behind him |
+| L02 | LUMEN's Last Wall | her | dress | THEO | ARTSY, PASTEL | NIGHT, STREET | SPICE | ALLURE 3 + CHAOS 3 | Night. A giant mural of the two of them across a whole building. Sirens. Theo unmasks in front of the crowd and kisses her as the police lights wash over them. He doesn't run this time |
+| L03 | The Storm Tuxedo | him | jacket | KAI | MIDNIGHT, FORMAL | ROOFTOP, GALA | ACHE | EDGE 3 + TENDER 3 | Kai's glass rooftop under a faint aurora. He finally says it, every word he never let himself say, the way his father never did. The aurora flares as he kisses her, and for one second it looks like it's holding them both together |
+
+**Main-timeline memory (Fragment)**
+
+- M00 "The Catch": unlocked in the hub intro, not pullable. Shows the Fragment catching Alicia's splitting soul. No outfit, no boost. First card on the Memory Board.
+
+## Notes and open items
+
+**Location ids**
+
+FIELD\_PAST, ALICIA\_APT\_BEDROOM, LITTLE\_BEAN, ASTRA\_STUDIO, ASTRA\_HALLWAY, BLOOM\_TERRACE, SPLIT\_SCREEN, DORM\_ROOM, LIBRARY\_HALL, LIBRARY\_STEPS, DOYLE\_KITCHEN, BUSHWICK\_STREET, BUSHWICK\_ALLEY, ROOFTOP\_BUSHWICK, ALICIA\_APT\_KAI, VELLISTRA\_ROOFTOP, VELLISTRA\_BALCONY. All clay scenes, customised per player.
+
+**New outfit ids used in scripts**
+
+- Alicia.college1, Alicia.theo1, Alicia.kai1 (her clothes before each date)
+- Daniel.main1, Daniel.college1, Theo.main1, Theo.T1, Kai.main1, Connor.1
+- Existing from the old reference sheet: Alicia.1, Alicia.2, Daniel.1, Kai.1, Theo.1
+- On dates, Alicia (or the guy) appears in whatever the player styled.
+
+**Open items**
+
+- [ ] Soft fail target: the concept doc's Stability section says "restart the episode", but its Endings line and the bible say "back to the last completed season". The prototype uses restart the episode (crash can't happen in 5 episodes anyway).
+- [ ] Boost cap: the concept doc says x1.5 in the scoring table and +1.6 under Memories. Prototype uses x1.5.
+- [ ] Daniel timeline: the bible says each dates other people. D01 has both formal dates cancel, and R05 has Daniel with someone else who breaks up the same night. Check this stays inside the no-cheating rule.
+- [ ] Connor's surname (Doyle) and LUMEN as Theo's tag name are new. Confirm.
+- [ ] Maya appears by phone only in K01. The in-person meeting is saved for a later episode.
+- [ ] HB/MB basics carry one taste tag each so every guy is reachable. Check that basics alone hit about 40 to 50 per date once the scorer is built.
