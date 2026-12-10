@@ -314,48 +314,54 @@ IMG[HUB00.3.1]: Alicia back against the closed door, sliding to the floor. The s
 ALICIA: Okay. Breathe. There's a logical explanation for this.
 FX: HUM (rising)
 IMG[HUB00.3.2]: A spark of green-gold light peels out of Alicia's chest and hovers at eye level.
-FRAGMENT: Oh, finally. Do you know how long I've been stuck in there? It's cramped. You think very loudly.
+FRAGMENT: Oh. Hi. Whoa. You're big.
 ALICIA: I'm having a stroke.
-FRAGMENT: No. You're having a timeline collapse. Totally different. Much worse.
+FRAGMENT: I don't think so? Honestly, I don't know. I just got here.
 CHOICE HUB00.C2
   A: "What ARE you?"
   B: Throw a fabric swatch at it.
-  -> FRAGMENT: (A) Great question. No idea. (B) Rude. Also, I have no idea who I am. Next question.
+  A> FRAGMENT: I don't know. I was hoping you'd know.
+  B> FRAGMENT: Ow. Okay. I don't know what I am either, so that's fair.
 
 # SCENE HUB00.4 | ASTRA_STUDIO | night
-FRAGMENT: Here's what I know. The solar storm hit you. You couldn't choose between three lives, so you split into all three.
-FRAGMENT: You should have vanished, like people do in big storms. Instead, something caught you.
-ALICIA: Something?
-FRAGMENT: Me. I think. I don't remember deciding to. I just did.
-FRAGMENT: Want to see? I have exactly one memory, and it's yours.
-SYSTEM: UNLOCK memory card M00 "The Catch" (main timeline, Fragment)
+FRAGMENT: The light in the sky tonight. I was in it. Then I fell out of it, and into you.
+ALICIA: Into me?
+FRAGMENT: Don't ask me how. I don't remember anything before the storm. Not my name. Not what I am. Nothing.
+FRAGMENT: Except one thing. It came back while you were in that other life just now. Want to see?
+SYSTEM: UNLOCK memory card M00 "The Fall" (main timeline, Fragment)
 MEMORY: M00
-  IMG[HUB00.4.1]: POV from inside the light. The rooftop below, frozen. Alicia glowing, cracking into three beams. A spark dives and holds them together.
-  FRAGMENT (V.O.): Something told me: not her. Not this one. Not again.
-FRAGMENT: "Not again." I have no idea what that means. Don't ask.
+  IMG[HUB00.4.1]: POV from inside the light. The rooftop below, frozen. Alicia glowing, cracking into three beams. A spark dives toward her.
+  FRAGMENT (V.O.): Falling. Light everywhere. Her. And one thought: not again.
+FRAGMENT: "Not again." I have no idea what that means. But I want to.
 NAR: Not again. Mom vanished in a storm just like this one.
 
 # SCENE HUB00.5 | ASTRA_STUDIO | night
 IMG[HUB00.5.1]: The studio lights up around them: racks, corkboard, three portrait frames, a cracked glass meter.
+FRAGMENT: Here's the thing. Before you jumped, I had nothing. Now I have that.
+FRAGMENT: So I think when you jump, I remember. If you keep jumping, maybe I get all of me back.
+ALICIA: You want me to keep doing this? I just lived a whole other life by accident.
+FRAGMENT: And how was he?
+CHOICE HUB00.C3
+  A: "...Actually, kind of wonderful."
+  B: "That's not the point."
+  A> FRAGMENT: See? Everybody wins.
+  B> FRAGMENT: That's a yes. I'm made of light, not stupid.
 STAB: show (current value, about 48.5)
-FRAGMENT: That cracked glass is your Timeline Stability. It was at a hundred before tonight. Look at it now.
-FRAGMENT: You're jumping between three lives, and they weren't built for that. Every jump wears them down. If it hits zero, everything breaks.
-ALICIA: So how do I stop jumping?
-FRAGMENT: Figure out why you split. Until then, you hold the timelines together.
-ALICIA: How?
-FRAGMENT: Connection. Each of those men pulls one life toward you. The closer you get to him, the stronger that life gets. Also, I get a little less blurry.
+ALICIA: And what's that? The cracked glass on the wall?
+FRAGMENT: No idea. It showed up when we got here. It says Timeline Stability.
+FRAGMENT: It was at a hundred when I fell. Now it's not. I'd rather not find out what zero does.
 SYSTEM: tutorial highlights in order
   1. Portraits: Tap a portrait to enter his timeline.
   2. Wardrobe: Your outfits. Pull for more here. Outfits from his timeline carry memories of him.
   3. Memory Board: Memories you've unlocked. Wearing his memories on a date helps.
   4. Stability: Great dates push it up. Bad dates push it down.
-FRAGMENT: And dress well. Apparently that matters in every reality.
+FRAGMENT: So. You go see them. I get my memories back. Deal?
 
 # SCENE HUB00.6 | ASTRA_STUDIO | night
 IMG[HUB00.6.1]: Two of the three portraits glow. Knocking on the studio door, soft.
 DANIEL (O.S.): Ally? I'm not mad. I'm just out here. Whenever you're ready.
-FRAGMENT: Cute. Not now. Pick a life.
-NAR: I don't know what I want. Apparently, that's the problem.
+FRAGMENT: Sweet. Not now, though. Pick a life.
+NAR: I came down here to stop this. Instead, I'm deciding who to see first.
 SYSTEM: return to hub, the two unvisited timelines open
 END
 ```
@@ -699,20 +705,20 @@ Short lines the Fragment says in the hub. Pick one at random per trigger; never 
 
 | Trigger | Lines |
 | --- | --- |
-| Enter hub | "Back already? Which life did you break this time." / "Oh good, you're alive. Mostly." / "I counted the seconds you were gone. Don't ask why. I don't know why." |
+| Enter hub | "You're back! Something came back with you. A smell. Oranges? Keep going." / "Oh good, you're alive. Mostly." / "While you were gone I remembered a song. Just the hum. It's mine, I think." / "I counted the seconds you were gone. Don't ask why. I don't know why." |
 | Open Wardrobe | "Clothes. The fate of reality rests on clothes. Fine." / "Wear the shiny one. Trust me. I have no idea why I trust me." |
 | Free pull ready | "Free pull. Even I can't complain about free." |
 | Pull: common | "Cute. Practical. Like a cardigan with feelings." |
 | Pull: rare | "Ooh. That one hums. I like things that hum." |
 | Pull: legendary | "...Okay. Okay. I felt that one. Don't look at me." |
-| Memory Board | "Every memory's a thread. Pull enough threads, maybe I find my name." |
+| Memory Board | "Every time you jump, I get a little more back. Maybe one day, my name." |
 | Stability above 40 | "Holding. Barely. Like your posture." |
-| Stability 20 to 40 | "The walls are getting thin. I can hear the other lives breathing." |
+| Stability 20 to 40 | "That glass thing looks worse. I don't like it. I don't know why I don't like it." |
 | Stability under 20 | "Alicia. I'm serious now. Do something good. Fast." |
-| After a HIGH date | "See? Connection. Told you. Also, nice outfit." / "I felt that. Something clicked back into place." |
+| After a HIGH date | "I felt that. Something clicked back into place." / "He really likes you. And I just remembered rain on a window. Weird." |
 | After a FAIL | "That cost us. I felt it in my... whatever I have." |
 | Idle 30 s | "Three men. One you. Zero answers. Love that for us." / "Daniel's still outside, by the way. He brought soup." |
-| Chemistry milestone (any guy) | "Something came back. A smell. Oranges? Doesn't matter. Keep going." |
+| Chemistry milestone (any guy) | "Something came back. A voice. Not yours. Keep going." |
 
 ## Commons for her (50)
 
@@ -857,7 +863,7 @@ Rares carry a short visual novel memory scene (4 to 8 beats). Legendaries carry 
 
 **Main-timeline memory (Fragment)**
 
-- M00 "The Catch": unlocked in the hub intro, not pullable. Shows the Fragment catching Alicia's splitting soul. No outfit, no boost. First card on the Memory Board.
+- M00 "The Fall": unlocked in the hub intro, not pullable. The Fragment's only memory: falling out of the storm toward Alicia. No outfit, no boost. First card on the Memory Board.
 
 ## Notes and open items
 

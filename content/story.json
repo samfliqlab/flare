@@ -719,7 +719,7 @@
      "t": "say",
      "who": "FRAGMENT",
      "tone": "",
-     "text": "Oh, finally. Do you know how long I've been stuck in there? It's cramped. You think very loudly."
+     "text": "Oh. Hi. Whoa. You're big."
     },
     {
      "t": "say",
@@ -731,7 +731,7 @@
      "t": "say",
      "who": "FRAGMENT",
      "tone": "",
-     "text": "No. You're having a timeline collapse. Totally different. Much worse."
+     "text": "I don't think so? Honestly, I don't know. I just got here."
     },
     {
      "t": "choice",
@@ -757,7 +757,7 @@
         "t": "say",
         "who": "FRAGMENT",
         "tone": "",
-        "text": "Great question. No idea."
+        "text": "I don't know. I was hoping you'd know."
        }
       ],
       "B": [
@@ -765,7 +765,7 @@
         "t": "say",
         "who": "FRAGMENT",
         "tone": "",
-        "text": "Rude. Also, I have no idea who I am. Next question."
+        "text": "Ow. Okay. I don't know what I am either, so that's fair."
        }
       ]
      }
@@ -780,31 +780,25 @@
      "t": "say",
      "who": "FRAGMENT",
      "tone": "",
-     "text": "Here's what I know. The solar storm hit you. You couldn't choose between three lives, so you split into all three."
-    },
-    {
-     "t": "say",
-     "who": "FRAGMENT",
-     "tone": "",
-     "text": "You should have vanished, like people do in big storms. Instead, something caught you."
+     "text": "The light in the sky tonight. I was in it. Then I fell out of it, and into you."
     },
     {
      "t": "say",
      "who": "ALICIA",
      "tone": "",
-     "text": "Something?"
+     "text": "Into me?"
     },
     {
      "t": "say",
      "who": "FRAGMENT",
      "tone": "",
-     "text": "Me. I think. I don't remember deciding to. I just did."
+     "text": "Don't ask me how. I don't remember anything before the storm. Not my name. Not what I am. Nothing."
     },
     {
      "t": "say",
      "who": "FRAGMENT",
      "tone": "",
-     "text": "Want to see? I have exactly one memory, and it's yours."
+     "text": "Except one thing. It came back while you were in that other life just now. Want to see?"
     },
     {
      "t": "system",
@@ -818,13 +812,13 @@
       {
        "t": "img",
        "code": "HUB00.4.1",
-       "text": "POV from inside the light. The rooftop below, frozen. Alicia glowing, cracking into three beams. A spark dives and holds them together."
+       "text": "POV from inside the light. The rooftop below, frozen. Alicia glowing, cracking into three beams. A spark dives toward her."
       },
       {
        "t": "say",
        "who": "FRAGMENT",
        "tone": "V.O.",
-       "text": "Something told me: not her. Not this one. Not again."
+       "text": "Falling. Light everywhere. Her. And one thought: not again."
       }
      ]
     },
@@ -832,7 +826,7 @@
      "t": "say",
      "who": "FRAGMENT",
      "tone": "",
-     "text": "\"Not again.\" I have no idea what that means. Don't ask."
+     "text": "\"Not again.\" I have no idea what that means. But I want to."
     },
     {
      "t": "nar",
@@ -850,44 +844,87 @@
      "text": "The studio lights up around them: racks, corkboard, three portrait frames, a cracked glass meter."
     },
     {
+     "t": "say",
+     "who": "FRAGMENT",
+     "tone": "",
+     "text": "Here's the thing. Before you jumped, I had nothing. Now I have that."
+    },
+    {
+     "t": "say",
+     "who": "FRAGMENT",
+     "tone": "",
+     "text": "So I think when you jump, I remember. If you keep jumping, maybe I get all of me back."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "You want me to keep doing this? I just lived a whole other life by accident."
+    },
+    {
+     "t": "say",
+     "who": "FRAGMENT",
+     "tone": "",
+     "text": "And how was he?"
+    },
+    {
+     "t": "choice",
+     "id": "HUB00.C3",
+     "date": false,
+     "options": [
+      {
+       "id": "A",
+       "text": "“...Actually, kind of wonderful.”",
+       "effects": []
+      },
+      {
+       "id": "B",
+       "text": "“That's not the point.”",
+       "effects": []
+      }
+     ],
+     "pu": null,
+     "roll": false,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "FRAGMENT",
+        "tone": "",
+        "text": "See? Everybody wins."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "FRAGMENT",
+        "tone": "",
+        "text": "That's a yes. I'm made of light, not stupid."
+       }
+      ]
+     }
+    },
+    {
      "t": "stab",
      "op": "show"
     },
     {
      "t": "say",
-     "who": "FRAGMENT",
-     "tone": "",
-     "text": "That cracked glass is your Timeline Stability. It was at a hundred before tonight. Look at it now."
-    },
-    {
-     "t": "say",
-     "who": "FRAGMENT",
-     "tone": "",
-     "text": "You're jumping between three lives, and they weren't built for that. Every jump wears them down. If it hits zero, everything breaks."
-    },
-    {
-     "t": "say",
      "who": "ALICIA",
      "tone": "",
-     "text": "So how do I stop jumping?"
+     "text": "And what's that? The cracked glass on the wall?"
     },
     {
      "t": "say",
      "who": "FRAGMENT",
      "tone": "",
-     "text": "Figure out why you split. Until then, you hold the timelines together."
-    },
-    {
-     "t": "say",
-     "who": "ALICIA",
-     "tone": "",
-     "text": "How?"
+     "text": "No idea. It showed up when we got here. It says Timeline Stability."
     },
     {
      "t": "say",
      "who": "FRAGMENT",
      "tone": "",
-     "text": "Connection. Each of those men pulls one life toward you. The closer you get to him, the stronger that life gets. Also, I get a little less blurry."
+     "text": "It was at a hundred when I fell. Now it's not. I'd rather not find out what zero does."
     },
     {
      "t": "system",
@@ -903,7 +940,7 @@
      "t": "say",
      "who": "FRAGMENT",
      "tone": "",
-     "text": "And dress well. Apparently that matters in every reality."
+     "text": "So. You go see them. I get my memories back. Deal?"
     },
     {
      "t": "scene",
@@ -926,11 +963,11 @@
      "t": "say",
      "who": "FRAGMENT",
      "tone": "",
-     "text": "Cute. Not now. Pick a life."
+     "text": "Sweet. Not now, though. Pick a life."
     },
     {
      "t": "nar",
-     "text": "I don't know what I want. Apparently, that's the problem."
+     "text": "I came down here to stop this. Instead, I'm deciding who to see first."
     },
     {
      "t": "system",

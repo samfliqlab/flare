@@ -101,7 +101,7 @@ export function MemoryViewer() {
     return (
       <div className="mem-view" onClick={close}>
         <Img code="HUB00.4.1" className="kb" />
-        <div className="cap dialogue nar" style={{ position: 'absolute' }}><p>Something told me: not her. Not this one. Not again.</p></div>
+        <div className="cap dialogue nar" style={{ position: 'absolute' }}><p>Falling. Light everywhere. Her. And one thought: not again.</p></div>
         <Orb style={{ right: 20, top: 60 }} />
       </div>
     );

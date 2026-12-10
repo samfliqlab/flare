@@ -64,10 +64,10 @@ export function MemoryBoard() {
         {g === 'MAIN' ? (
           <div className="board">
             {s.memories.includes('M00') ? (
-              <button className="mem-tile" onClick={() => set({ memoryView: 'M00' })}><Img code="HUB00.4.1" /><span className="t">The Catch</span></button>
+              <button className="mem-tile" onClick={() => set({ memoryView: 'M00' })}><Img code="HUB00.4.1" /><span className="t">The Fall</span></button>
             ) : <div className="mem-tile locked">?</div>}
-            {[1, 2, 3, 4, 5].map((k) => <div key={k} className="mem-tile locked" title="Grows with chemistry">✦</div>)}
-            <p className="fine" style={{ gridColumn: '1 / -1' }}>The Fragment remembers more as your chemistry grows. Each memory is a clue to who she is.</p>
+            {[1, 2, 3, 4, 5].map((k) => <div key={k} className="mem-tile locked" title="Jump timelines to unlock">✦</div>)}
+            <p className="fine" style={{ gridColumn: '1 / -1' }}>Every time you jump timelines, the Fragment remembers a little more.</p>
           </div>
         ) : (
           <div className="board">
