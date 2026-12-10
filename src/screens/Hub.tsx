@@ -27,7 +27,7 @@ export function Hub() {
     <div className="screen hub">
       <Backdrop code={`STUDIO.${s.studio.design}`} push={false} />
       {s.stab < 40 && <div className="ambient-glitch" style={{ opacity: (40 - s.stab) / 40 }} />}
-      <TopBar><StabMeter onClick={() => set({ bubble: { text: `Timeline Stability: ${s.stab}. Great dates push it up, bad ones push it down. If it hits zero, the episode snaps back.`, key: Date.now() } })} /></TopBar>
+      <TopBar><StabMeter onClick={() => set({ bubble: { text: `Timeline Stability: ${s.stab}. Great dates push it up, bad ones push it down. If the timelines break down, something bad happens.`, key: Date.now() } })} /></TopBar>
 
       <div className="portraits">
         {GUYS.map((g) => {

@@ -349,7 +349,7 @@ CHOICE HUB00.C3
 STAB: show (current value, about 48.5)
 ALICIA: And what's that? The cracked glass on the wall?
 FRAGMENT: No idea. It showed up when we got here. It says Timeline Stability.
-FRAGMENT: It was at a hundred when I fell. Now it's not. I'd rather not find out what zero does.
+FRAGMENT: It was at a hundred when I fell. Now it's not. If the timelines break down, something bad happens. I can feel it.
 SYSTEM: tutorial highlights in order
   1. Portraits: Tap a portrait to enter his timeline.
   2. Wardrobe: Your outfits. Pull for more here. Outfits from his timeline carry memories of him.
