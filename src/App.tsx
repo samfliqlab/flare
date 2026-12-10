@@ -2,7 +2,7 @@ import { useGame } from './state/store';
 import { StoryScreen } from './screens/Story';
 import { Hub, TimelineScreen } from './screens/Hub';
 import { Design, MemoryBoard, Wardrobe } from './screens/Wardrobe';
-import { MemoryViewer, PullOverlay } from './screens/Pull';
+import { MemCard, MemoryViewer, PullOverlay } from './screens/Pull';
 import { Confirm, Crash, Dev, EndCard, PurchaseConfirm, Store, Title } from './screens/Meta';
 import { Toasts } from './components/Bits';
 
@@ -19,6 +19,7 @@ export default function App() {
       {screen === 'design' && <Design />}
       {screen === 'end' && <EndCard />}
       <PullOverlay />
+      <MemCard />
       <MemoryViewer />
       <Store />
       <PurchaseConfirm />

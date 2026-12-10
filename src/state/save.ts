@@ -1,4 +1,4 @@
-import { config, GUYS, type Guy, type Node, type PUCat, type Rarity, type ResultKey, type Slot } from '../content';
+import { config, GUYS, type Guy, type Node, type Timeline, type PUCat, type Rarity, type ResultKey, type Slot } from '../content';
 import type { Breakdown } from '../game/scoring';
 
 export interface PUOption { key: string; cat: PUCat; stars: number; itemId: string | null; rolled?: boolean; text?: string; reply?: string; thought?: string; loading?: boolean }
@@ -10,7 +10,8 @@ export interface DateRun {
   rerollUsed: boolean;
   score?: Breakdown;
   liveUrl?: string;
-  puUsed: string[];      // PUOption keys already fired this date
+  puUsed: string[];
+  look?: { key: string; url: string };   // the latest live render of the current look      // PUOption keys already fired this date
 }
 export interface Run {
   ep: string;
@@ -22,7 +23,10 @@ export interface Run {
   date: DateRun | null;
   lastDate: { date: Node; result: Node | null } | null;
   fx: { name: string; key: number } | null;
-  block: null | 'styling' | 'reveal' | 'pull' | 'memory' | 'split' | 'tutorial';
+  block: null | 'styling' | 'reveal' | 'pull' | 'memory' | 'split' | 'tutorial' | 'place' | 'timeline' | 'memcard';
+  place: { code: string | null; name: string } | null;
+  timelineCard: Timeline | null;
+  skipping: boolean;
   pull: { kind: 'FREE' | 'PAID' | 'GIFT'; fixed?: string } | null;
   memory: string | null;
   tutorial: string[] | null;
@@ -38,13 +42,14 @@ export interface Settings {
 }
 
 export interface Save {
-  v: 1;
+  v: 2;
   wallet: { gems: number; coins: number };
   chem: Record<Guy, number>;
   stab: number;
   stabVisible: boolean;
   owned: Record<string, { charges: number | null; seen: boolean }>;
   memories: string[];
+  lockedMem: string[];           // items pulled before the split: their memories unlock in his timeline
   pity: number;
   totalPulls: number;
   hadLegendary: boolean;
@@ -62,13 +67,14 @@ export interface Save {
 
 export function newSave(): Save {
   return {
-    v: 1,
+    v: 2,
     wallet: { ...config.wallet },
     chem: Object.fromEntries(GUYS.map((g) => [g, 0])) as Record<Guy, number>,
     stab: config.stability.start,
     stabVisible: false,
     owned: {},
     memories: [],
+    lockedMem: [],
     pity: 0,
     totalPulls: 0,
     hadLegendary: false,

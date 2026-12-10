@@ -1,97 +1,123 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useGame } from '../state/store';
-import { Img } from '../components/Media';
-import { ItemCard, Gem, StabMeter, TopBar } from '../components/Bits';
-import { config, GUY_INFO, items, SLOT_LABEL, story, type Slot } from '../content';
-import { itemHints, scoreDate } from '../game/scoring';
+import { mediaUrl } from '../components/Media';
+import { ItemCard, Gem, Logo } from '../components/Bits';
+import { config, items, SLOT_LABEL, story, type Slot } from '../content';
+import { itemHints } from '../game/scoring';
+import { cachedLook, forgetLook, lookKey, renderLook } from '../live/looks';
 import { audio } from '../audio/audio';
 
 export const DATE_TITLE: Record<string, string> = {
-  TUT01: 'Style the storm look',
-  D01: 'Dress for the Winter Formal',
+  TUT01: 'The storm look',
+  D01: 'The Winter Formal',
   T01: 'Disguise Theo',
-  K01: 'Dress for the Vellistra Gala',
+  K01: 'The Vellistra Gala',
 };
 
+const SLOT_ICON: Record<Slot, string> = { dress: '👗', shoes: '👠', shirt: '👕', pants: '👖', handbag: '👜', jacket: '🧥' };
+const HIS_ICON: Partial<Record<Slot, string>> = { shoes: '👞' };
+
+/** Cover Club style: the character stays on screen wearing the look; slots along the bottom open a drawer. */
 export function Styling() {
   const s = useGame((x) => x.save);
   const run = s.run!;
   const dr = run.date!;
   const d = story.dates[dr.id];
   const { wear, confirmLook, stylingPull } = useGame.getState();
-  const [slot, setSlot] = useState<Slot>(d.slots[0]);
-  const [tipIdx, setTipIdx] = useState(0);
+  const [open, setOpen] = useState<Slot | null>(null);
+  const [tip, setTip] = useState(0);
   const forWho = d.who === 'HER' ? 'her' : 'him';
-  const score = useMemo(() => scoreDate(d, dr.worn), [d, dr.worn]);
-  const owned = items.filter((i) => s.owned[i.id] && i.for === forWho && i.slot === slot)
-    .sort((a, b) => ['legendary', 'rare', 'common', 'basic'].indexOf(a.rarity) - ['legendary', 'rare', 'common', 'basic'].indexOf(b.rarity));
   const filled = d.slots.every((sl) => dr.worn[sl]);
-  const accent = d.guy ? GUY_INFO[d.guy].accent : '#7dffc4';
-  const pct = Math.min(100, (score.total / 90) * 100);
+  const live = s.settings.live && !!s.settings.proxyUrl;
+
+  // the picture of her (or him): the latest live render of this exact look, else the last one, else the base
+  const key = lookKey(d.id, dr.worn);
+  const [shown, setShown] = useState<string>(() => cachedLook(key) ?? mediaUrl(`LOOK.${d.id}`));
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const latest = useRef(key);
+  useEffect(() => {
+    latest.current = key;
+    const hit = cachedLook(key);
+    if (hit) { setShown(hit); setBusy(false); return; }
+    if (!Object.values(dr.worn).some(Boolean)) { setShown(mediaUrl(`LOOK.${d.id}`)); setBusy(false); return; }
+    if (!live) { setFailed(true); return; }
+    setBusy(true);
+    const t = setTimeout(() => {
+      renderLook(s.settings.proxyUrl, d.id, dr.worn, config.live.revealTimeoutMs)
+        .then((url) => { if (latest.current === key) { setShown(url); setBusy(false); setFailed(false); audio.sfx('common'); } })
+        .catch(() => { if (latest.current === key) { setBusy(false); setFailed(true); } });
+    }, 700);
+    return () => clearTimeout(t);
+  }, [key, live]);
+
+  const owned = useMemo(() => (open ? items.filter((i) => s.owned[i.id] && i.for === forWho && i.slot === open)
+    .sort((a, b) => ['legendary', 'rare', 'common', 'basic'].indexOf(a.rarity) - ['legendary', 'rare', 'common', 'basic'].indexOf(b.rarity)) : []), [open, s.owned]);
+  const worn = d.slots.map((sl) => dr.worn[sl]).filter(Boolean) as string[];
+  const tips = d.tips ?? [];
+  const tipNow = !d.guy ? (filled ? tips[2] : worn.length ? tips[1] : open ? tips[1] : tips[0]) : null;
+  useEffect(() => setTip((t) => t + 1), [tipNow]);
 
   return (
-    <div className="screen styling">
-      <div className="shot-layer"><Img code={`VENUE.${d.id}`} /><div className="vignette" /></div>
-      <TopBar back={() => useGame.getState().go('hub')} title="Hub"><StabMeter /></TopBar>
-      <div className="brief-banner">
+    <div className="screen styling2">
+      <div className="look-stage">
+        <img key={shown} className="look-img" src={shown} alt="" onError={() => { forgetLook(key); setShown(mediaUrl(`LOOK.${d.id}`)); }} />
+        {busy && <div className="look-busy"><span className="spinner" /></div>}
+        {/* without live renders, the pieces she has on show beside her */}
+        {failed && !busy && worn.length > 0 && (
+          <div className="look-chips">{worn.map((id) => <img key={id} src={mediaUrl(`ITEM.${id}`)} alt="" />)}</div>
+        )}
+      </div>
+
+      <div className="topbar story-bar">
+        <Logo size={18} />
+        <span className="spacer" />
+        <span className="pill"><Gem /> {s.wallet.gems.toLocaleString()}</span>
+      </div>
+      <div className="date-head">
         <h2>{DATE_TITLE[d.id] ?? 'Style the date'}</h2>
         <p>{d.brief}</p>
       </div>
-      {d.guy && (
-        <div className="chem-meter">
-          <div className="row"><span style={{ color: accent }}>CHEMISTRY WITH {GUY_INFO[d.guy].short.toUpperCase()}</span><span className="total">{score.total}</span></div>
-          <div className="track">
-            <div className="fill" style={{ width: `${pct}%` }} />
-            <div className="mark" style={{ left: `${(config.results.PASS.min / 90) * 100}%` }}><span>Pass</span></div>
-            <div className="mark" style={{ left: `${(config.results.HIGH.min / 90) * 100}%` }}><span>High</span></div>
+      {tipNow && <div className="coach" key={tip}>{tipNow}</div>}
+
+      {open && (
+        <div className="drawer" key={open}>
+          <div className="drawer-head">
+            <b>{SLOT_LABEL[open]}</b>
+            <button className="icon-btn" onClick={() => setOpen(null)} aria-label="Close">✕</button>
           </div>
-          <div className="parts"><span>♥ Taste <b>{score.taste}</b>/30</span><span>⌖ Setting <b>{score.setting}</b>/30</span><span>✦ Boost <b>×{score.mult.toFixed(2)}</b></span></div>
-        </div>
-      )}
-      {!d.guy && d.tips && tipIdx < d.tips.length && (
-        <div className="chem-meter" onClick={() => setTipIdx(tipIdx + 1)}>
-          <div className="row"><span style={{ color: 'var(--aurora)' }}>TUTORIAL · {tipIdx + 1}/{d.tips.length}</span><span className="fine">tap</span></div>
-          <div style={{ marginTop: 6, fontSize: 13 }}>{TIP_TEXT[d.tips[tipIdx]] ?? d.tips[tipIdx]}</div>
-        </div>
-      )}
-      <div className="sheet">
-        <div className="grip" />
-        <div className="slot-tabs">
-          {d.slots.map((sl) => (
-            <button key={sl} className={`slot-tab ${sl === slot ? 'on' : ''}`} onClick={() => { audio.sfx('tap'); setSlot(sl); }}>
-              {SLOT_LABEL[sl]}{dr.worn[sl] && <span className="dot" />}
-            </button>
-          ))}
-        </div>
-        <div className="slot-title">
-          <span>{SLOT_LABEL[slot]}</span>
-          <button className="btn primary small" disabled={!filled} onClick={confirmLook}>{filled ? 'Done ✓' : `${d.slots.filter((x) => dr.worn[x]).length}/${d.slots.length}`}</button>
-        </div>
-        <div className="scroll" style={{ flex: 1, minHeight: 0 }}>
-          <div className="grid3">
-            <button className="card pull-card" onClick={() => stylingPull()}>
-              <span style={{ fontSize: 26 }}>🎁</span>
-              <span style={{ fontSize: 11, fontWeight: 800 }}>Pull a piece</span>
-              <span className="pill" style={{ padding: '3px 8px', fontSize: 11 }}><Gem size={12} /> {config.prices.chest}</span>
-            </button>
-            {owned.map((it) => {
-              const ch = s.owned[it.id].charges;
-              const on = dr.worn[slot] === it.id;
-              return (
-                <ItemCard key={it.id} item={it} on={on} out={ch === 0} charges={ch} hints={itemHints(d, it.id)}
-                  onClick={() => { if (ch === 0) { useGame.getState().toast('No charges left on this piece'); return; } audio.sfx('tap'); wear(slot, on ? null : it.id); if (!on) { const i = d.slots.indexOf(slot); const nxt = d.slots.find((x, k) => k > i && !dr.worn[x]); if (nxt) setTimeout(() => setSlot(nxt), 250); } }} />
-              );
-            })}
+          <div className="scroll drawer-grid">
+            <div className="grid3">
+              <button className="card pull-card" onClick={() => stylingPull()}>
+                <span style={{ fontSize: 24 }}>🎁</span>
+                <span style={{ fontSize: 11, fontWeight: 800 }}>Pull</span>
+                <span className="pill" style={{ padding: '3px 8px', fontSize: 11 }}><Gem size={12} /> {config.prices.chest}</span>
+              </button>
+              {owned.map((it) => {
+                const ch = s.owned[it.id].charges;
+                const on = dr.worn[open] === it.id;
+                const h = d.guy ? itemHints(d, it.id) : undefined;
+                return (
+                  <ItemCard key={it.id} item={it} on={on} out={ch === 0} hints={h && h.taste ? { taste: true, setting: false, boost: false } : undefined}
+                    onClick={() => { if (ch === 0) { useGame.getState().toast('This piece needs a rest'); return; } audio.sfx('tap'); wear(open, on ? null : it.id); }} />
+                );
+              })}
+            </div>
           </div>
         </div>
+      )}
+
+      <div className="slot-bar">
+        {d.slots.map((sl) => {
+          const id = dr.worn[sl];
+          return (
+            <button key={sl} className={`slot-btn ${open === sl ? 'on' : ''} ${id ? 'filled' : ''}`} onClick={() => { audio.sfx('tap'); setOpen(open === sl ? null : sl); }} aria-label={SLOT_LABEL[sl]}>
+              {id ? <img src={mediaUrl(`ITEM.${id}`)} alt="" /> : <span className="ic">{(forWho === 'him' && HIS_ICON[sl]) || SLOT_ICON[sl]}</span>}
+            </button>
+          );
+        })}
+        <button className="btn primary done-btn" disabled={!filled} onClick={() => { setOpen(null); confirmLook(); }}>Done</button>
       </div>
     </div>
   );
 }
-
-const TIP_TEXT: Record<string, string> = {
-  'slot tabs': 'Pick a piece for every slot. Tabs along the top switch slots.',
-  'tags shown on items': '♥ means he loves it, ⌖ means it fits the setting, ✦ means a memory boost.',
-  'score bar fills live': 'On real dates a chemistry bar fills as you style. Aim for High.',
-  'try R01 for the bonus look': 'Try Theo\'s Aurora Print Slip Dress. Gifts from the guys carry memories.',
-};

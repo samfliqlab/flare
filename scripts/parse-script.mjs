@@ -1,14 +1,14 @@
-// Parses docs/prototype-script-v1.md (the plain-text script format) into game JSON:
+// Parses docs/prototype-script-v2.md (the plain-text script format) into game JSON:
 //   content/story.json  episodes -> flat node lists (with nested branches)
 //   content/items.json  every wearable item (basics, commons, rares, legendaries)
 // Usage: node scripts/parse-script.mjs
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
-const md = await readFile('docs/prototype-script-v1.md', 'utf8');
+const md = await readFile('docs/prototype-script-v2.md', 'utf8');
 
 // ---------- story ----------
 const blocks = [...md.matchAll(/```text\n([\s\S]*?)```/g)].map((m) => m[1]);
-const KEYWORDS = new Set(['IMG', 'NAR', 'FX', 'PU', 'ROLL', 'CHEM', 'STAB', 'PULL', 'DATE', 'RESULT', 'GOTO', 'UNLOCK', 'END', 'PLACEHOLDER', 'SYSTEM', 'MEMORY', 'RESULT_FIXED', 'AFTER_FIRST_EPISODE', 'CHAR', 'CHOICE']);
+const KEYWORDS = new Set(['IMG', 'NAR', 'FX', 'PU', 'ROLL', 'CHEM', 'STAB', 'PULL', 'DATE', 'RESULT', 'GOTO', 'UNLOCK', 'END', 'PLACEHOLDER', 'SYSTEM', 'MEMORY', 'RESULT_FIXED', 'AFTER_FIRST_EPISODE', 'CHAR', 'CHOICE', 'PLACE', 'TIMELINE', 'FIRST', 'LATER']);
 const GUYS = ['DANIEL', 'THEO', 'KAI'];
 
 function chemOf(s) {
@@ -21,7 +21,10 @@ function lineNodes(raw, ctx) {
   const line = raw.trim();
   if (!line) return [];
   let m;
-  if ((m = line.match(/^IMG:\s*(.*)$/))) return [{ t: 'img', code: ctx.nextImg(), text: m[1] }];
+  if ((m = line.match(/^(FIRST|LATER):\s*(.*)$/))) return lineNodes(m[2], ctx).map((n) => ({ ...n, cond: m[1].toLowerCase() }));
+  if ((m = line.match(/^IMG(?:\[([\w.]+)\])?:\s*(.*)$/))) return [{ t: 'img', code: m[1] ?? ctx.nextImg(), text: m[2] }];
+  if ((m = line.match(/^PLACE(?:\[([\w.]+)\])?:\s*(.*)$/))) return [{ t: 'place', code: m[1] ?? null, name: m[2] }];
+  if ((m = line.match(/^TIMELINE:\s*(DANIEL|THEO|KAI|MAIN)$/))) return [{ t: 'timeline', guy: m[1] }];
   if (line.startsWith('CHAR:')) return [];
   if ((m = line.match(/^NAR:\s*(.*?)(\s*->\s*replay DATE (\w+))?$/))) {
     const out = [{ t: 'nar', text: m[1] }];
@@ -128,7 +131,8 @@ for (const block of blocks.filter((b) => b.includes("== EPISODE"))) {
       for (const l of takeIndented()) {
         const s = l.trim();
         let mm;
-        if ((mm = s.match(/^([AB]):\s*(.*)$/))) node.options.push({ id: mm[1], ...parseOption(mm[2]) });
+        if ((mm = s.match(/^([AB])>\s*(.*)$/))) { node.replies ??= {}; (node.replies[mm[1]] ??= []).push(...lineNodes(mm[2], ctx)); }
+        else if ((mm = s.match(/^([AB]):\s*(.*)$/))) node.options.push({ id: mm[1], ...parseOption(mm[2]) });
         else if ((mm = s.match(/^PU:\s*(.*)$/))) node.pu = mm[1].split(/,\s*/);
         else if (s === 'ROLL') node.roll = true;
         else if ((mm = s.match(/^->\s*([A-Z]+)(?:\s*\(([^)]*)\))?:\s*(.*)$/))) {

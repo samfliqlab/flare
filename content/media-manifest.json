@@ -193,13 +193,21 @@
   },
   {
    "size": "portrait",
+   "refs": [],
+   "code": "OP00.N1",
+   "group": "scene",
+   "loc": "ALICIA_APT_BEDROOM",
+   "prompt": "A small flat-screen TV on a dresser in a bedroom at dawn, showing a morning news broadcast: a female news anchor at a desk, and behind her on the screen a dramatic image of the sun erupting a huge solar flare. No readable text anywhere."
+  },
+  {
+   "size": "portrait",
    "refs": [
     "kai"
    ],
    "code": "OP00.3.1",
    "group": "scene",
    "loc": "LITTLE_BEAN",
-   "prompt": "Warm corner cafe, sun through the bay window. Kai (wearing a navy overshirt over a white tee, a silver watch) already at their usual table, two cups waiting. He looks up, half-smile."
+   "prompt": "Kai (wearing a navy overshirt over a white tee, a silver watch) already at their usual table, two cups waiting. He looks up, half-smile."
   },
   {
    "size": "portrait",
@@ -247,7 +255,7 @@
    "code": "OP00.7.1",
    "group": "scene",
    "loc": "BLOOM_TERRACE",
-   "prompt": "Wide. Fairy-lit rooftop garden, Brooklyn skyline. The sky is starting to ripple green. Alicia (wearing a cream cable-knit sweater dress under a camel wool coat, gold hoops) wrapped in the blanket, face tilted up."
+   "prompt": "Wide. Fairy-lit rooftop garden, Brooklyn skyline. The sky is starting to ripple green. Alicia wrapped in the blanket."
   },
   {
    "size": "portrait",
@@ -278,6 +286,16 @@
    "group": "scene",
    "loc": "BLOOM_TERRACE",
    "prompt": "Low angle on the rooftop at night: the young man kneels on one knee holding an open ring box, eyes burning with emotion, wearing a midnight-blue tuxedo, green aurora above."
+  },
+  {
+   "size": "portrait",
+   "refs": [
+    "alicia"
+   ],
+   "code": "OP00.N2",
+   "group": "scene",
+   "loc": "BLOOM_TERRACE",
+   "prompt": "Close-up of the young woman on the rooftop at night wrapped in a wool blanket, shocked and frightened, staring down at someone kneeling in front of her, the green aurora above pulsing, a faint digital glitch distortion in the light."
   },
   {
    "size": "portrait",
@@ -318,7 +336,7 @@
    "code": "HUB00.1.2",
    "group": "scene",
    "loc": "BLOOM_TERRACE",
-   "prompt": "Alicia runs for the stairwell door, blanket falling off. Daniel half-stands, hand out, ring still open."
+   "prompt": "Alicia runs for the stairwell door, blanket falling off. Daniel half-stands, ring still open."
   },
   {
    "size": "portrait",
@@ -360,11 +378,7 @@
   },
   {
    "size": "portrait",
-   "refs": [
-    "daniel",
-    "theo",
-    "kai"
-   ],
+   "refs": [],
    "code": "HUB00.5.1",
    "group": "scene",
    "loc": "ASTRA_STUDIO",
@@ -386,11 +400,13 @@
    "code": "D01.1.1",
    "group": "scene",
    "loc": "DORM_ROOM",
-   "prompt": "Alicia (wearing an oversized grey hoodie, hair in a messy bun) blinks awake at a cluttered dorm desk. Sketchbooks, fabric swatches, a mini fridge with polaroids. Snow outside."
+   "prompt": "Alicia (wearing an oversized grey hoodie, hair in a messy bun) blinks awake at a cluttered dorm desk. Snow outside."
   },
   {
    "size": "portrait",
-   "refs": [],
+   "refs": [
+    "daniel"
+   ],
    "code": "D01.1.2",
    "group": "scene",
    "loc": "DORM_ROOM",
@@ -432,7 +448,7 @@
    "code": "D01.3.1",
    "group": "scene",
    "loc": "LIBRARY_HALL",
-   "prompt": "Wide. Old library hall turned ballroom, string lights between bookshelves, snow on tall windows. Couples dancing badly."
+   "prompt": "Wide. Old library hall turned ballroom, string lights, snow on tall windows."
   },
   {
    "size": "portrait",
@@ -442,7 +458,7 @@
    "code": "D01.4.1",
    "group": "scene",
    "loc": "LIBRARY_HALL",
-   "prompt": "The music slows. Daniel hesitates, hand half out, half back."
+   "prompt": "The music slows. Daniel hesitates, hand half out."
   },
   {
    "size": "portrait",
@@ -458,7 +474,7 @@
    "code": "D01.5.1",
    "group": "scene",
    "loc": "LIBRARY_STEPS",
-   "prompt": "Outside on snowy stone steps, sharing his blazer. The sky clear, no aurora."
+   "prompt": "Outside on snowy stone steps, sharing his blazer."
   },
   {
    "size": "portrait",
@@ -554,7 +570,7 @@
    "code": "T01.5.1",
    "group": "scene",
    "loc": "ROOFTOP_BUSHWICK",
-   "prompt": "A tar rooftop, fairy lights someone forgot to take down, the half-finished mural glowing across the street."
+   "prompt": "A tar rooftop, fairy lights, the half-finished mural glowing across the street."
   },
   {
    "size": "portrait",
@@ -582,7 +598,7 @@
    "code": "K01.1.1",
    "group": "scene",
    "loc": "ALICIA_APT_KAI",
-   "prompt": "A bright, plant-filled apartment, framed childhood photos on the wall. Alicia (wearing a silk robe, hair wrapped in a towel) holding a buzzing phone. Caller ID: MAMÁ."
+   "prompt": "A bright, plant-filled apartment. Alicia (wearing a silk robe, hair wrapped in a towel) holding a buzzing phone."
   },
   {
    "size": "portrait",
@@ -618,7 +634,7 @@
    "code": "K01.2.1",
    "group": "scene",
    "loc": "VELLISTRA_ROOFTOP",
-   "prompt": "Wide. Glass rooftop ballroom, candles, a string quartet, a huge screen showing slow-moving solar footage. Donors in black."
+   "prompt": "Wide. Glass rooftop ballroom, candles, a string quartet, a huge screen showing solar footage."
   },
   {
    "size": "portrait",
@@ -638,7 +654,7 @@
    "code": "K01.3.1",
    "group": "scene",
    "loc": "VELLISTRA_BALCONY",
-   "prompt": "A quiet glass balcony, the city below, Kai's tie loosened. He studies her like a hard problem."
+   "prompt": "A quiet glass balcony, the city below, Kai's tie loosened."
   },
   {
    "size": "portrait",
@@ -646,7 +662,95 @@
    "code": "K01.4.1",
    "group": "scene",
    "loc": "VELLISTRA_BALCONY",
-   "prompt": "Close two-shot. He reaches for her hand and stops an inch short, like there's glass between them."
+   "prompt": "Close two-shot. He reaches for her hand and stops an inch short."
+  },
+  {
+   "size": "portrait",
+   "refs": [],
+   "code": "ESTAB.ALICIA_APT_BEDROOM",
+   "group": "estab",
+   "loc": null,
+   "prompt": "Exterior establishing shot at dawn: a row of red-brick Brooklyn brownstones with stoops and leafy trees, soft pink morning light, one top-floor window lit warm."
+  },
+  {
+   "size": "portrait",
+   "refs": [],
+   "code": "ESTAB.LITTLE_BEAN",
+   "group": "estab",
+   "loc": null,
+   "prompt": "Exterior of a small corner cafe in Brooklyn in the morning: a dark green awning, a bay window glowing warm, a bench and bikes outside, steam from a cup on the outdoor table."
+  },
+  {
+   "size": "portrait",
+   "refs": [],
+   "code": "ESTAB.ASTRA_STUDIO",
+   "group": "estab",
+   "loc": null,
+   "prompt": "Exterior of an old red-brick industrial building in Brooklyn converted into design studios, tall factory windows, late morning sun, ivy, a wide steel door."
+  },
+  {
+   "size": "portrait",
+   "refs": [],
+   "code": "ESTAB.BLOOM_TERRACE",
+   "group": "estab",
+   "loc": null,
+   "prompt": "Wide establishing shot of a Brooklyn rooftop garden at night under an enormous rippling green and violet aurora, strings of fairy lights, the Manhattan skyline glowing beyond."
+  },
+  {
+   "size": "portrait",
+   "refs": [],
+   "code": "ESTAB.DORM_ROOM",
+   "group": "estab",
+   "loc": null,
+   "prompt": "A snowy college campus at dusk: old brick dorm buildings with warm lit windows, bare trees, snow on the paths, iron lamp posts glowing."
+  },
+  {
+   "size": "portrait",
+   "refs": [],
+   "code": "ESTAB.LIBRARY_HALL",
+   "group": "estab",
+   "loc": null,
+   "prompt": "Exterior of a grand old university library at night in falling snow, tall arched windows glowing warm with string lights inside, students in formal wear climbing the steps."
+  },
+  {
+   "size": "portrait",
+   "refs": [],
+   "code": "ESTAB.DOYLE_KITCHEN",
+   "group": "estab",
+   "loc": null,
+   "prompt": "Exterior of a modest two-storey family house in Queens at night: siding, a small porch light, a car in the driveway, a warm kitchen window."
+  },
+  {
+   "size": "portrait",
+   "refs": [],
+   "code": "ESTAB.BUSHWICK_STREET",
+   "group": "estab",
+   "loc": null,
+   "prompt": "An empty Bushwick street at 1 a.m.: wet asphalt reflecting orange sodium street lamps, brick warehouses covered in graffiti, steam rising from a grate."
+  },
+  {
+   "size": "portrait",
+   "refs": [],
+   "code": "ESTAB.ALICIA_APT_KAI",
+   "group": "estab",
+   "loc": null,
+   "prompt": "Exterior of an elegant pre-war Manhattan apartment building at evening, warm lit windows, a black town car waiting at the curb, city glow."
+  },
+  {
+   "size": "portrait",
+   "refs": [],
+   "code": "ESTAB.VELLISTRA_ROOFTOP",
+   "group": "estab",
+   "loc": null,
+   "prompt": "A sleek glass skyscraper in Manhattan at night, its glass-walled top floor glowing gold with a party, the city skyline all around, cars streaming below."
+  },
+  {
+   "size": "portrait",
+   "refs": [],
+   "code": "TITLE.SKY",
+   "group": "ui",
+   "loc": null,
+   "prompt": "Looking up at the night sky during the strongest solar storm in a century: enormous rippling curtains of green and violet aurora sweeping across the whole sky, a dense field of stars, a faint golden glow of a solar flare on the horizon, the dark silhouette of the Brooklyn skyline at the very bottom. Vast, epic, luminous, empty of people. Leave calm dark space in the middle of the frame."
   },
   {
    "size": "portrait",
@@ -787,6 +891,48 @@
    "group": "venue",
    "loc": "VELLISTRA_ROOFTOP",
    "prompt": "The young woman at the top of the glass staircase in the rooftop ballroom, in a black silk column gown, silver strappy heels, a pearl clutch, a black blazer over her shoulders, cameras flashing."
+  },
+  {
+   "size": "portrait",
+   "refs": [],
+   "code": "LOOK.TUT01",
+   "group": "look",
+   "parent": "VENUE.TUT01",
+   "loc": null,
+   "prompt": "Edit this photo of the place. Add a tall fashion model with her face partly in shadow standing in the centre, full length from head to toe, facing the camera in a relaxed confident pose, wearing only a plain nude-beige slip, barefoot, hair down. Keep the place, light and camera the same. Photoreal cinematic film still, warm glowing romantic colour grade, soft bloom and halation, gentle aurora green and violet accents in the light, 35mm film grain, shallow depth of field, intimate visual novel framing. No text, no captions, no logos, no watermark."
+  },
+  {
+   "size": "portrait",
+   "refs": [
+    "alicia"
+   ],
+   "code": "LOOK.D01",
+   "group": "look",
+   "parent": "VENUE.D01",
+   "loc": null,
+   "prompt": "Edit this photo of the place. Add the young woman (image 2 shows her: keep the same face and hair exactly) standing in the centre, full length from head to toe, facing the camera in a relaxed confident pose, wearing only a plain nude-beige slip, barefoot, hair down. Keep the place, light and camera the same. Photoreal cinematic film still, warm glowing romantic colour grade, soft bloom and halation, gentle aurora green and violet accents in the light, 35mm film grain, shallow depth of field, intimate visual novel framing. No text, no captions, no logos, no watermark."
+  },
+  {
+   "size": "portrait",
+   "refs": [
+    "theo"
+   ],
+   "code": "LOOK.T01",
+   "group": "look",
+   "parent": "VENUE.T01",
+   "loc": null,
+   "prompt": "Edit this photo of the place. Add the young man (image 2 shows him: keep the same face and hair exactly) standing in the centre, full length from head to toe, facing the camera in a relaxed confident pose, wearing only a plain white undershirt and plain grey sweatpants, barefoot. Keep the place, light and camera the same. Photoreal cinematic film still, warm glowing romantic colour grade, soft bloom and halation, gentle aurora green and violet accents in the light, 35mm film grain, shallow depth of field, intimate visual novel framing. No text, no captions, no logos, no watermark."
+  },
+  {
+   "size": "portrait",
+   "refs": [
+    "alicia"
+   ],
+   "code": "LOOK.K01",
+   "group": "look",
+   "parent": "VENUE.K01",
+   "loc": null,
+   "prompt": "Edit this photo of the place. Add the young woman (image 2 shows her: keep the same face and hair exactly) standing in the centre, full length from head to toe, facing the camera in a relaxed confident pose, wearing only a plain nude-beige slip, barefoot, hair down. Keep the place, light and camera the same. Photoreal cinematic film still, warm glowing romantic colour grade, soft bloom and halation, gentle aurora green and violet accents in the light, 35mm film grain, shallow depth of field, intimate visual novel framing. No text, no captions, no logos, no watermark."
   },
   {
    "size": "square",

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useGame } from '../state/store';
 import { audio } from '../audio/audio';
-import { itemById, powerups, RARITY_LABEL, type Item } from '../content';
+import { itemById, type Item } from '../content';
 import { mediaUrl } from './Media';
 
 export const Gem = ({ size = 15 }: { size?: number }) => (
@@ -78,21 +78,12 @@ export function Toasts() {
   return <div className="toasts">{toasts.map((t) => <div key={t.id} className="toast" style={{ color: t.accent }}>{t.text}</div>)}</div>;
 }
 
-export function ItemCard({ item, on, out, hints, onClick, charges }: { item: Item; on?: boolean; out?: boolean; hints?: { taste: boolean; setting: boolean; boost: boolean }; onClick?: () => void; charges?: number | null }) {
-  const pu = item.pu[0];
+export function ItemCard({ item, on, out, hints, onClick }: { item: Item; on?: boolean; out?: boolean; hints?: { taste: boolean; setting: boolean; boost: boolean }; onClick?: () => void; charges?: number | null }) {
   return (
     <button className={`card ${item.rarity} ${on ? 'on' : ''} ${out ? 'out' : ''}`} onClick={onClick}>
       <div className="thumb"><img src={mediaUrl(`ITEM.${item.id}`)} alt="" loading="lazy" onError={(e) => ((e.target as HTMLImageElement).style.visibility = 'hidden')} /></div>
-      {hints && (hints.taste || hints.setting || hints.boost) && (
-        <div className="hints">
-          {hints.taste && <span className="hint" title="He likes it">♥</span>}
-          {hints.setting && <span className="hint" title="Fits the setting">⌖</span>}
-          {hints.boost && <span className="hint" title="Memory boost" style={{ color: '#7dffc4' }}>✦</span>}
-        </div>
-      )}
-      {charges != null && <span className="charges">⚡{charges}</span>}
-      {pu && <span className="pu-mini" style={{ color: powerups.categories[pu.cat].color }}>{powerups.categories[pu.cat].icon}{'★'.repeat(pu.stars)}</span>}
-      <div className="label"><div className="nm">{item.name}</div><span className={`badge ${item.rarity}`}>{RARITY_LABEL[item.rarity]}</span></div>
+      {hints?.taste && <div className="hints"><span className="hint" title="His style">♥</span></div>}
+      <div className="label"><div className="nm">{item.name}</div></div>
     </button>
   );
 }

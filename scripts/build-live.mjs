@@ -10,7 +10,7 @@ const src = (code) => (existsSync(`art/raw/${code}.jpg`) ? `art/raw/${code}.jpg`
 let n = 0;
 for (const f of readdirSync('public/media')) {
   const code = f.replace(/\.webp$/, '');
-  if (code.startsWith('VENUE.')) { conv(src(code), `${out}/${code}.jpg`, 720); n++; }
+  if (code.startsWith('VENUE.') || code.startsWith('LOOK.')) { conv(src(code), `${out}/${code}.jpg`, 720); n++; }
   if (code.startsWith('ITEM.')) { conv(src(code), `${out}/items/${code.slice(5)}.jpg`, 384); n++; }
 }
 console.log(`live assets: ${n + 4}`);

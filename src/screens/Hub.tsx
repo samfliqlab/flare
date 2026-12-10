@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useGame } from '../state/store';
 import { Backdrop, Img } from '../components/Media';
-import { Bubble, Orb, StabMeter, TopBar } from '../components/Bits';
-import { config, firstEpisodeOf, GUY_INFO, GUYS, items, seasons, type Guy } from '../content';
+import { Bubble, Orb, TopBar } from '../components/Bits';
+import { config, firstEpisodeOf, GUY_INFO, GUYS, seasons, type Guy } from '../content';
 import { audio } from '../audio/audio';
 
 /** Alicia's studio: the main timeline and the game hub. Tap things in the room. */
@@ -27,7 +27,7 @@ export function Hub() {
     <div className="screen hub">
       <Backdrop code={`STUDIO.${s.studio.design}`} push={false} />
       {s.stab < 40 && <div className="ambient-glitch" style={{ opacity: (40 - s.stab) / 40 }} />}
-      <TopBar><StabMeter onClick={() => set({ bubble: { text: `Timeline Stability: ${s.stab}. Every jump wears the lives down. High-scoring dates and sealed seasons push it back up. Hit zero and the episode snaps back.`, key: Date.now() } })} /></TopBar>
+      <TopBar />
 
       <div className="portraits">
         {GUYS.map((g) => {
@@ -56,7 +56,6 @@ export function Hub() {
         {nextGuy ? (
           <>
             <div style={{ flex: 1 }}>
-              <div className="fine" style={{ letterSpacing: '.18em', fontWeight: 800 }}>A CRACK IS GLOWING</div>
               <div style={{ fontWeight: 700 }}>{GUY_INFO[nextGuy].short}'s timeline is waiting</div>
             </div>
             <button className="btn primary small" onClick={() => openTimeline(nextGuy)}>Enter</button>
@@ -64,7 +63,6 @@ export function Hub() {
         ) : (
           <>
             <div style={{ flex: 1 }}>
-              <div className="fine" style={{ letterSpacing: '.18em', fontWeight: 800 }}>SEASON 1</div>
               <div style={{ fontWeight: 700 }}>Episode 2 is being written</div>
             </div>
             <button className="btn ghost small" onClick={() => go('end')}>Status</button>
@@ -91,27 +89,21 @@ export function TimelineScreen() {
   const { go, startEpisode, toast } = useGame.getState();
   const season = seasons[g];
   const chem = s.chem[g];
-  const boosts = items.filter((i) => i.guy === g && s.owned[i.id]).length;
   return (
     <div className="page">
       <div className="scroll" style={{ flex: 1 }}>
         <div className="hero">
           <Img code={`PORTRAIT.${g}`} label={GUY_INFO[g].short} />
           <div className="ttl">
-            <div className="fine" style={{ letterSpacing: '.2em', fontWeight: 800, color: GUY_INFO[g].accent }}>{GUY_INFO[g].timeline.toUpperCase()}</div>
             <h1>{GUY_INFO[g].name}</h1>
             <div className="fine">{GUY_INFO[g].vibe}</div>
           </div>
         </div>
         <div style={{ position: 'absolute', top: 0, left: 0, right: 0 }}><TopBar back={() => go('hub')} title="Studio" /></div>
         <div className="gate">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-            <b>{season.title}</b>
-            <span className="fine">{chem} / {config.seasonGate} chemistry</span>
-          </div>
+          <b>{season.title}</b>
           <div className="fine" style={{ marginTop: 4 }}>{season.tagline}</div>
           <div className="track"><i style={{ width: `${Math.min(100, (chem / config.seasonGate) * 100)}%`, background: GUY_INFO[g].accent }} /></div>
-          <div className="fine" style={{ marginTop: 6 }}>Hit the gate to seal the season and open Season 2. {boosts} of his pieces in your wardrobe.</div>
         </div>
         <h2 className="section-title">Episodes</h2>
         <div className="list">
@@ -128,7 +120,6 @@ export function TimelineScreen() {
                 <div>
                   <div className="k">Episode {k + 1}</div>
                   <h3>{e.title}</h3>
-                  <div className="fine">{playable ? (st?.best ? `Best date: ${st.best} · ${st.score}` : '1 date · ~6 min') : 'Locked · Episode coming soon'}</div>
                 </div>
                 <span className={`status-chip ${playable && !st?.done ? 'live' : ''}`}>{!playable ? 'Soon' : inProgress ? 'Resume' : st?.done ? 'Replay ↻' : 'Play'}</span>
               </button>

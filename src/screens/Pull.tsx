@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useGame } from '../state/store';
 import { mediaUrl, Img } from '../components/Media';
-import { Gem, Orb, Stars } from '../components/Bits';
-import { config, GUY_INFO, itemById, memoryScenes, powerups, RARITY_LABEL, SLOT_LABEL, type Item } from '../content';
+import { Gem, Orb } from '../components/Bits';
+import { config, GUY_INFO, itemById, memoryScenes, RARITY_LABEL, type Item } from '../content';
 import { audio } from '../audio/audio';
 
 const best = (its: Item[]) => (its.some((i) => i.rarity === 'legendary') ? 'legendary' : its.some((i) => i.rarity === 'rare') ? 'rare' : 'common');
@@ -12,7 +12,7 @@ export function PullOverlay() {
   const ps = useGame((s) => s.pullShow);
   const gems = useGame((s) => s.save.wallet.gems);
   const run = useGame((s) => s.save.run);
-  const { openChest, closePull, rerollPull, set, say } = useGame.getState();
+  const { openChest, closePull, rerollPull, say } = useGame.getState();
   const [phase, setPhaseRaw] = useState<'closed' | 'opening' | 'open'>('closed');
   const [idx, setIdx] = useState(0);
   // the overlay stays mounted between pulls: reset as soon as a new pull arrives, not one effect later
@@ -37,7 +37,6 @@ export function PullOverlay() {
   if (phase !== 'open' || !ps.items[idx]) {
     return (
       <div className="overlay" onClick={() => { if (phase === 'closed') { openChest(); } }}>
-        <div className="fine" style={{ letterSpacing: '.3em', marginBottom: 16, fontWeight: 800 }}>{ps.source === 'gift' ? 'A GIFT FROM THEO' : ps.free ? 'FREE PULL' : 'OUTFIT PULL'}</div>
         <div className="chest-wrap">
           <div className={`chest-glow ${phase === 'opening' ? tier : ''}`} />
           {phase === 'opening' && <div className="burst" />}
@@ -46,7 +45,6 @@ export function PullOverlay() {
           </div>
         </div>
         <p className="display" style={{ fontSize: 22, fontStyle: 'italic', marginTop: 26 }}>{phase === 'closed' ? 'Tap to open' : '…'}</p>
-        {ps.ctx.guy && <p className="fine">Pieces from {GUY_INFO[ps.ctx.guy].short}'s timeline</p>}
       </div>
     );
   }
@@ -57,13 +55,11 @@ export function PullOverlay() {
         <h2 className="display" style={{ fontSize: 30, margin: '0 0 14px' }}>10 pieces</h2>
         <div className="ten-grid">
           {ps.items.map((it, k) => (
-            <div key={k} className={`mini ${it.rarity}`} style={{ animationDelay: `${k * 0.08}s` }} onClick={() => set({ memoryView: it.id })}>
-              <img src={mediaUrl(`ITEM.${it.id}`)} alt={it.name} />
+            <div key={k} className={`mini ${it.rarity}`} style={{ animationDelay: `${k * 0.08}s` }} ><img src={mediaUrl(`ITEM.${it.id}`)} alt={it.name} />
             </div>
           ))}
         </div>
-        <p className="fine" style={{ marginTop: 12 }}>Tap a piece to play its memory.</p>
-        <button className="btn primary" style={{ marginTop: 10 }} onClick={closePull}>Add to wardrobe</button>
+        <button className="btn primary" style={{ marginTop: 16 }} onClick={closePull}>Add to wardrobe</button>
       </div>
     );
   }
@@ -78,20 +74,12 @@ export function PullOverlay() {
           <img src={mediaUrl(`ITEM.${it.id}`)} alt="" />
           <div className="info">
             <h3>{it.name}</h3>
-            <div className="fine">{SLOT_LABEL[it.slot]} · for {it.for === 'her' ? 'Alicia' : 'him'}{it.guy && <> · <span style={{ color: GUY_INFO[it.guy].accent }}>{GUY_INFO[it.guy].short}'s memory</span></>}</div>
-            <div className="tags">
-              {it.taste.map((t) => <span key={t} className="tag">♥ {t}</span>)}
-              {it.setting.map((t) => <span key={t} className="tag">⌖ {t}</span>)}
-              {it.class && <span className="tag" style={{ color: '#7dffc4' }}>✦ {it.class}</span>}
-              {it.pu.map((p) => <span key={p.cat} className="tag" style={{ color: powerups.categories[p.cat].color }}>{powerups.categories[p.cat].icon} {powerups.categories[p.cat].label} <Stars n={p.stars} /></span>)}
-            </div>
           </div>
         </div>
-        {it.memory && <button className="btn ghost wide" onClick={() => set({ memoryView: it.id })}>▶ Play memory{it.rarity === 'rare' ? ' · scene' : it.rarity === 'legendary' ? ' · cinematic' : ''}</button>}
-        <button className="btn primary wide" onClick={closePull}>{ps.source === 'story' ? 'Style the date' : ps.source === 'gift' ? 'Thank Theo' : 'Keep it'}</button>
+        <button className="btn primary wide" onClick={closePull}>{ps.source === 'gift' ? 'Thank Theo' : 'Keep it'}</button>
         {canReroll && (
           <button className="btn ghost small" disabled={gems < config.prices.reroll} onClick={rerollPull}>
-            Pull once more · <Gem size={12} /> {config.prices.reroll} <span className="fine">(discounted, once)</span>
+            Pull again · <Gem size={12} /> {config.prices.reroll} <span className="disc">Discounted</span>
           </button>
         )}
       </div>
@@ -113,7 +101,6 @@ export function MemoryViewer() {
     return (
       <div className="mem-view" onClick={close}>
         <Img code="HUB00.4.1" className="kb" />
-        <div className="mem-label">MAIN TIMELINE · THE FRAGMENT</div>
         <div className="cap dialogue nar" style={{ position: 'absolute' }}><p>Something told me: not her. Not this one. Not again.</p></div>
         <Orb style={{ right: 20, top: 60 }} />
       </div>
@@ -133,14 +120,14 @@ export function MemoryViewer() {
     <div className="mem-view" onClick={nextLine}>
       <div key={beat} style={{ position: 'absolute', inset: 0, animation: 'fadeIn .9s ease both' }}><Img code={`MEM.${id}.${beat + 1}`} className={legendary ? 'kb' : ''} /></div>
       <div className="vignette" />
-      <div className="mem-label">{legendary ? 'LEGENDARY MEMORY · CINEMATIC' : 'RARE MEMORY'} · {scene.title.toUpperCase()}</div>
+      <div className="mem-label">{scene.title}</div>
       {ln && (
         <div className={`dialogue ${ln.who === 'NAR' ? 'nar' : ''}`} key={`${beat}.${line}`}>
           {ln.who !== 'NAR' && <span className="who" style={{ color: ln.who === 'ALICIA' ? '#f3c9a8' : GUY_INFO[scene.guy].accent }}>{ln.who === 'ALICIA' ? 'Alicia' : GUY_INFO[scene.guy].short}</span>}
           <p>{ln.text}</p><span className="more">{beat + 1}/{scene.beats.length}</span>
         </div>
       )}
-      <button className="back-btn" style={{ position: 'absolute', top: 'calc(var(--safe-top) + 34px)', right: 12, zIndex: 5 }} onClick={(e) => { e.stopPropagation(); close(); }}>Skip ✕</button>
+      <button className="icon-btn" style={{ position: 'absolute', top: 'calc(var(--safe-top) + 12px)', right: 12, zIndex: 5 }} onClick={(e) => { e.stopPropagation(); close(); }} aria-label="Close">✕</button>
     </div>
   );
 }
@@ -153,7 +140,30 @@ function PolaroidView({ id, onClose }: { id: string; onClose: () => void }) {
       <div className="polaroid">
         <div className="pf"><img src={mediaUrl(`MEM.${id}`)} alt="" onError={(e) => ((e.target as HTMLImageElement).src = mediaUrl(`ITEM.${id}`))} /><div className="hand">{it.memory}</div></div>
       </div>
-      <div className="mem-label">{it.guy ? `${GUY_INFO[it.guy].short.toUpperCase()} · ` : ''}COMMON MEMORY · {it.class}</div>
+    </div>
+  );
+}
+
+/** After an outfit: a separate card for the memory it carries. */
+export function MemCard() {
+  const mc = useGame((s) => s.memCard);
+  const { closeMemCard, set } = useGame.getState();
+  useEffect(() => { if (mc) audio.sfx('rare'); }, [mc]);
+  if (!mc) return null;
+  const it = itemById.get(mc.ids[0]);
+  if (!it || !it.guy) { closeMemCard(); return null; }
+  const scene = memoryScenes[it.id];
+  const accent = GUY_INFO[it.guy].accent;
+  const play = () => { closeMemCard(); set({ memoryView: it.id }); };
+  return (
+    <div className="overlay memcard-wrap">
+      <div className="memcard" style={{ ['--accent' as string]: accent }}>
+        <div className="memcard-img"><Img code={scene ? `MEM.${it.id}.1` : `MEM.${it.id}`} /></div>
+        <h3>Memory unlocked</h3>
+        <p className="fine">{scene ? scene.title : `A memory with ${GUY_INFO[it.guy].short}`}{mc.ids.length > 1 ? ` · +${mc.ids.length - 1} more` : ''}</p>
+        <button className="btn primary wide" onClick={play}>▶ Play memory</button>
+        <button className="btn ghost small" onClick={closeMemCard}>Later</button>
+      </div>
     </div>
   );
 }

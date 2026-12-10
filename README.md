@@ -4,7 +4,7 @@ A romance visual novel where the dates are the game: style Alicia (or him) for e
 
 **Play:** https://samfliqlab.github.io/flare/
 
-Content comes straight from `docs/prototype-script-v1.md`: the opening (OP00), the hub intro (HUB00) and the first episode of each timeline (Daniel D01, Theo T01, Kai K01). The rest of each first season shows in the timeline menu as locked ("Episode coming soon").
+Content comes straight from `docs/prototype-script-v2.md` (v1 is kept for reference): the opening (OP00), the hub intro (HUB00) and the first episode of each timeline (Daniel D01, Theo T01, Kai K01). The rest of each first season shows in the timeline menu as locked ("Episode coming soon").
 
 ## Dev menu
 
@@ -22,7 +22,8 @@ The store sells dummy gem and coin packs. Purchases are free and only change the
 
 The page never holds a key. Live calls go to a Cloudflare Worker (`worker/`), deployed as `flare-live` at `https://flare-live.sam-712.workers.dev`:
 
-- `POST /reveal` renders the styled look in the date venue: Runware Flux Klein with the venue plate, the face reference and item thumbnails from `public/live/`. If it fails or times out, the game uses the pre-built `REVEAL.<date>` image.
+- `POST /reveal` with `mode: "dress"` renders the styling preview: the character stays in the same pose in the venue (`public/live/LOOK.<date>.jpg`) and only the clothes change. Renders are cached per look in the browser, and the date reveal reuses the last one.
+- `POST /reveal` (no mode) renders the styled look in the date venue: Runware Flux Klein with the venue plate, the face reference and item thumbnails from `public/live/`. If it fails or times out, the game uses the pre-built `REVEAL.<date>` image.
 - `POST /line` writes a power-up choice, his reply and Alicia's thought. If it fails, the game uses the lines in `content/powerups.json`.
 - `GET /health`
 
@@ -44,6 +45,7 @@ All art is generated with Runware from clay bases plus the face references in `a
 npm run manifest     # content/media-manifest.json (every shot and its prompt)
 npm run gen:media    # generate the missing shots into public/media (flags: --only CODE,CODE --group item --force)
 npm run live         # rebuild public/live reference JPGs for the proxy
+node scripts/gen-title-video.mjs   # the animated title sky (Runware image-to-video, needs vm.runware.ai)
 ```
 
 In CI, the **Generate media** workflow (manual) does the same with the `RUNWARE_API_KEY` repo secret and commits the results.
@@ -54,7 +56,7 @@ In CI, the **Generate media** workflow (manual) does the same with the `RUNWARE_
 npm install
 npm run dev
 npm test
-npm run parse        # re-parse docs/prototype-script-v1.md into content/story.json and items.json
+npm run parse        # re-parse docs/prototype-script-v2.md into content/story.json and items.json
 ```
 
 The **Deploy to GitHub Pages** workflow deploys `main`. In the repo settings, set Pages → Source to **GitHub Actions**.

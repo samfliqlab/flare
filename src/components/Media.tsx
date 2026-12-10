@@ -7,7 +7,8 @@ export const mediaUrl = (code: string) => (/^(https?:|data:|blob:)/.test(code) ?
 export function Img({ code, className = '', push = false, alt = '', label }: { code: string | null; className?: string; push?: boolean; alt?: string; label?: string }) {
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [code]);
-  if (!code || failed) {
+  if (!code) return <div className={`shot-ph empty ${className}`} />;
+  if (failed) {
     return <div className={`shot-ph ${className}`}><b>{label ?? 'Flare'}</b><span>{code}</span></div>;
   }
   return <img className={`shot ${push ? 'push' : ''} ${className}`} src={mediaUrl(code)} alt={alt} onError={() => setFailed(true)} draggable={false} />;

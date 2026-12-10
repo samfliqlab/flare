@@ -72,6 +72,8 @@ const OVERRIDES = {
   'OP00.7.4': { prompt: 'Low angle on the rooftop at night: the young man kneels on one knee holding an open ring box, eyes burning with emotion, wearing a midnight-blue tuxedo, green aurora above.' },
   'OP00.7.5': { prompt: 'Low angle on the rooftop at night: the young man kneels on one knee on the gravel, barefoot, in a loose cream linen shirt, smiling softly like he already knows the answer, green aurora above.' },
   'OP00.7.6': { prompt: 'Low angle on the rooftop at night: the young man still kneeling with the open ring box, confused, looking up; the aurora above pulses bright white.' },
+  'OP00.N1': { refs: [], prompt: 'A small flat-screen TV on a dresser in a bedroom at dawn, showing a morning news broadcast: a female news anchor at a desk, and behind her on the screen a dramatic image of the sun erupting a huge solar flare. No readable text anywhere.' },
+  'OP00.N2': { refs: ['alicia'], prompt: 'Close-up of the young woman on the rooftop at night wrapped in a wool blanket, shocked and frightened, staring down at someone kneeling in front of her, the green aurora above pulsing, a faint digital glitch distortion in the light.' },
   'HUB00.1.1': { prompt: 'Low angle on the rooftop at night: the young man still kneeling with the open ring box, worried, the aurora fading in the sky behind him.' },
   'HUB00.2.1': { prompt: 'Shaky point-of-view down the dark hallway at night, harsh ceiling lights flickering, motion blur, the door at the end.' },
   'HUB00.3.1': { prompt: 'Night. The young woman sits on the floor of the dark studio with her back against the closed door, knees up, breathing hard, wearing a cream sweater dress and camel coat. The studio is dark except for green aurora light pouring through the skylight.' },
@@ -126,6 +128,24 @@ for (const s of sceneShots) {
   add({ code: s.code, group: 'scene', loc, refs: [...new Set(who)], prompt: text });
 }
 
+// establishing shots for PLACE cards (no people)
+const ESTAB = {
+  ALICIA_APT_BEDROOM: 'Exterior establishing shot at dawn: a row of red-brick Brooklyn brownstones with stoops and leafy trees, soft pink morning light, one top-floor window lit warm.',
+  LITTLE_BEAN: 'Exterior of a small corner cafe in Brooklyn in the morning: a dark green awning, a bay window glowing warm, a bench and bikes outside, steam from a cup on the outdoor table.',
+  ASTRA_STUDIO: 'Exterior of an old red-brick industrial building in Brooklyn converted into design studios, tall factory windows, late morning sun, ivy, a wide steel door.',
+  BLOOM_TERRACE: 'Wide establishing shot of a Brooklyn rooftop garden at night under an enormous rippling green and violet aurora, strings of fairy lights, the Manhattan skyline glowing beyond.',
+  DORM_ROOM: 'A snowy college campus at dusk: old brick dorm buildings with warm lit windows, bare trees, snow on the paths, iron lamp posts glowing.',
+  LIBRARY_HALL: 'Exterior of a grand old university library at night in falling snow, tall arched windows glowing warm with string lights inside, students in formal wear climbing the steps.',
+  DOYLE_KITCHEN: 'Exterior of a modest two-storey family house in Queens at night: siding, a small porch light, a car in the driveway, a warm kitchen window.',
+  BUSHWICK_STREET: 'An empty Bushwick street at 1 a.m.: wet asphalt reflecting orange sodium street lamps, brick warehouses covered in graffiti, steam rising from a grate.',
+  ALICIA_APT_KAI: 'Exterior of an elegant pre-war Manhattan apartment building at evening, warm lit windows, a black town car waiting at the curb, city glow.',
+  VELLISTRA_ROOFTOP: 'A sleek glass skyscraper in Manhattan at night, its glass-walled top floor glowing gold with a party, the city skyline all around, cars streaming below.',
+};
+for (const [loc, prompt] of Object.entries(ESTAB)) add({ code: `ESTAB.${loc}`, group: 'estab', loc: null, refs: [], prompt });
+
+// title: the sky during the storm (animated into a loop by scripts/gen-title-video.mjs)
+add({ code: 'TITLE.SKY', group: 'ui', loc: null, refs: [], prompt: 'Looking up at the night sky during the strongest solar storm in a century: enormous rippling curtains of green and violet aurora sweeping across the whole sky, a dense field of stars, a faint golden glow of a solar flare on the horizon, the dark silhouette of the Brooklyn skyline at the very bottom. Vast, epic, luminous, empty of people. Leave calm dark space in the middle of the frame.' });
+
 // split shards and hub extras
 add({ code: 'SPLIT.DANIEL', group: 'ui', loc: 'LIBRARY_HALL', refs: ['daniel'], prompt: 'The young man, a few years younger, laughing in a college library by day, warm sunlight, books, a camel sweater. Nostalgic and golden.' });
 add({ code: 'SPLIT.THEO', group: 'ui', loc: 'BUSHWICK_STREET', refs: ['theo'], prompt: 'Night. The young man on a tall ladder against a brick wall, hood up, a spray can in hand, half-turned to the camera with a grin, a glowing aurora mural behind him.' });
@@ -147,6 +167,14 @@ const VENUE_LOC = { TUT01: 'ASTRA_STUDIO', D01: 'DORM_ROOM', T01: 'BUSHWICK_ALLE
 for (const [id, look] of Object.entries(DEFAULT_LOOK)) {
   add({ code: `VENUE.${id}`, group: 'venue', loc: VENUE_LOC[id], refs: [], prompt: `${story.dates[id].setting}. Photoreal empty set, no people, the light and mood of the moment.` });
   add({ code: `REVEAL.${id}`, group: 'venue', loc: VENUE_LOC[id], refs: look.who ? [look.who] : [], prompt: look.prompt });
+}
+
+// styling base: the character standing in the venue in a plain base layer (the live look renders replace it)
+const BASE_WHO = { TUT01: null, D01: 'alicia', T01: 'theo', K01: 'alicia' };
+for (const [id, who] of Object.entries(BASE_WHO)) {
+  const person = who === 'alicia' ? 'the young woman (image 2 shows her: keep the same face and hair exactly)' : who === 'theo' ? 'the young man (image 2 shows him: keep the same face and hair exactly)' : 'a tall fashion model with her face partly in shadow';
+  const base = who === 'theo' ? 'a plain white undershirt and plain grey sweatpants, barefoot' : 'a plain nude-beige slip, barefoot, hair down';
+  add({ code: `LOOK.${id}`, group: 'look', parent: `VENUE.${id}`, loc: null, refs: who ? [who] : [], prompt: `Edit this photo of the place. Add ${person} standing in the centre, full length from head to toe, facing the camera in a relaxed confident pose, wearing only ${base}. Keep the place, light and camera the same. ${STYLE}` });
 }
 
 // items

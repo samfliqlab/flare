@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { resetSave, useGame } from '../state/store';
 import { Coin, Gem, Logo, Orb } from '../components/Bits';
-import { Img } from '../components/Media';
+import { mediaUrl } from '../components/Media';
 import { config, firstEpisodeOf, GUY_INFO, GUYS, items, story, type Rarity, type ResultKey } from '../content';
 import { audio } from '../audio/audio';
 import { callLog, health } from '../live/ai';
@@ -14,19 +14,17 @@ export function Title() {
   const start = (f: () => void) => { audio.unlock(); audio.play('main'); f(); };
   return (
     <div className="screen title-screen">
-      <div className="shot-layer"><Img code="TITLE" push /><div className="vignette" /></div>
-      <div style={{ position: 'absolute', top: 'calc(var(--safe-top) + 12px)', left: 12, zIndex: 5 }}><Logo size={18} /></div>
-      <div style={{ position: 'relative', zIndex: 3, marginTop: 'auto', padding: '0 24px calc(var(--safe-bottom) + 40px)', textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'center' }}>
-        <div className="logo-big aurora-text">FLARE</div>
-        <div className="tag">One storm. Three lives. Choose.</div>
-        <div style={{ height: 18 }} />
+      <div className="shot-layer">
+        <video className="shot" src={mediaUrl('TITLE.SKY').replace('.webp', '.mp4')} poster={mediaUrl('TITLE.SKY')} autoPlay muted loop playsInline />
+      </div>
+      <div className="title-center"><Logo size={64} /></div>
+      <div className="title-foot">
         {started ? (
           <>
-            <button className="btn primary wide" onClick={() => start(continueGame)}>Continue</button>
-            <button className="btn ghost small" onClick={() => useGame.getState().set({ confirm: { title: 'Start over?', body: 'Your progress, wardrobe and gems reset.', ok: 'Start over', onOk: () => start(newGame) } })}>New game</button>
+            <button className="btn primary wide" onClick={() => start(continueGame)}>Continue your journey</button>
+            <button className="btn ghost small" onClick={() => useGame.getState().set({ confirm: { title: 'Start over?', body: 'Your progress, wardrobe and gems reset.', ok: 'Start over', onOk: () => start(newGame) } })}>Start over</button>
           </>
-        ) : <button className="btn primary wide" onClick={() => start(newGame)}>Begin</button>}
-        <div className="fine" style={{ marginTop: 6 }}>Prototype · sound on 🎧</div>
+        ) : <button className="btn primary wide" onClick={() => start(newGame)}>Begin your journey</button>}
       </div>
     </div>
   );

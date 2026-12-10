@@ -10,7 +10,7 @@ import { audio, type Bed } from '../audio/audio';
 import { liveLine } from '../live/ai';
 import { bark, type BarkTrigger } from '../game/barks';
 
-const KEY = 'flare.save.v1';
+const KEY = 'flare.save.v2';
 
 export type Screen = 'title' | 'story' | 'hub' | 'timeline' | 'wardrobe' | 'memories' | 'design' | 'end';
 export interface Toast { id: number; text: string; accent?: string; kind?: 'chem' | 'stab' | 'info' | 'reward' }
@@ -28,6 +28,7 @@ interface UI {
   crash: boolean;
   confirm: { title: string; body: string; ok: string; onOk: () => void } | null;
   purchase: { title: string; price: string; grant: () => void } | null;
+  memCard: { ids: string[]; resume: 'pull' | 'run' | null } | null;
 }
 
 interface Actions {
@@ -46,6 +47,9 @@ interface Actions {
   roll: () => void;
   pickSplit: (g: Guy) => void;
   closeTutorial: () => void;
+  skip: () => void;
+  closeCard: () => void;
+  closeMemCard: () => void;
   // date
   wear: (slot: Slot, itemId: string | null) => void;
   confirmLook: () => void;
@@ -69,7 +73,7 @@ type State = UI & Actions & { save: Save };
 function load(): Save {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) { const s = JSON.parse(raw) as Save; if (s.v === 1) return { ...newSave(), ...s, settings: { ...newSave().settings, ...s.settings } }; }
+    if (raw) { const s = JSON.parse(raw) as Save; if (s.v === 2) return { ...newSave(), ...s, settings: { ...newSave().settings, ...s.settings } }; }
   } catch { /* corrupt save */ }
   return newSave();
 }
@@ -77,10 +81,15 @@ function load(): Save {
 let rng = Math.random;
 export const setRng = (f: () => number) => { rng = f; };
 let toastId = 1;
+let pendingMem: string[] = [];
 
 const bedOf = (ep: string): Bed => { const g = guyOfEpisode(ep); return g ? (g.toLowerCase() as Bed) : 'main'; };
 
+/** Before the split, pulled outfits carry no memory yet: it unlocks when she first enters his timeline. */
+const preSplit = (s: Save) => !s.episodes.OP00?.done;
+
 function grant(s: Save, it: Item): Save {
+  const locked = preSplit(s) && !!it.memory;
   const cur = s.owned[it.id];
   const c = config.charges;
   let charges: number | null;
@@ -90,12 +99,13 @@ function grant(s: Save, it: Item): Save {
   return {
     ...s,
     owned: { ...s.owned, [it.id]: { charges, seen: cur ? cur.seen : false } },
-    memories: it.memory && !s.memories.includes(it.id) ? [...s.memories, it.id] : s.memories,
+    memories: it.memory && !locked && !s.memories.includes(it.id) ? [...s.memories, it.id] : s.memories,
+    lockedMem: locked && !s.lockedMem.includes(it.id) ? [...s.lockedMem, it.id] : s.lockedMem,
   };
 }
 
 function emptyRun(ep: string): Run {
-  return { ep, queue: [], img: null, line: null, choice: null, loc: null, date: null, lastDate: null, fx: null, block: null, pull: null, memory: null, tutorial: null };
+  return { ep, queue: [], img: null, line: null, choice: null, loc: null, date: null, lastDate: null, fx: null, block: null, pull: null, memory: null, tutorial: null, place: null, timelineCard: null, skipping: false };
 }
 
 /** Is there another date choice point still ahead in the episode? */
@@ -142,7 +152,7 @@ export const useGame = create<State>((set, get) => {
     if (!n) return;
     const before = get().save.chem[g];
     patch((s) => ({ ...s, chem: { ...s.chem, [g]: Math.max(0, s.chem[g] + n) } }));
-    if (!silent) { toast(`${GUY_INFO[g].short} +${n} chemistry`, 'chem', GUY_INFO[g].accent); audio.sfx('chem'); }
+    if (!silent) { toast(`${GUY_INFO[g].short} ♥ +${n}`, 'chem', GUY_INFO[g].accent); audio.sfx('chem'); }
     const after = before + n;
     if (Math.floor(after / 50) > Math.floor(before / 50) && after >= 50) setTimeout(() => get().say('chemMilestone'), 900);
   };
@@ -194,12 +204,41 @@ export const useGame = create<State>((set, get) => {
       const [node, ...rest] = run.queue;
       if (!node) { finishEpisode(); return; }
       patchRun((r) => ({ ...r, queue: rest }));
+      const skipping = run.skipping;
+      // anything that waits for the player ends a skip
+      const stop = () => { if (get().save.run?.skipping) patchRun((r) => ({ ...r, skipping: false })); };
       switch (node.t) {
         case 'scene': patchRun((r) => ({ ...r, loc: node.loc })); break;
         case 'img': patchRun((r) => ({ ...r, img: node.code })); break;
-        case 'placeholder': patchRun((r) => ({ ...r, img: node.code, line: node })); return;
-        case 'nar': case 'say': case 'puReply': patchRun((r) => ({ ...r, line: node })); return;
+        case 'placeholder': if (skipping) { patchRun((r) => ({ ...r, img: node.code })); break; } patchRun((r) => ({ ...r, img: node.code, line: node })); return;
+        case 'nar': case 'say': {
+          if (node.cond) {
+            const first = GUYS.every((g) => !s.episodes[firstEpisodeOf[g]]?.done);
+            if ((node.cond === 'first') !== first) break;
+          }
+          if (skipping) break;
+          patchRun((r) => ({ ...r, line: node }));
+          return;
+        }
+        case 'puReply': if (skipping) break; patchRun((r) => ({ ...r, line: node })); return;
+        case 'place':
+          if (skipping) { if (node.code) patchRun((r) => ({ ...r, img: node.code })); break; }
+          patchRun((r) => ({ ...r, block: 'place', place: { code: node.code, name: node.name }, img: node.code ?? r.img }));
+          audio.sfx('whoosh');
+          return;
+        case 'timeline': {
+          const g = node.guy;
+          const unlock = g === 'MAIN' ? [] : s.lockedMem.filter((id) => itemById.get(id)?.guy === g);
+          if (unlock.length) patch((x) => ({ ...x, lockedMem: x.lockedMem.filter((id) => !unlock.includes(id)), memories: [...new Set([...x.memories, ...unlock])] }));
+          if (skipping && !unlock.length) break;
+          stop();
+          pendingMem = unlock;
+          patchRun((r) => ({ ...r, block: 'timeline', timelineCard: g }));
+          audio.sfx('glitch');
+          return;
+        }
         case 'fx': {
+          if (skipping) break;
           patchRun((r) => ({ ...r, fx: { name: node.fx, key: Date.now() } }));
           const snd = ({ GLITCH: 'glitch', FLICKER: 'glitch', FLASH: 'flash', CRACK3: 'crack', HUM: 'hum', SHAKE: 'whoosh', FADE: 'whoosh' } as const)[node.fx as 'GLITCH'];
           if (snd) audio.sfx(snd);
@@ -208,23 +247,26 @@ export const useGame = create<State>((set, get) => {
         case 'chem': addChem(node.guy, node.n); break;
         case 'stab':
           if (node.op === 'show') patch((x) => ({ ...x, stabVisible: true }));
-          else if (node.op === 'set') { addStab(0, node.n); patchRun((r) => ({ ...r, fx: { name: 'STAB', key: Date.now() } })); }
+          else if (node.op === 'set') addStab(0, node.n);
           else addStab(node.n ?? 0);
           break;
         case 'choice': {
           const r = get().save.run!;
           const pus = buildPUs(get().save, node, r);
           const view: ChoiceView = { node, pus, canRoll: node.roll && pus.length < 2 };
+          stop();
           patchRun((x) => ({ ...x, choice: view }));
           fetchLines(view);
           return;
         }
         case 'pull':
+          stop();
           patchRun((r) => ({ ...r, block: 'pull', pull: { kind: node.kind, fixed: node.fixed } }));
           get().storyPull();
           return;
         case 'date': {
           const d = story.dates[node.id];
+          stop();
           const prevWorn = get().save.run?.date?.id === node.id ? get().save.run!.date!.worn : {};
           patchRun((r) => ({
             ...r, block: 'styling', lastDate: { date: node, result: null },
@@ -249,15 +291,17 @@ export const useGame = create<State>((set, get) => {
         case 'system':
           if (node.op === 'grantBasics') {
             patch((x) => { let y = x; for (const it of items.filter((i) => i.rarity === 'basic')) y = grant(y, it); return { ...y, basicsGranted: true }; });
-            toast('Starter wardrobe: 30 basics added', 'reward');
+            toast('New outfits in your wardrobe', 'reward');
           } else if (node.op === 'unlockMemory' && node.id) {
             patch((x) => ({ ...x, memories: x.memories.includes(node.id!) ? x.memories : [...x.memories, node.id!] }));
-            toast('Memory unlocked: The Catch', 'reward', '#b6ffcf');
           } else if (node.op === 'split') {
+            stop();
+            audio.shatter();
             patch((x) => ({ ...x, stab: config.stability.afterSplit }));
             patchRun((r) => ({ ...r, block: 'split' }));
             return;
           } else if (node.op === 'hubTutorial') {
+            stop();
             patch((x) => ({ ...x, stabVisible: true }));
             patchRun((r) => ({ ...r, block: 'tutorial', tutorial: node.steps ?? [] }));
             return;
@@ -275,6 +319,12 @@ export const useGame = create<State>((set, get) => {
     patch((s) => ({ ...s, run: { ...emptyRun(id), queue: nodes }, episodes: { ...s.episodes, [id]: { ...(s.episodes[id] ?? { done: false }), plays: (s.episodes[id]?.plays ?? 0) + 1 } } }));
     set({ screen: 'story', crash: false });
     audio.play(bedOf(id));
+    advance();
+  };
+
+  const resumeAfterPull = () => {
+    if (get().save.run?.block !== 'pull') return;
+    patchRun((r) => ({ ...r, block: null, pull: null, date: r.date ? { ...r.date, freePullDone: true } : r.date }));
     advance();
   };
 
@@ -296,7 +346,7 @@ export const useGame = create<State>((set, get) => {
   };
 
   return {
-    screen: 'title', timelineGuy: null, storeOpen: false, devOpen: false, pullShow: null, memoryView: null, toasts: [], bubble: null, crash: false, confirm: null, purchase: null,
+    screen: 'title', timelineGuy: null, storeOpen: false, devOpen: false, pullShow: null, memoryView: null, toasts: [], bubble: null, crash: false, confirm: null, purchase: null, memCard: null,
     save: load(),
     set: (p) => set(p),
     go: (screen) => {
@@ -376,6 +426,32 @@ export const useGame = create<State>((set, get) => {
       startEpisode(firstEpisodeOf[g]);
     },
     closeTutorial: () => { patchRun((r) => ({ ...r, block: null, tutorial: null })); advance(); },
+    skip: () => {
+      const run = get().save.run;
+      if (!run || run.block || run.choice) return;
+      audio.sfx('whoosh');
+      patchRun((r) => ({ ...r, line: null, skipping: true }));
+      advance();
+      if (get().save.run?.skipping) patchRun((r) => ({ ...r, skipping: false }));
+    },
+    closeCard: () => {
+      const run = get().save.run; if (!run || (run.block !== 'place' && run.block !== 'timeline')) return;
+      if (run.block === 'timeline' && pendingMem.length) {
+        // the outfit she got before the split now carries its memory
+        set({ memCard: { ids: pendingMem, resume: 'run' } });
+        pendingMem = [];
+        patchRun((r) => ({ ...r, block: 'memcard', timelineCard: null }));
+        return;
+      }
+      patchRun((r) => ({ ...r, block: null, place: null, timelineCard: null }));
+      advance();
+    },
+    closeMemCard: () => {
+      const mc = get().memCard; if (!mc) return;
+      set({ memCard: null });
+      if (mc.resume === 'pull') resumeAfterPull();
+      if (mc.resume === 'run') { patchRun((r) => ({ ...r, block: null })); advance(); }
+    },
 
     wear: (slot, itemId) => patchRun((r) => (r.date ? { ...r, date: { ...r.date, worn: { ...r.date.worn, [slot]: itemId ?? undefined } } } : r)),
     confirmLook: () => {
@@ -457,10 +533,16 @@ export const useGame = create<State>((set, get) => {
     closePull: () => {
       const ps = get().pullShow;
       set({ pullShow: null });
-      if (ps && (ps.source === 'story' || ps.source === 'gift')) {
-        patchRun((r) => ({ ...r, block: null, pull: null, date: r.date ? { ...r.date, freePullDone: true } : r.date }));
-        advance();
+      if (!ps) return;
+      const story = ps.source === 'story' || ps.source === 'gift';
+      // after the outfit, a separate card for each memory it unlocked (none before the split)
+      const mem = ps.items.filter((i) => i.memory && get().save.memories.includes(i.id) && !get().save.seen[`memcard:${i.id}`]).map((i) => i.id);
+      if (mem.length) {
+        patch((x) => ({ ...x, seen: { ...x.seen, ...Object.fromEntries(mem.map((id) => [`memcard:${id}`, true])) } }));
+        set({ memCard: { ids: mem, resume: story ? 'pull' : null } });
+        return;
       }
+      if (story) resumeAfterPull();
     },
     openChest: () => {
       const ps = get().pullShow; if (!ps || ps.items.length) return;

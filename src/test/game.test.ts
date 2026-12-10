@@ -20,9 +20,26 @@ describe('content', () => {
     const codes = new Set((manifest as { shots: { code: string }[] }).shots.map((s) => s.code));
     for (const i of items) expect(codes.has(`ITEM.${i.id}`)).toBe(true);
     let n = 0;
-    for (const ep of Object.values(story.episodes) as unknown as { nodes: { t: string; code?: string }[] }[])
-      for (const node of ep.nodes) if (node.t === 'img') { n++; expect(codes.has(node.code!) || existsSync(`public/media/${node.code}.webp`), node.code).toBe(true); }
-    expect(n).toBeGreaterThan(40);
+    type N = { t: string; code?: string | null; nodes?: N[]; branches?: Record<string, N[]>; replies?: Record<string, N[]> };
+    const walk = (ns: N[]) => {
+      for (const node of ns) {
+        if ((node.t === 'img' || node.t === 'place') && node.code) { n++; expect(codes.has(node.code) || existsSync(`public/media/${node.code}.webp`), node.code).toBe(true); }
+        for (const sub of [node.nodes, ...Object.values(node.branches ?? {}), ...Object.values(node.replies ?? {})]) if (sub) walk(sub);
+      }
+    };
+    for (const ep of Object.values(story.episodes) as unknown as { nodes: N[] }[]) walk(ep.nodes);
+    expect(n).toBeGreaterThan(50);
+  });
+  it('every guy episode opens on a timeline card with first-jump lines', () => {
+    for (const id of ['D01', 'T01', 'K01']) {
+      const nodes = story.episodes[id].nodes as unknown as { t: string; cond?: string }[];
+      expect(nodes.find((x) => x.t !== 'scene')?.t).toBe('timeline');
+      expect(nodes.some((x) => x.cond === 'first')).toBe(true);
+      expect(nodes.some((x) => x.cond === 'later')).toBe(true);
+    }
+  });
+  it('the opening grants no chemistry', () => {
+    expect(JSON.stringify(story.episodes.OP00.nodes)).not.toContain('"t":"chem"');
   });
 });
 

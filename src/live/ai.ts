@@ -27,13 +27,16 @@ async function post<T>(proxy: string, path: string, body: unknown, timeoutMs: nu
   } finally { clearTimeout(timer); }
 }
 
-export interface RevealReq { proxy: string; dateId: string; setting: string; who: 'her' | 'him'; person: 'alicia' | 'daniel' | 'theo' | 'kai' | 'model'; items: Item[]; timeoutMs: number }
+export interface RevealReq { proxy: string; dateId: string; setting: string; who: 'her' | 'him'; person: 'alicia' | 'daniel' | 'theo' | 'kai' | 'model'; items: Item[]; timeoutMs: number; dress?: boolean }
 export async function liveReveal(r: RevealReq): Promise<string> {
   const body = {
     dateId: r.dateId,
     setting: r.setting,
     who: r.who,
-    venue: publicUrl(`live/VENUE.${r.dateId}.jpg`),
+    mode: r.dress ? 'dress' : undefined,
+    size: r.dress ? 'preview' : undefined,
+    base: r.dress ? (r.who === 'him' ? 'a plain white undershirt and plain grey sweatpants, barefoot' : 'a plain nude-beige slip, barefoot') : undefined,
+    venue: publicUrl(r.dress ? `live/LOOK.${r.dateId}.jpg` : `live/VENUE.${r.dateId}.jpg`),
     face: r.person === 'model' ? null : publicUrl(`live/${r.person}.jpg`),
     items: r.items.map((i) => ({ name: i.name, slot: i.slot, thumb: publicUrl(`live/items/${i.id}.jpg`) })),
   };

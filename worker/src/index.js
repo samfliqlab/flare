@@ -1,7 +1,8 @@
 // Flare live-generation proxy (Cloudflare Worker).
 // Holds the Runware key so the game page never sees it. Two endpoints:
-//   POST /reveal  { dateId, setting, who, venue, face, items:[{name,slot,thumb}] } -> { url, prompt }
+//   POST /reveal  { dateId, setting, who, venue, face, items:[{name,slot,thumb}], mode?, base?, size? } -> { url, prompt }
 //       Renders the player's styled look into the date venue (Flux Klein edit with references).
+//       mode 'dress': venue is the character already standing there; only the clothes change (styling preview).
 //   POST /line    { guy, cat, stars, scene, options:[a,b], examples } -> { choice, reply, thought }
 //       Writes a power-up choice and his reaction in his voice.
 //   GET  /health  -> { ok, image, text }
@@ -69,22 +70,32 @@ async function runware(env, task) {
 
 async function reveal(body, env) {
   if (!assetOk(body.venue, env)) throw new Error('venue url not allowed');
+  const dress = body.mode === 'dress';
   const refs = [body.venue];
-  const notes = ['Image 1 is the venue: keep its place, light and mood.'];
+  const notes = [dress
+    ? 'Image 1 shows the person standing in the place. Keep the same person, face, hair, body, pose, camera, framing and place exactly the same; change only their clothes.'
+    : 'Image 1 is the venue: keep its place, light and mood.'];
   if (body.face) {
     if (!assetOk(body.face, env)) throw new Error('face url not allowed');
     refs.push(body.face);
     notes.push(`Image ${refs.length} is ${body.who === 'her' ? 'the young woman' : 'the young man'}: keep the same face and hair exactly.`);
   }
   const items = (Array.isArray(body.items) ? body.items : []).slice(0, 6).map((i) => ({ name: clip(i.name, 60), slot: clip(i.slot, 12), thumb: i.thumb }));
-  // the two biggest pieces go in as pictures; the rest are described
-  const pictured = items.filter((i) => ['dress', 'jacket', 'shirt', 'pants'].includes(i.slot) && assetOk(i.thumb, env)).slice(0, 2);
+  // the biggest pieces go in as pictures; the rest are described
+  const pictured = items.filter((i) => ['dress', 'jacket', 'shirt', 'pants'].includes(i.slot) && assetOk(i.thumb, env)).slice(0, dress ? 3 : 2);
   for (const p of pictured) { refs.push(p.thumb); notes.push(`Image ${refs.length} is the ${p.name.toLowerCase()} they wear.`); }
   const outfit = items.map((i) => i.name.toLowerCase()).join(', ');
-  const person = !body.face ? 'A tall fashion model, face partly in shadow,' : body.who === 'her' ? 'The young woman' : 'The young man';
-  const prompt = `${STYLE}\nScene: ${clip(body.setting, 200)}. ${person} stands in the venue in a full-length shot, wearing exactly this outfit: ${outfit}. A confident, romantic moment, looking toward the camera like someone special just saw them.\n${notes.join(' ')}`;
+  const rest = clip(body.base, 120);
+  let prompt;
+  if (dress) {
+    prompt = `${STYLE}\nEdit image 1: dress the person in exactly this outfit: ${outfit || 'nothing new'}.${rest ? ` Anything not listed stays as ${rest}.` : ''} Full length, head to toe in frame, same pose and place.\n${notes.join(' ')}`;
+  } else {
+    const person = !body.face ? 'A tall fashion model, face partly in shadow,' : body.who === 'her' ? 'The young woman' : 'The young man';
+    prompt = `${STYLE}\nScene: ${clip(body.setting, 200)}. ${person} stands in the venue in a full-length shot, wearing exactly this outfit: ${outfit}. A confident, romantic moment, looking toward the camera like someone special just saw them.\n${notes.join(' ')}`;
+  }
+  const small = body.size === 'preview';
   const r = await runware(env, {
-    taskType: 'imageInference', model: env.IMAGE_MODEL || 'bfl:flux@3-image-klein', width: 768, height: 1376, numberResults: 1, outputFormat: 'JPG',
+    taskType: 'imageInference', model: env.IMAGE_MODEL || 'bfl:flux@3-image-klein', width: small ? 576 : 768, height: small ? 1024 : 1376, numberResults: 1, outputFormat: 'JPG',
     positivePrompt: prompt, inputs: { referenceImages: refs },
   });
   return { url: r.imageURL, prompt };
