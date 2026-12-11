@@ -3,6 +3,7 @@ import { useGame } from '../state/store';
 import { Gem, ItemCard, TopBar } from '../components/Bits';
 import { Img } from '../components/Media';
 import { config, GUY_INFO, GUYS, items, memoryScenes, SLOT_LABEL, studio, type Guy, type Slot } from '../content';
+import { RULES } from '../content';
 import { legendaryChance } from '../game/gacha';
 import { audio } from '../audio/audio';
 
@@ -23,10 +24,10 @@ export function Wardrobe() {
       <TopBar back={() => go('hub')} title="Studio" />
       <div className="page-head"><h1>Wardrobe</h1><div className="fine">{total} pieces · pulls here can give any guy's pieces and memories</div></div>
       <div style={{ display: 'flex', gap: 8, padding: '4px 14px 12px' }}>
-        <button className="btn primary" style={{ flex: 1 }} onClick={() => { audio.sfx('tap'); wardrobePull(1); }}>Pull ×1 · <Gem size={13} /> {config.prices.chest}</button>
-        <button className="btn gold" style={{ flex: 1 }} onClick={() => { audio.sfx('tap'); wardrobePull(10); }}>×10 · <Gem size={13} /> {config.prices.tenPull.toLocaleString()}</button>
+        <button className="btn primary" style={{ flex: 1 }} onClick={() => { audio.sfx('tap'); wardrobePull(1); }}>Pull ×1{RULES.cardsPerDraw > 1 ? ` · ${RULES.cardsPerDraw} cards` : ''} · <Gem size={13} /> {config.prices.chest}</button>
+        <button className="btn gold" style={{ flex: 1 }} onClick={() => { audio.sfx('tap'); wardrobePull(10); }}>×10{RULES.cardsPerDraw > 1 ? ` · ${10 * RULES.cardsPerDraw}` : ''} · <Gem size={13} /> {config.prices.tenPull.toLocaleString()}</button>
       </div>
-      <div className="fine" style={{ padding: '0 16px 10px' }}>Legendary guaranteed in {toPity} pulls · now {(legendaryChance(s.pity) * 100).toFixed(0)}% · 10-pulls include a rare or better</div>
+      <div className="fine" style={{ padding: '0 16px 10px' }}>Legendary guaranteed in {toPity} {RULES.cardsPerDraw > 1 ? 'cards' : 'pulls'} · now {(legendaryChance(s.pity) * 100).toFixed(0)}% · 10-pulls include a rare or better</div>
       <div className="filters">
         <button className={`filter ${who === 'her' ? 'on' : ''}`} onClick={() => { setWho('her'); setSlot('all'); }}>For Alicia</button>
         <button className={`filter ${who === 'him' ? 'on' : ''}`} onClick={() => { setWho('him'); setSlot('all'); }}>For him</button>

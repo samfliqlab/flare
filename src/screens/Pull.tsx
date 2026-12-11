@@ -49,10 +49,38 @@ export function PullOverlay() {
     );
   }
 
+  const canReroll = ps.source === 'story' && ps.canReroll && !run?.date?.rerollUsed;
+  const rerollBtn = canReroll && (
+    <button className="btn ghost small" disabled={gems < config.prices.reroll} onClick={rerollPull}>
+      Pull again · <Gem size={12} /> {config.prices.reroll} <span className="disc">Discounted</span>
+    </button>
+  );
+
+  if (ps.items.length === 2) {
+    // one draw, two cards (CGI copy)
+    return (
+      <div className="overlay">
+        <div className="pull-pair">
+          {ps.items.map((it, k) => (
+            <div key={`${it.id}${k}`} className="pull-result" style={{ animationDelay: `${k * 0.18}s` }}>
+              <span className={`badge ${it.rarity}`} style={{ fontSize: 10, padding: '3px 9px' }}>{RARITY_LABEL[it.rarity]}</span>
+              <div className={`big-card ${it.rarity}`}>
+                <img src={mediaUrl(`ITEM.${it.id}`)} alt="" />
+                <div className="info"><h3>{it.name}</h3></div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <button className="btn primary wide" style={{ maxWidth: 340, marginTop: 14 }} onClick={closePull}>Keep them</button>
+        {rerollBtn}
+      </div>
+    );
+  }
+
   if (ps.items.length > 1) {
     return (
       <div className="overlay">
-        <h2 className="display" style={{ fontSize: 30, margin: '0 0 14px' }}>10 pieces</h2>
+        <h2 className="display" style={{ fontSize: 30, margin: '0 0 14px' }}>{ps.items.length} pieces</h2>
         <div className="ten-grid">
           {ps.items.map((it, k) => (
             <div key={k} className={`mini ${it.rarity}`} style={{ animationDelay: `${k * 0.08}s` }} ><img src={mediaUrl(`ITEM.${it.id}`)} alt={it.name} />
@@ -65,7 +93,6 @@ export function PullOverlay() {
   }
 
   const it = ps.items[idx];
-  const canReroll = ps.source === 'story' && ps.canReroll && !run?.date?.rerollUsed;
   return (
     <div className="overlay">
       <div className="pull-result" key={it.id}>
@@ -77,11 +104,7 @@ export function PullOverlay() {
           </div>
         </div>
         <button className="btn primary wide" onClick={closePull}>{ps.source === 'gift' ? 'Thank Theo' : 'Keep it'}</button>
-        {canReroll && (
-          <button className="btn ghost small" disabled={gems < config.prices.reroll} onClick={rerollPull}>
-            Pull again · <Gem size={12} /> {config.prices.reroll} <span className="disc">Discounted</span>
-          </button>
-        )}
+        {rerollBtn}
       </div>
     </div>
   );

@@ -72,7 +72,7 @@ function Dialogue() {
   if (line.t === 'nar') return <div className="dialogue nar" onClick={next}><p>{line.text}</p></div>;
   const color = SPEAKER_COLOR[line.who] ?? '#fff';
   return (
-    <div className="dialogue" onClick={next}>
+    <div className="dialogue" onClick={next} style={{ ['--who' as string]: color } as React.CSSProperties}>
       <span className="who" style={{ color }}>{NAMES[line.who] ?? line.who}</span>
       <p>{line.text}</p>
     </div>

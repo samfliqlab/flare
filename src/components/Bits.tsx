@@ -3,6 +3,7 @@ import { useGame } from '../state/store';
 import { audio } from '../audio/audio';
 import { itemById, type Item } from '../content';
 import { mediaUrl } from './Media';
+import { ART } from '../variant';
 
 export const Gem = ({ size = 15 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24"><defs><linearGradient id="gg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#7dffc4" /><stop offset=".5" stopColor="#8fd8ff" /><stop offset="1" stopColor="#b48cff" /></linearGradient></defs><path d="M6 3h12l4 6-10 12L2 9z" fill="url(#gg)" stroke="#fff" strokeOpacity=".5" strokeWidth=".8" /><path d="M2 9h20M9 3 7 9l5 12 5-12-2-6" fill="none" stroke="#fff" strokeOpacity=".45" strokeWidth=".8" /></svg>
@@ -55,8 +56,39 @@ export function TopBar({ back, title, children }: { back?: () => void; title?: s
   );
 }
 
+const FLARE_PATH = 'M-4.43 -26.63Q-0.69 -32.99 0.00 -48.00Q0.69 -32.99 4.43 -26.63A27 27 0 0 1 6.10 -26.30Q11.99 -30.75 18.37 -44.35Q13.26 -30.22 14.29 -22.91A27 27 0 0 1 15.70 -21.97Q22.84 -23.82 33.94 -33.94Q23.82 -22.84 21.97 -15.70A27 27 0 0 1 22.91 -14.29Q30.22 -13.26 44.35 -18.37Q30.75 -11.99 26.30 -6.10A27 27 0 0 1 26.63 -4.43Q32.99 -0.69 48.00 -0.00Q32.99 0.69 26.63 4.43A27 27 0 0 1 26.30 6.10Q30.75 11.99 44.35 18.37Q30.22 13.26 22.91 14.29A27 27 0 0 1 21.97 15.70Q23.82 22.84 33.94 33.94Q22.84 23.82 15.70 21.97A27 27 0 0 1 14.29 22.91Q13.26 30.22 18.37 44.35Q11.99 30.75 6.10 26.30A27 27 0 0 1 4.43 26.63Q0.69 32.99 0.00 48.00Q-0.69 32.99 -4.43 26.63A27 27 0 0 1 -6.10 26.30Q-11.99 30.75 -18.37 44.35Q-13.26 30.22 -14.29 22.91A27 27 0 0 1 -15.70 21.97Q-22.84 23.82 -33.94 33.94Q-23.82 22.84 -21.97 15.70A27 27 0 0 1 -22.91 14.29Q-30.22 13.26 -44.35 18.37Q-30.75 11.99 -26.30 6.10A27 27 0 0 1 -26.63 4.43Q-32.99 0.69 -48.00 0.00Q-32.99 -0.69 -26.63 -4.43A27 27 0 0 1 -26.30 -6.10Q-30.75 -11.99 -44.35 -18.37Q-30.22 -13.26 -22.91 -14.29A27 27 0 0 1 -21.97 -15.70Q-23.82 -22.84 -33.94 -33.94Q-22.84 -23.82 -15.70 -21.97A27 27 0 0 1 -14.29 -22.91Q-13.26 -30.22 -18.37 -44.35Q-11.99 -30.75 -6.10 -26.30A27 27 0 0 1 -4.43 -26.63Z';
+const EMBERS = Array.from({ length: 12 }, (_, k) => ({ a: (k * 137.5) % 360, delay: -(k * 0.37) % 2.6, dur: 1.5 + ((k * 7) % 5) * 0.22, len: 0.8 + ((k * 3) % 4) * 0.2 }));
+
+/** CGI copy: the Fragment is a small solar flare: a red, yellow and gold sunburst that pulses steadily and
+ *  throws off little rays of fire that burn off and vanish. */
+function FlareOrb({ style, talking, annoyed, onClick }: { style?: React.CSSProperties; talking?: boolean; annoyed?: boolean; onClick?: () => void }) {
+  return (
+    <div className={`orb flare ${talking ? 'talk' : ''} ${annoyed ? 'annoyed' : ''}`} style={style} onClick={onClick} role="button" aria-label="The Fragment">
+      <div className="flare-glow" />
+      {EMBERS.map((e, k) => (
+        <span key={k} className="ember" style={{ ['--a' as string]: `${e.a}deg`, ['--len' as string]: e.len, animationDelay: `${e.delay}s`, animationDuration: `${e.dur}s` } as React.CSSProperties} />
+      ))}
+      <div className="flare-spin"><svg className="flare-burst" viewBox="-50 -50 100 100" aria-hidden>
+        <defs>
+          <radialGradient id="flareFill" cx="0" cy="0" r="48" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#fffbe6" />
+            <stop offset="0.32" stopColor="#ffe27a" />
+            <stop offset="0.55" stopColor="#ffc53d" />
+            <stop offset="0.75" stopColor="#ff8a1f" />
+            <stop offset="1" stopColor="#e8301c" />
+          </radialGradient>
+        </defs>
+        <path d={FLARE_PATH} fill="url(#flareFill)" />
+        <circle r="17" fill="#fff6cf" opacity="0.85" />
+      </svg></div>
+    </div>
+  );
+}
+
 /** The Fragment: a living spark of aurora light. No face, clearly an attitude. */
-export function Orb({ style, talking, annoyed, onClick }: { style?: React.CSSProperties; talking?: boolean; annoyed?: boolean; onClick?: () => void }) {
+export function Orb(props: { style?: React.CSSProperties; talking?: boolean; annoyed?: boolean; onClick?: () => void }) {
+  if (ART === 'cgi') return <FlareOrb {...props} />;
+  const { style, talking, annoyed, onClick } = props;
   return (
     <div className={`orb ${talking ? 'talk' : ''} ${annoyed ? 'annoyed' : ''}`} style={style} onClick={onClick} role="button" aria-label="The Fragment">
       <div className="halo" /><div className="core" />

@@ -7,6 +7,7 @@ import studioJson from '../../content/studio.json';
 import powerupsJson from '../../content/powerups.json';
 import seasonsJson from '../../content/seasons.json';
 import configJson from '../../content/config.json';
+import { ART } from '../variant';
 
 export type Guy = 'DANIEL' | 'THEO' | 'KAI';
 export const GUYS: Guy[] = ['DANIEL', 'THEO', 'KAI'];
@@ -61,7 +62,12 @@ export interface StudioSlot { id: string; label: string; options: StudioOption[]
 export interface PULine { choice: string; reply: string; thought: string }
 
 export const story = storyJson as unknown as { episodes: Record<string, Episode>; dates: Record<string, DateDef> };
-export const items = itemsJson as unknown as Item[];
+/** Rules that differ in the CGI idol copy: every draw gives two cards, so she starts with one basic per slot, and
+ *  draws inside a timeline lean towards the coming date's vibe. */
+export const RULES = ART === 'cgi'
+  ? { cardsPerDraw: 2, vibeDraws: true, basics: new Set(['HB01', 'HB04', 'HB07', 'HB10', 'HB14', 'HB16', 'MB01', 'MB04', 'MB07', 'MB10']) as Set<string> | null }
+  : { cardsPerDraw: 1, vibeDraws: false, basics: null as Set<string> | null };
+export const items = (itemsJson as unknown as Item[]).filter((i) => i.rarity !== 'basic' || !RULES.basics || RULES.basics.has(i.id));
 export const itemById = new Map(items.map((i) => [i.id, i]));
 export const memoryScenes = memoriesJson as unknown as Record<string, MemoryScene>;
 export const studio = studioJson as unknown as { slots: StudioSlot[] };

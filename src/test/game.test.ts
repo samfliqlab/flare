@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { config, items, itemById, story, type Slot } from '../content';
 import { scoreDate } from '../game/scoring';
-import { legendaryChance, pullOne, pullTen, rollRarity, poolFor } from '../game/gacha';
+import { legendaryChance, pullOne, pullTen, rollRarity, poolFor, draw } from '../game/gacha';
 import manifest from '../../content/media-manifest.json';
 import cgiManifest from '../../content/media-manifest.cgi.json';
 import { existsSync } from 'node:fs';
@@ -91,5 +91,35 @@ describe('cgi art set', () => {
   it('keeps the same references for every shot', () => {
     const refs = new Map(manifest.shots.map((s) => [s.code, (s.refs ?? []).join()]));
     for (const s of cgiManifest.shots) expect((s.refs ?? []).join(), s.code).toBe(refs.get(s.code));
+  });
+});
+
+describe('cgi draws', () => {
+  const st = { pity: 0, totalPulls: 0, hadLegendary: false };
+  it('a draw with a date picks items that fit that date', () => {
+    for (const id of ['D01', 'T01', 'K01']) {
+      const d = story.dates[id];
+      const ctx = { guy: d.guy, for: d.who === 'HER' ? 'her' as const : 'him' as const, date: id };
+      for (const i of poolFor(ctx, 'common')) {
+        expect(d.slots, `${id} ${i.id}`).toContain(i.slot);
+        expect(i.setting.some((t) => d.settingTags.includes(t)) || i.taste.some((t) => d.tasteTags.includes(t)), `${id} ${i.id}`).toBe(true);
+      }
+    }
+  });
+  it('two cards in one draw come from different slots when possible', () => {
+    let rnd = 7;
+    const rng = () => ((rnd = (rnd * 16807) % 2147483647) / 2147483647);
+    for (let k = 0; k < 40; k++) {
+      const r = draw(rng, { guy: 'KAI', for: 'her', date: 'K01' }, st, {}, 2);
+      expect(r.items.length).toBe(2);
+      expect(r.items[0].id).not.toBe(r.items[1].id);
+      if (r.items.every((i) => i.rarity === 'common')) expect(r.items[0].slot).not.toBe(r.items[1].slot);
+      expect(r.state.totalPulls).toBe(2);
+    }
+  });
+  it('a ten-pull of two-card draws gives twenty cards with a rare', () => {
+    const r = pullTen(() => 0.5, {}, st, {}, 2);
+    expect(r.items.length).toBe(20);
+    expect(r.items.some((i) => i.rarity !== 'common')).toBe(true);
   });
 });

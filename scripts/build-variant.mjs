@@ -11,5 +11,5 @@ const base = `${process.env.BASE_PATH ?? '/flare/'}${variant}/`;
 execFileSync('npx', ['vite', 'build', '--outDir', `dist/${variant}`, '--emptyOutDir'], {
   stdio: 'inherit', env: { ...process.env, BASE_PATH: base, VITE_ART: variant },
 });
-for (const dir of ['media', 'live']) if (existsSync(`variants/${variant}/${dir}`)) cpSync(`variants/${variant}/${dir}`, `dist/${variant}/${dir}`, { recursive: true });
+for (const dir of ['media', 'live', 'audio']) if (existsSync(`variants/${variant}/${dir}`)) cpSync(`variants/${variant}/${dir}`, `dist/${variant}/${dir}`, { recursive: true });
 console.log(`built dist/${variant} at ${base}`);

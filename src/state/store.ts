@@ -3,9 +3,10 @@ import {
   config, firstEpisodeOf, GUY_INFO, GUYS, guyOfEpisode, itemById, items, powerups, story, studio,
   type Guy, type Item, type Node, type PUCat, type Rarity, type ResultKey, type Slot,
 } from '../content';
+import { RULES } from '../content';
 import { newSave, type ChoiceView, type PUOption, type Run, type Save } from './save';
 import { scoreDate } from '../game/scoring';
-import { pullOne, pullTen, type PullContext } from '../game/gacha';
+import { draw, pullTen, type PullContext } from '../game/gacha';
 import { audio, type Bed } from '../audio/audio';
 import { liveLine } from '../live/ai';
 import { bark, type BarkTrigger } from '../game/barks';
@@ -340,14 +341,14 @@ export const useGame = create<State>((set, get) => {
     const g = run ? guyOfEpisode(run.ep) : null;
     const nextDate = run?.queue.find((n) => n.t === 'date') as Extract<Node, { t: 'date' }> | undefined;
     const d = nextDate ? story.dates[nextDate.id] : run?.date ? story.dates[run.date.id] : null;
-    return { guy: g, for: d ? (d.who === 'HER' ? 'her' : 'him') : null };
+    return { guy: g, for: d ? (d.who === 'HER' ? 'her' : 'him') : null, date: RULES.vibeDraws && d ? d.id : null };
   };
 
   const doPull = (ctx: PullContext, n: 1 | 10): Item[] => {
     const s = get().save;
     const st = { pity: s.pity, totalPulls: s.totalPulls, hadLegendary: s.hadLegendary };
     const opt = { forceRarity: s.settings.forceRarity, legendaryOnN: s.settings.legendaryOnN };
-    const out = n === 1 ? (() => { const r = pullOne(rng, ctx, st, opt); return { items: [r.item], state: r.state }; })() : pullTen(rng, ctx, st, opt);
+    const out = n === 1 ? draw(rng, ctx, st, opt, RULES.cardsPerDraw) : pullTen(rng, ctx, st, opt, RULES.cardsPerDraw);
     patch((x) => { let y: Save = { ...x, ...out.state, settings: { ...x.settings, forceRarity: null } }; for (const it of out.items) y = grant(y, it); return y; });
     return out.items;
   };
@@ -415,7 +416,10 @@ export const useGame = create<State>((set, get) => {
       const ctx = storyPullCtx();
       const d = story.dates[run.date.id];
       ctx.for = d.who === 'HER' ? 'her' : 'him';
-      const [it] = doPull(ctx, 1);
+      const drawn = doPull(ctx, 1);
+      // with two cards a draw, the power-up comes from the stronger card
+      const puStars = (i: Item) => Math.max(0, ...i.pu.map((p) => p.stars));
+      const it = [...drawn].sort((a, b) => puStars(b) - puStars(a))[0];
       const node = run.choice.node;
       const allowed = node.pu ?? (['TENDER', 'EASE', 'ALLURE'] as PUCat[]);
       const best = [...it.pu].sort((a, b) => b.stars - a.stars)[0];
@@ -425,7 +429,7 @@ export const useGame = create<State>((set, get) => {
       const opt: PUOption = { key: `roll:${it.id}:${cat}:${Date.now()}`, cat, stars, itemId: it.id, rolled: true, ...fallbackLine(g, cat, stars), loading: s.settings.live };
       const view: ChoiceView = { ...run.choice, pus: [...run.choice.pus, opt].slice(-2), canRoll: false };
       patchRun((r) => ({ ...r, choice: view }));
-      set({ pullShow: { items: [it], source: 'roll', ctx, canReroll: false, free: false } });
+      set({ pullShow: { items: drawn, source: 'roll', ctx, canReroll: false, free: false } });
       fetchLines(view);
     },
     pickSplit: (g) => {
