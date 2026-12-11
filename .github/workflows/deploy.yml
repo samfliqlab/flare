@@ -26,6 +26,10 @@ jobs:
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
       - run: cp dist/index.html dist/404.html
+      # the 3D game-CGI idol copy, served at /<repo>/cgi/
+      - run: node scripts/build-variant.mjs cgi
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

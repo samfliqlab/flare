@@ -1,5 +1,8 @@
 // Generates every image in content/media-manifest.json through Runware (Flux Klein).
 // Usage: node scripts/gen-media.mjs [--force] [--only CODE,CODE] [--group scene,item] [--concurrency 6] [--variant cgi]
+// --review: every new render is checked by scripts/review-media.mjs (eyes, proportions, limbs, identity,
+//   hands on zoomed crops); a fail is re-rendered with a fix note, up to --tries times (default 3), keeping
+//   the best attempt. Results go to <art>/review.json.
 // --variant cgi: reads content/media-manifest.cgi.json and art/cgi/refs, writes variants/cgi/media and art/cgi/raw.
 //   Clay sets, item product shots and the title sky have no people in them, so they are copied from the main set.
 // Needs RUNWARE_API_KEY (in the Claude cloud environment the proxy supplies it; in GitHub Actions it is a repo secret).
@@ -8,6 +11,7 @@
 import { readFile, writeFile, mkdir, access, copyFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { runware, download } from './runware.mjs';
+import { review, briefOf, isEmptyShot, reviewCost } from './review-media.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k) => (args.includes(k) ? args[args.indexOf(k) + 1] : null);
@@ -15,6 +19,8 @@ const force = args.includes('--force');
 const only = arg('--only')?.split(',');
 const groups = arg('--group')?.split(',');
 const CONC = Number(arg('--concurrency') ?? 6);
+const REVIEW = args.includes('--review');
+const TRIES = Number(arg('--tries') ?? 3);
 const MODEL = process.env.FLARE_IMAGE_MODEL ?? 'bfl:flux@3-image-klein';
 const VARIANT = arg('--variant');
 const ART = VARIANT ? `art/${VARIANT}` : 'art';
@@ -29,8 +35,12 @@ const uuids = JSON.parse(await readFile(uuidPath, 'utf8').catch(() => '{}'));
 // the main set's uploads, for shared (people-free) images
 const mainUuids = VARIANT ? JSON.parse(await readFile('art/uuids.json', 'utf8').catch(() => '{}')) : uuids;
 const exists = (p) => access(p).then(() => true, () => false);
+const reviewPath = `${ART}/review.json`;
+const reviews = JSON.parse(await readFile(reviewPath, 'utf8').catch(() => '{}'));
 let saving = Promise.resolve();
 const saveUuids = () => (saving = saving.then(() => writeFile(uuidPath, JSON.stringify(uuids, null, 1))));
+const saveReviews = () => (saving = saving.then(() => writeFile(reviewPath, JSON.stringify(reviews, null, 1))));
+const NAMES = { alicia: 'Alicia (the woman)', daniel: 'Daniel', theo: 'Theo', kai: 'Kai' };
 await mkdir(OUT, { recursive: true });
 await mkdir(`${ART}/raw`, { recursive: true });
 
@@ -80,7 +90,7 @@ function gen(shot) {
   return inflight.get(shot.code);
 }
 
-async function genOnce(shot, attempt = 0) {
+async function genOnce(shot, attempt = 0, qa = 0, fixNote = '') {
   const out = `${OUT}/${shot.code}.webp`;
   if (shared(shot.code)) { await copyFile(`public/media/${shot.code}.webp`, out); return; }
   if (!force && (await exists(out)) && (await exists(`${ART}/raw/${shot.code}.jpg`))) return;
@@ -99,6 +109,7 @@ async function genOnce(shot, attempt = 0) {
   else if (shot.parent) prompt = shot.prompt;
   else if (base) prompt = `Turn the grey clay set in image 1 into a finished ${VARIANT === 'cgi' ? '3D game-CGI' : 'photoreal'} scene: keep its layout, architecture and camera, and give every surface real materials, colour and light. ${shot.style ?? manifest.style}\nScene: ${shot.prompt}\n${notes.join(' ')}`;
   else prompt = `${shot.style ?? manifest.style}\nScene: ${shot.prompt}\n${notes.join(' ')}`;
+  if (fixNote) prompt = `${prompt}\nImportant: ${fixNote}`;
   const [width, height] = SIZES[shot.size] ?? SIZES.portrait;
   const task = { taskType: 'imageInference', model: MODEL, width, height, numberResults: 1, outputFormat: 'JPG', positivePrompt: prompt.slice(0, 2900) };
   if (images.length) task.inputs = { referenceImages: images };
@@ -108,16 +119,37 @@ async function genOnce(shot, attempt = 0) {
     if (attempt >= 2) throw e;
     if (/verify file type|invalidMedia|failedToTransfer/.test(String(e)) && attempt === 0) await refreshRefs();
     await new Promise((ok) => setTimeout(ok, 4000));
-    return genOnce(shot, attempt + 1);
+    return genOnce(shot, attempt + 1, qa, fixNote);
   }
   const raw = `${ART}/raw/${shot.code}.jpg`;
   for (let k = 0; ; k++) {
     try { await download(r.imageURL, raw); break; }
     catch (e) { if (k >= 4) throw e; await new Promise((ok) => setTimeout(ok, 3000 * (k + 1))); }
   }
+  if (REVIEW && shot.group !== 'clay' && shot.group !== 'item') {
+    const v = await review({ image: raw, refs: shot.refs.map((r) => ({ name: NAMES[r] ?? r, path: `${ART}/refs/${r}.jpg` })), brief: briefOf(shot, manifest.style), empty: isEmptyShot(shot) });
+    const rec = (reviews[shot.code] ??= { attempts: [] });
+    if (qa === 0) rec.attempts = [];
+    rec.attempts.push({ pass: v.pass, score: v.score, issues: v.issues, minor: v.minor, fix: v.fix, uuid: r.imageUUID, url: r.imageURL });
+    await copyFile(raw, `${ART}/raw/${shot.code}.try${qa}.jpg`);
+    if (!v.pass && qa + 1 < TRIES) {
+      console.log('retry', shot.code, '|', v.issues.join(' | '));
+      await saveReviews();
+      return genOnce(shot, 0, qa + 1, v.fix || v.issues.join('; '));
+    }
+    // keep the best attempt
+    let best = 0;
+    rec.attempts.forEach((a, k) => { if (a.score < rec.attempts[best].score) best = k; });
+    rec.kept = best;
+    rec.flagged = !rec.attempts[best].pass;
+    if (best !== qa) { await copyFile(`${ART}/raw/${shot.code}.try${best}.jpg`, raw); r.imageUUID = rec.attempts[best].uuid; }
+    await saveReviews();
+    if (rec.flagged) console.log('FLAGGED', shot.code, '|', rec.attempts[best].issues.join(' | '));
+  }
   const scale = shot.size === 'square' ? 'scale=384:384' : 'scale=720:-2';
   execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', raw, '-vf', scale, '-c:v', 'libwebp', '-quality', '72', out]);
   uuids[shot.code] = r.imageUUID;
+  delete uuids[`ref:${shot.code}`]; // a re-render must be re-uploaded before its dependants use it
   await saveUuids();
   console.log('ok', shot.code);
 }
@@ -146,3 +178,4 @@ await Promise.all(Array.from({ length: CONC }, async () => {
 await saving;
 if (failed.length) { console.error(`Failed (${failed.length}):`, failed.join(',')); process.exitCode = 1; }
 else console.log('done');
+if (REVIEW) console.log(`review cost: ${reviewCost().toFixed(4)} credits`);

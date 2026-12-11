@@ -13,7 +13,9 @@
     "manifest": "node scripts/build-manifest.mjs",
     "gen:media": "NODE_USE_ENV_PROXY=1 node scripts/gen-media.mjs",
     "gen:refs": "NODE_USE_ENV_PROXY=1 node scripts/upload-refs.mjs",
-    "live": "node scripts/build-live.mjs"
+    "live": "node scripts/build-live.mjs",
+    "build:cgi": "node scripts/build-variant.mjs cgi",
+    "review": "NODE_USE_ENV_PROXY=1 node scripts/review-media.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

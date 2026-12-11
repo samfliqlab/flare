@@ -50,6 +50,28 @@ node scripts/gen-title-video.mjs   # the animated title sky (Runware image-to-vi
 
 In CI, the **Generate media** workflow (manual) does the same with the `RUNWARE_API_KEY` repo secret and commits the results.
 
+### The CGI idol copy (`/flare/cgi/`)
+
+The same game with a 3D game-CGI art set and K-pop idol versions of the guys. Faces: `art/cgi/refs/`. Clay sets, item shots and the title sky have no people in them, so they are shared with the main set.
+
+```
+node scripts/build-manifest.mjs --variant cgi                 # content/media-manifest.cgi.json
+NODE_USE_ENV_PROXY=1 node scripts/gen-media.mjs --variant cgi --review   # into variants/cgi/media
+node scripts/build-live.mjs --variant cgi                     # variants/cgi/live
+npm run build && npm run build:cgi                            # dist/ and dist/cgi/
+```
+
+### Quality review (`--review`)
+
+`gen-media --review` checks every new render before it's kept (`scripts/review-media.mjs`, Claude vision through Runware):
+
+1. **Whole image** next to the character references: eyes, face, body, limbs, identity, a collage instead of one picture, people in an empty scene, stray text, and whether it shows the brief. It also marks every hand, face and figure.
+2. **Hands**, cut out and zoomed, checked for finger count and shape.
+3. **Eyes**, cut out and zoomed, compared with labelled examples in `art/review-examples/` (eyes the art director rejected and approved).
+4. **Proportions**, measured from the figure landmarks: head-heights, leg length, torso length.
+
+A fail from Sonnet 4.6 is confirmed by Opus 4.8 before it counts, except collages, people in empty scenes, text, eyes and proportions, which stand if either sees them. A failed render is redone with a fix note, up to `--tries` times (default 3), and the best attempt is kept; anything still failing is flagged. Everything is logged in `art/<variant>/review.json`. To review images without re-rendering: `npm run review -- --variant cgi --only CODE,CODE`.
+
 ## Develop
 
 ```

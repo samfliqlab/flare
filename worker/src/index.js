@@ -11,6 +11,8 @@
 //       IMAGE_MODEL, TEXT_MODEL, ANTHROPIC_MODEL, DAILY_CAP.
 
 const STYLE = 'Photoreal cinematic film still, warm glowing romantic colour grade, soft bloom, gentle aurora green and violet accents in the light, 35mm film grain, shallow depth of field. No text, no captions, no logos, no watermark.';
+// The /flare/cgi/ copy: 3D game-CGI idol look (matches scripts/build-manifest.mjs STYLE_CGI).
+const STYLE_CGI = 'Polished real-time 3D game CGI, Unreal Engine 5 style render from a premium otome romance game, not a photograph: handsome K-pop idol looks, smooth skin with soft subsurface scattering, silky strand-rendered hair, eyes of natural size and shape with realistic irises in deep natural colours (never glowing), soft relaxed eyelids and small gentle catchlights, soft cinematic lighting with a gentle rim light and light bloom, gentle aurora green and violet accents. Natural adult proportions; hands, when shown, have exactly five fingers in a relaxed pose. No text, no captions, no logos, no watermark.';
 
 const VOICES = {
   DANIEL: 'Daniel Chen, 20, college sophomore in this timeline. Warm, careful, chooses words because he means them. Dry, almost accidental humour. Trails off mid-sentence when something hits him ("I. Um."). Secretly in love with Alicia since freshman year.',
@@ -69,6 +71,7 @@ async function runware(env, task) {
 }
 
 async function reveal(body, env) {
+  const style = body.style === 'cgi' ? STYLE_CGI : STYLE;
   if (!assetOk(body.venue, env)) throw new Error('venue url not allowed');
   const dress = body.mode === 'dress';
   const refs = [body.venue];
@@ -88,10 +91,10 @@ async function reveal(body, env) {
   const rest = clip(body.base, 120);
   let prompt;
   if (dress) {
-    prompt = `${STYLE}\nEdit image 1: dress the person in exactly this outfit: ${outfit || 'nothing new'}.${rest ? ` Anything not listed stays as ${rest}.` : ''} Full length, head to toe in frame, same pose and place.\n${notes.join(' ')}`;
+    prompt = `${style}\nEdit image 1: dress the person in exactly this outfit: ${outfit || 'nothing new'}.${rest ? ` Anything not listed stays as ${rest}.` : ''} Full length, head to toe in frame, same pose and place.\n${notes.join(' ')}`;
   } else {
     const person = !body.face ? 'A tall fashion model, face partly in shadow,' : body.who === 'her' ? 'The young woman' : 'The young man';
-    prompt = `${STYLE}\nScene: ${clip(body.setting, 200)}. ${person} stands in the venue in a full-length shot, wearing exactly this outfit: ${outfit}. A confident, romantic moment, looking toward the camera like someone special just saw them.\n${notes.join(' ')}`;
+    prompt = `${style}\nScene: ${clip(body.setting, 200)}. ${person} stands in the venue in a full-length shot, wearing exactly this outfit: ${outfit}. A confident, romantic moment, looking toward the camera like someone special just saw them.\n${notes.join(' ')}`;
   }
   const small = body.size === 'preview';
   const r = await runware(env, {
@@ -138,7 +141,8 @@ async function line(body, env) {
   }
   const r = await runware(env, {
     taskType: 'textInference', model: env.TEXT_MODEL || 'anthropic:claude@haiku-5.5',
-    messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+    // Runware's text API takes no system role: the instructions lead the user message
+    messages: [{ role: 'user', content: `${system}\n\n${user}` }],
   });
   const text = r.text ?? r.content ?? r.message?.content ?? r.choices?.[0]?.message?.content ?? JSON.stringify(r);
   return { ...parseLine(text), prompt: user };

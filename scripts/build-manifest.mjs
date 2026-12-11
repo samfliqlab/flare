@@ -18,7 +18,7 @@ if (VARIANT && VARIANT !== 'cgi') throw new Error(`unknown variant ${VARIANT}`);
 
 const STYLE_PHOTO = 'Photoreal cinematic film still, warm glowing romantic colour grade, soft bloom and halation, gentle aurora green and violet accents in the light, 35mm film grain, shallow depth of field, intimate visual novel framing. No text, no captions, no logos, no watermark.';
 
-const STYLE_CGI = 'Polished real-time 3D game CGI, Unreal Engine 5 style render from a premium otome romance game, not a photograph: handsome K-pop idol looks, smooth skin with soft subsurface scattering, silky strand-rendered hair, eyes of natural size and shape with realistic irises, soft relaxed eyelids and small gentle catchlights (never glowing, never wide or staring), soft cinematic lighting with a gentle rim light and light bloom, gentle aurora green and violet accents in the light, shallow depth of field, intimate visual novel framing. No text, no captions, no logos, no watermark.';
+const STYLE_CGI = 'Polished real-time 3D game CGI, Unreal Engine 5 style render from a premium otome romance game, not a photograph: handsome K-pop idol looks, smooth skin with soft subsurface scattering, silky strand-rendered hair, eyes of natural size and shape with realistic irises, soft relaxed eyelids and small gentle catchlights (never glowing, never wide or staring), soft cinematic lighting with a gentle rim light and light bloom, gentle aurora green and violet accents in the light, shallow depth of field, intimate visual novel framing. Anatomy: natural adult proportions (head about one-eighth of body height, natural jaw and chin width, normal torso and leg length, shoulders in proportion to the head); both eyes the same size and shape, level, and looking the same way, with irises in deep natural colours (dark brown, deep grey-green) that are never bright amber, yellow or glowing and never look lit from inside; hands only in frame when the moment needs them, and then each hand has exactly five fingers in a relaxed, natural pose. No text, no captions, no logos, no watermark.';
 const STYLE_CGI_SET = 'Polished real-time 3D game environment art, Unreal Engine 5 style background from a premium otome romance game, not a photograph: clean stylised materials, glossy cinematic lighting with gentle bloom, soft global illumination, gentle aurora green and violet accents in the light, shallow depth of field. No text, no captions, no logos, no watermark.';
 export const STYLE = VARIANT === 'cgi' ? STYLE_CGI : STYLE_PHOTO;
 
@@ -100,6 +100,7 @@ const OVERRIDES = {
   'D01.5.2': { prompt: 'On the snowy library steps at night the young man kneels holding an open ring box, wearing a camel overcoat over a cream knit, aurora light flickering around him like a glitch.' },
   'D01.5.3': { prompt: 'On the snowy library steps at night, the young man in a camel blazer looks at the camera, puzzled and concerned, snowflakes in his hair.' },
   'T01.2.1': { prompt: 'Empty Bushwick street at 1 a.m., wet asphalt, sodium light. On the huge brick wall, a half-finished glowing mural of two figures under a green-violet aurora. A ladder against the wall, a hooded figure at the top with a spray can.' },
+  'T01.4.1': { refs: ['theo', 'alicia'] }, // "her" is Alicia: name-matching alone misses her
   'T01.2.3': { refs: ['alicia'], prompt: 'Close on a huge half-finished street mural on brick at night: a woman\'s face painted in aurora greens and violets, unmistakably the face of the reference woman, fresh spray paint glistening.' },
   'T01.3.1': { prompt: 'Behind a dumpster in the alley at night, an open duffel bag spilling folded clothes, blue police lights sweeping across the brick wall.' },
   'T01.3.2': { loc: 'BUSHWICK_ALLEY', prompt: 'The young man steps out of the alley at night smoothing his collar, in a soft lilac linen shirt and cream trousers, looking at the camera like she made him, blue light behind.' },
@@ -230,6 +231,13 @@ if (VARIANT === 'cgi') {
   // Same shots, game-CGI wording. Product shots and grey clay sets stay as they are (they are reused, not regenerated).
   for (const sh of shots) {
     if (sh.group === 'item' || sh.group === 'clay') continue;
+    // a venue shows the place she gets ready in, not the date itself: brief it as that place
+    // the styling base: she stands on the floor, not on whatever is in the middle of the room
+    if (sh.group === 'look') sh.prompt = sh.prompt.replace('standing in the centre,', 'standing on the floor in the middle of the room (never on furniture),');
+    // venues are drawn from their description, not the shared clay layout: some layouts put a table
+    // in the middle of the floor, and the styling base then has her standing on it
+    if (sh.group === 'venue' && sh.code.startsWith('VENUE.')) sh.prompt = `${LOCS[sh.loc]}, getting ready for the evening (${story.dates[sh.code.slice(6)].setting}). Photoreal empty set, the light and mood of the moment. Keep an open stretch of clear floor in the centre of the frame, from the foreground back, where a person could stand: no table or furniture in the middle.`;
+    if (sh.code.startsWith('VENUE.')) sh.loc = null;
     sh.prompt = sh.prompt
       .replace(/Photoreal empty set/g, 'Empty 3D game set')
       .replace(/ Photoreal\.$/, ' Polished 3D game CGI, same render style.')

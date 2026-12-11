@@ -1,0 +1,564 @@
+{
+ "VENUE.D01": {
+  "attempts": [
+   {
+    "pass": true,
+    "score": 1,
+    "issues": [],
+    "minor": [
+     "brief: The brief calls for a mini fridge (present, ok), desk with sketchbooks and fabric swatches (desk and sketchbooks present, fabric swatches not clearly distinguishable), bed with fairy lights (present, ok), window with snow outside (present, ok), and mirror on wardrobe door (a mirror-like surface is visible on the right wardrobe but is partially obscured and barely readable). Additionally, a full-size refrigerator is depicted rather than a clearly mini dorm fridge, which may read as a scale inconsistency to players. The central floor is clear as required."
+    ],
+    "fix": "",
+    "uuid": "a80ba9bb-acac-4577-907f-3bc9011bd36a",
+    "url": "https://im.runware.ai/image/os/a07dlim3/ws/3/ii/a80ba9bb-acac-4577-907f-3bc9011bd36a.jpg"
+   }
+  ],
+  "kept": 0,
+  "flagged": false
+ },
+ "PORTRAIT.THEO": {
+  "attempts": [
+   {
+    "pass": true,
+    "score": 3,
+    "issues": [],
+    "minor": [
+     "eyes: The left eye (viewer's right) appears very slightly smaller and the iris catches a warm amber-orange tint that reads as faintly glowing compared to the more natural brown in the reference; asymmetry is noticeable on close inspection.",
+     "limbs: The hands resting at the bottom of frame appear to belong to two different people or are oddly merged — the fingers and skin tone shift suggests a second set of hands partially fused with the subject's, likely a generation artifact.",
+     "hand (the man (possibly merged hands)): Two hands appear merged/overlapping in a way that makes the finger boundaries ambiguous at the overlap zone. Individual fingers are mostly distinguishable and counts are plausible, but the junction where the two hands meet shows slight blending/fusing of skin surfaces, particularly around the lower palm area, which would be noticeable to an attentive player. Additionally, a small blue paint/ink artifact is visible on one finger that may be intentional but looks like a stray texture bleed if not part of the character's design."
+    ],
+    "fix": "",
+    "uuid": "024415a3-93c3-4ef1-a898-eecfa91c4eb9",
+    "url": "https://im.runware.ai/image/os/a06dlim3/ws/3/ii/024415a3-93c3-4ef1-a898-eecfa91c4eb9.jpg"
+   }
+  ],
+  "kept": 0,
+  "flagged": false
+ },
+ "SPLIT.KAI": {
+  "attempts": [
+   {
+    "pass": true,
+    "score": 2,
+    "issues": [],
+    "minor": [
+     "limbs: Only the lower forearms and hands are visible gripping the railing. The left hand appears slightly merged/fused at the fingers where it meets the railing edge, making individual finger separation unclear. Right hand fingers are cleaner but still somewhat indistinct at tips.",
+     "brief: Brief calls for a midnight-blue TUXEDO (formal tuxedo with lapels, ideally satin trim) but the render shows a standard navy suit blazer with no tuxedo detailing (no satin lapels, no bow-tie or formal tuxedo shirt). Brief also says he is 'looking back at the camera' implying a over-the-shoulder glance; instead he gazes forward/upward at roughly a 30-degree angle, not directly at camera. Setting and railing are correct. These are noticeable deviations but not scene-breaking."
+    ],
+    "fix": "",
+    "uuid": "10812ed3-49a9-4fbe-987e-ee5629faa3c0",
+    "url": "https://im.runware.ai/image/os/a03d21/ws/3/ii/10812ed3-49a9-4fbe-987e-ee5629faa3c0.jpg"
+   }
+  ],
+  "kept": 0,
+  "flagged": false
+ },
+ "MEM.HC01": {
+  "attempts": [
+   {
+    "pass": true,
+    "score": 1,
+    "issues": [],
+    "minor": [
+     "limbs: The extended right hand holding the cup is affected by perspective foreshortening but the fingers appear slightly stubby and the thumb geometry is ambiguous — borderline defect a player would notice on a small screen."
+    ],
+    "fix": "",
+    "uuid": "e05e38d9-5e00-47f3-9d42-993598621a3c",
+    "url": "https://im.runware.ai/image/os/a06dlim3/ws/3/ii/e05e38d9-5e00-47f3-9d42-993598621a3c.jpg"
+   }
+  ],
+  "kept": 0,
+  "flagged": false
+ },
+ "REVEAL.D01": {
+  "attempts": [
+   {
+    "pass": false,
+    "score": 21,
+    "issues": [
+     "limbs: Left hand (on bed) appears malformed/fused with gloved fingers; right hand looks slightly flat but passable.",
+     "hand (the woman's left hand): Left hand shows fingers that are too long and uniform, with unnatural spacing and slightly waxy/melted appearance; proportions and joint definition look anatomically off."
+    ],
+    "minor": [
+     "brief: Dress, camel coat, crossbody bag, snow at window and warm light match; but she is standing in a bedroom, not at the top of dorm stairs, and wears no visible loafers."
+    ],
+    "fix": "Render her standing at the top of dorm stairs wearing tan loafers, with both hands anatomically correct and ungloved.",
+    "uuid": "2a368ed2-c811-4dde-85a3-2fd33c84be46",
+    "url": "https://im.runware.ai/image/os/a01d21/ws/3/ii/2a368ed2-c811-4dde-85a3-2fd33c84be46.jpg"
+   },
+   {
+    "pass": true,
+    "score": 3,
+    "issues": [],
+    "minor": [
+     "body: Left arm (viewer's right) appears slightly shorter than the right arm and hangs at an unnaturally stiff angle; coat sleeve on that side is also noticeably shorter, cutting off above the wrist while the opposite sleeve reaches the hand.",
+     "limbs: Left hand is barely visible and appears partially merged with the coat hem; the crossbody bag strap masks the left wrist connection in a way that looks like the hand is missing rather than hidden.",
+     "brief: Outfit matches (oatmeal knit midi dress, camel wool coat, tan crossbody bag, snow at window) but: (1) no tan loafers are visible — feet are cropped out; (2) character is making direct eye contact with the viewer rather than 'looking down shyly' as briefed; (3) setting reads as a studio/bedroom, not specifically 'top of dorm stairs'."
+    ],
+    "fix": "",
+    "uuid": "c0409bd0-5ac5-41d7-8332-6c9caa8370ef",
+    "url": "https://im.runware.ai/image/os/a09dlim3/ws/3/ii/c0409bd0-5ac5-41d7-8332-6c9caa8370ef.jpg"
+   }
+  ],
+  "kept": 1,
+  "flagged": false
+ },
+ "OP00.N2": {
+  "attempts": [
+   {
+    "pass": false,
+    "score": 30,
+    "issues": [
+     "brief: Expression is a calm, pleasant smile, not shocked or frightened; she is not looking down at someone kneeling. Aurora and glitch distortion are present.",
+     "hand (the woman's left hand): Right-side hand reads oddly: the fingers appear overly long and the thumb/index transition is ambiguous, with knuckle placement and finger spacing looking slightly fused and melted into the blanket. Proportions unnatural for a visible hand.",
+     "eyes (the woman (Alicia)): Irises are bright amber/golden with a lit-from-within quality and heavy highlights, matching the rejected glowing-iris examples rather than the deep, natural, darker-than-skin tones of the approved set."
+    ],
+    "minor": [],
+    "fix": "Make her expression shocked and frightened with wide eyes and parted mouth, head tilted down to stare at someone kneeling in front of her.",
+    "uuid": "c7e1b7ce-c925-41c3-9315-2fc86f6528fe",
+    "url": "https://im.runware.ai/image/os/a06dlim3/ws/3/ii/c7e1b7ce-c925-41c3-9315-2fc86f6528fe.jpg"
+   },
+   {
+    "pass": true,
+    "score": 3,
+    "issues": [],
+    "minor": [
+     "body: Alicia appears to be wearing an open lavender cable-knit cardigan, not a wool blanket wrap as specified in the brief. The garment reads as clothing, not a blanket draped around her. No major proportion issues otherwise.",
+     "limbs: Alicia's right hand resting on the kneeling figure's back/shoulder appears to have slightly fused or under-defined fingers at the contact point; individual fingers are not clearly resolved and merge into the fabric.",
+     "brief: Rooftop night setting with aurora and string lights is well-executed. Shocked/frightened expression and downward gaze toward the kneeling figure read clearly. However, the brief calls for a 'wool blanket' wrap (not a cardigan) and a 'faint digital glitch distortion in the light' — no glitch/distortion effect is present in the render."
+    ],
+    "fix": "",
+    "uuid": "bd62074a-4559-4785-9b58-b84030a31c9f",
+    "url": "https://im.runware.ai/image/os/a02d21/ws/3/ii/bd62074a-4559-4785-9b58-b84030a31c9f.jpg"
+   }
+  ],
+  "kept": 1,
+  "flagged": false
+ },
+ "REVEAL.K01": {
+  "attempts": [
+   {
+    "pass": false,
+    "score": 21,
+    "issues": [
+     "hand (the woman's left hand): Left hand fingers appear fused/melted together with poorly defined knuckles; thumb reads oddly short and the finger separation is blurred into a blob-like mass.",
+     "eyes (the woman (Alicia)): Irises are bright, saturated amber with strong internal luminosity and heavy highlights, matching the rejected glowing-iris examples rather than the deep natural tones of the approved set."
+    ],
+    "minor": [
+     "brief: Black dress, blazer over shoulders and pearl clutch/bracelet present, but she is not clearly at the top of a glass staircase; silver strappy heels not visible due to crop; no clear camera flashes."
+    ],
+    "fix": "Place her clearly at the top of a glass staircase with visible camera flashes in the rooftop ballroom background.",
+    "uuid": "52e75d00-f299-4e53-b9e7-a89e845e1bed",
+    "url": "https://im.runware.ai/image/os/a02d21/ws/3/ii/52e75d00-f299-4e53-b9e7-a89e845e1bed.jpg"
+   },
+   {
+    "pass": false,
+    "score": 11,
+    "issues": [
+     "hand (the woman's left hand): Only part of the hand is in frame and the visible digits fade into a soft, blurred blob at the bottom edge with no clear knuckle or finger separation, reading as melted/ill-defined rather than distinct fingers."
+    ],
+    "minor": [
+     "brief: Black silk gown, black blazer, cameras flashing and rooftop setting present, but she is not clearly at the top of a glass staircase; silver heels and pearl clutch not visible in this crop."
+    ],
+    "fix": "Position her at the top of a visible glass staircase and show silver strappy heels and a pearl clutch.",
+    "uuid": "a8238223-ea64-4921-b94c-814637b137f8",
+    "url": "https://im.runware.ai/image/os/a02d21/ws/3/ii/a8238223-ea64-4921-b94c-814637b137f8.jpg"
+   },
+   {
+    "pass": false,
+    "score": 11,
+    "issues": [
+     "eyes (Alicia): Alicia's amber irises appear lit from within, bright and saturated, closer to the rejected glowing-iris examples than the approved deep natural tones."
+    ],
+    "minor": [
+     "brief: Black silk gown, blazer, pearl clutch, staircase and rooftop city all present, but silver strappy heels not visible and camera flashes not evident."
+    ],
+    "fix": "Show silver strappy heels and add subtle camera flash highlights in the background.",
+    "uuid": "77a22e7f-11d6-4d69-9ae5-b60b7448cacc",
+    "url": "https://im.runware.ai/image/os/a09dlim3/ws/3/ii/77a22e7f-11d6-4d69-9ae5-b60b7448cacc.jpg"
+   }
+  ],
+  "kept": 1,
+  "flagged": true
+ },
+ "MEM.HC50": {
+  "attempts": [
+   {
+    "pass": true,
+    "score": 1,
+    "issues": [],
+    "minor": [
+     "limbs: Both hands float near the chest without clearly belonging to the viewer or to Kai; the POV hands read slightly ambiguous but are intact."
+    ],
+    "fix": "",
+    "uuid": "5e8d3623-6a10-491f-9158-9f84ec4d7f6f",
+    "url": "https://im.runware.ai/image/os/a10dlim3/ws/3/ii/5e8d3623-6a10-491f-9158-9f84ec4d7f6f.jpg"
+   }
+  ],
+  "kept": 0,
+  "flagged": false
+ },
+ "STUDIO.000": {
+  "attempts": [
+   {
+    "pass": false,
+    "score": 61,
+    "issues": [
+     "empty: Brief requires the room empty of faces, but two framed portraits on the back/left wall contain human faces, and back wall should have three EMPTY gilt frames.",
+     "brief: Back wall shows no three empty gilt frames in a row; instead portraits with faces appear, contradicting brief. Aurora, racks, corkboard, cutting table, cracked glass panel present.",
+     "empty: Two small framed portrait paintings on the back wall clearly show human faces (a woman in a gold frame, and another portrait below it). Additionally, the corkboard contains what appear to be photographic prints with discernible faces. Brief explicitly requires no faces anywhere including posters or reflections.",
+     "eyes (portrait painting (gold frame, upper)): Irises appear pale and washed-out with an almost glowing, overly bright quality inconsistent with the approved deep natural tones; eyes also look glassy and somewhat lifeless, closer to the rejected doll-like examples.",
+     "eyes (portrait painting (smaller frame, lower)): Eyes are indistinct and muddy but carry an unnatural luminosity in the iris area; additionally the small scale and low resolution of this portrait fragment makes the eyes appear misaligned and warped, failing the alignment check.",
+     "eyes (corkboard photo (upper-left area of board)): Sketch/photo on corkboard shows eyes that are asymmetric and poorly defined with one iris noticeably larger than the other; the rendering reads as melted and misaligned rather than intentionally stylised, which a player would immediately notice."
+    ],
+    "minor": [
+     "text: Illegible scribbled text/lettering on some corkboard sketches."
+    ],
+    "fix": "Replace the framed portraits with three empty gilt frames and remove all faces; make corkboard sketches have no legible text.",
+    "uuid": "d940f56a-3ae3-4d88-9dba-e1425fcbc0c5",
+    "url": "https://im.runware.ai/image/os/a03d21/ws/3/ii/d940f56a-3ae3-4d88-9dba-e1425fcbc0c5.jpg"
+   },
+   {
+    "pass": false,
+    "score": 31,
+    "issues": [
+     "empty: Brief requires no faces anywhere, but the back wall gilt frames contain portrait faces and the corkboard has many sketched/photo faces of people; brief also says frames should be empty.",
+     "eyes (portrait in top-right gilt frame): Face is obscured/warped where the eyes should be; one eye area is covered or melted, making the eyes unreadable and defective.",
+     "empty: The corkboard and framed pictures on the right wall contain clearly rendered human faces (portrait sketches and framed portrait paintings with legible facial features including eyes), violating the 'no faces' requirement of the empty-room brief."
+    ],
+    "minor": [
+     "brief: Mostly matches, but the gilt frames are filled with portraits instead of empty as specified."
+    ],
+    "fix": "Make the three gilt frames completely empty and replace all portrait photos and face sketches on the corkboard with abstract fabric swatches and clothing design sketches containing no faces.",
+    "uuid": "83732b94-cffb-47b0-ade0-b45c0437fea9",
+    "url": "https://im.runware.ai/image/os/a07dlim3/ws/3/ii/83732b94-cffb-47b0-ade0-b45c0437fea9.jpg"
+   },
+   {
+    "pass": true,
+    "score": 1,
+    "issues": [],
+    "minor": [
+     "brief: Several brief elements are partially off: the three gilt portrait frames are not in a row on the back wall but rather two small frames on the corkboard itself; the cracked glass panel is present but very subtle and barely glowing; garments on racks are very monochromatic/grey rather than clearly fashion pieces; corkboard is present and covered in sketches as required. Overall scene reads clearly as a fashion studio at night with aurora skylight, so the main intent is met."
+    ],
+    "fix": "",
+    "uuid": "6246cdaf-2104-424f-bde6-bb0e933e6df4",
+    "url": "https://im.runware.ai/image/os/a01d21/ws/3/ii/6246cdaf-2104-424f-bde6-bb0e933e6df4.jpg"
+   }
+  ],
+  "kept": 2,
+  "flagged": false
+ },
+ "OP00.7.3": {
+  "attempts": [
+   {
+    "pass": true,
+    "score": 1,
+    "issues": [],
+    "minor": [
+     "brief: He holds an open ring box in camel coat over cream sweater, but it is not a clear low-angle on-one-knee proposal pose; he appears seated and the ring is not visible in the box."
+    ],
+    "fix": "",
+    "uuid": "88241037-aabe-4eef-a2e9-78e6cfd02671",
+    "url": "https://im.runware.ai/image/os/a01d21/ws/3/ii/88241037-aabe-4eef-a2e9-78e6cfd02671.jpg"
+   }
+  ],
+  "kept": 0,
+  "flagged": false
+ },
+ "OP00.7.5": {
+  "attempts": [
+   {
+    "pass": true,
+    "score": 0,
+    "issues": [],
+    "minor": [],
+    "fix": "",
+    "uuid": "13dfda16-e5e9-4b0b-b0f4-e3915acebd7f",
+    "url": "https://im.runware.ai/image/os/a09dlim3/ws/3/ii/13dfda16-e5e9-4b0b-b0f4-e3915acebd7f.jpg"
+   }
+  ],
+  "kept": 0,
+  "flagged": false
+ },
+ "D01.5.2": {
+  "attempts": [
+   {
+    "pass": true,
+    "score": 1,
+    "issues": [],
+    "minor": [
+     "brief: Character is seated rather than kneeling as brief specifies; setting reads as a European plaza/bridge at night rather than clearly snowy library steps. The ring box is correctly present and open with a ring inside. Aurora-glitch light effect is visible. Camel overcoat and cream knit are correct. The 'kneeling on library steps' and 'snow' elements are absent or unclear — a player would notice the wrong pose and missing snow."
+    ],
+    "fix": "",
+    "uuid": "15ad1bc1-1bb0-4a50-a794-c14c1e10a608",
+    "url": "https://im.runware.ai/image/os/a01d21/ws/3/ii/15ad1bc1-1bb0-4a50-a794-c14c1e10a608.jpg"
+   }
+  ],
+  "kept": 0,
+  "flagged": false
+ },
+ "D01.2.2": {
+  "attempts": [
+   {
+    "pass": false,
+    "score": 11,
+    "issues": [
+     "brief: Setting is an office-like interior, not a dorm stairwell; subject is not looking up stunned at camera from the bottom of stairs."
+    ],
+    "minor": [
+     "text: Garbled text/logo visible on the blazer pocket area."
+    ],
+    "fix": "Place him at the bottom of a dorm stairwell gazing up at the camera with a stunned, lips-parted expression, and remove the garbled text on the blazer pocket.",
+    "uuid": "e3b9bd30-3b3c-42fa-8f5b-6019daae76dc",
+    "url": "https://im.runware.ai/image/os/a01d21/ws/3/ii/e3b9bd30-3b3c-42fa-8f5b-6019daae76dc.jpg"
+   },
+   {
+    "pass": true,
+    "score": 1,
+    "issues": [],
+    "minor": [
+     "brief: Brief specifies a dorm stairwell looking up at the camera; the background is a dorm bedroom interior (bed, desk, fairy lights, window) — no stairwell is visible. The 'looking up' camera angle is also closer to eye-level rather than a clear low-angle upward shot. Stunned parted-lip expression is well executed."
+    ],
+    "fix": "",
+    "uuid": "bdbe1021-648f-4548-8f6f-541a9a0d51d8",
+    "url": "https://im.runware.ai/image/os/a04d20/ws/3/ii/bdbe1021-648f-4548-8f6f-541a9a0d51d8.jpg"
+   }
+  ],
+  "kept": 1,
+  "flagged": false
+ },
+ "T01.2.2": {
+  "attempts": [
+   {
+    "pass": false,
+    "score": 10,
+    "issues": [
+     "hand (the man's left hand): Left hand partially obscured by jacket hem. Thumb and fingers appear fused/melted into a smooth blob with poorly defined separations; finger tips blur together. Looks anatomically off."
+    ],
+    "minor": [],
+    "fix": "Render both hands with clearly separated fingers, natural finger length, and symmetric arm length hanging evenly at the sides.",
+    "uuid": "383a6203-0d2b-464d-9190-50ba3d7dc52b",
+    "url": "https://im.runware.ai/image/os/a10dlim3/ws/3/ii/383a6203-0d2b-464d-9190-50ba3d7dc52b.jpg"
+   },
+   {
+    "pass": true,
+    "score": 2,
+    "issues": [],
+    "minor": [
+     "body: The outer black jacket reads as a leather bomber/zip jacket rather than a hoodie — the hood attached behind the neck looks vestigial and oddly small, noticeable to players. Torso and arm proportions are otherwise fine.",
+     "brief: Jacket looks more like a leather bomber than a paint-flecked black hoodie (the brief specifies a hoodie with paint flecks). Paint splatter is present on the shirt beneath but the outer garment material and silhouette mismatch the brief. The black mask pulled down around the neck is present (black turtleneck-style collar fulfils this). Cream linen pants are correct. Hood is technically attached but reads as leather, not hoodie fabric."
+    ],
+    "fix": "",
+    "uuid": "6ca00fd3-e769-42e7-9929-f67219c6f606",
+    "url": "https://im.runware.ai/image/os/a04d20/ws/3/ii/6ca00fd3-e769-42e7-9929-f67219c6f606.jpg"
+   }
+  ],
+  "kept": 1,
+  "flagged": false
+ },
+ "T01.4.1": {
+  "attempts": [
+   {
+    "pass": true,
+    "score": 0,
+    "issues": [],
+    "minor": [],
+    "fix": "",
+    "uuid": "512050a4-fc51-4d91-a9da-885cd20a90f2",
+    "url": "https://im.runware.ai/image/os/a05d22/ws/3/ii/512050a4-fc51-4d91-a9da-885cd20a90f2.jpg"
+   }
+  ],
+  "kept": 0,
+  "flagged": false
+ },
+ "K01.1.4": {
+  "attempts": [
+   {
+    "pass": false,
+    "score": 21,
+    "issues": [
+     "limbs: Three hands visible: a right hand on chest, a raised right hand at upper right, and an extra hand/arm at lower left that doesn't connect to the body naturally.",
+     "hand (extra hand lower left): Thumb appears unnaturally short and stubby with an odd rounded tip, and the index finger base looks thick/fused to the hand. Finger lengths and joint placement read as off."
+    ],
+    "minor": [
+     "brief: Man in midnight-blue suit staring at camera matches, but no glass staircase, no older donor, and attire is a jacket not clearly a tuxedo."
+    ],
+    "fix": "Show only two correctly connected hands, remove the extra lower-left hand, and place him at the top of a glass staircase in a midnight-blue tuxedo turning from an older donor.",
+    "uuid": "aae269b1-3439-421a-af0f-5f9e2022d2b4",
+    "url": "https://im.runware.ai/image/os/a08dlim3/ws/3/ii/aae269b1-3439-421a-af0f-5f9e2022d2b4.jpg"
+   },
+   {
+    "pass": true,
+    "score": 2,
+    "issues": [],
+    "minor": [
+     "face: A stray thin reddish line artifact (scratch-like mark) is visible on the forehead above the right eyebrow — not a scar in the reference — that players will notice as a rendering glitch.",
+     "brief: Character is shown against a glass-staircase interior background and is looking at camera as briefed, but the 'turning away from an older donor mid-sentence' action is only weakly implied — the older man is a cropped sliver at the left edge with no sense of interrupted conversation. The 'quietly undone' emotional quality is present. The setting reads as a glass-interior gala but the staircase is not prominently featured. These are composition/staging shortfalls rather than rendering defects, so marked minor."
+    ],
+    "fix": "",
+    "uuid": "f6db4627-fdd1-4589-a40e-3c183951a683",
+    "url": "https://im.runware.ai/image/os/a02d21/ws/3/ii/f6db4627-fdd1-4589-a40e-3c183951a683.jpg"
+   }
+  ],
+  "kept": 1,
+  "flagged": false
+ },
+ "K01.2.2": {
+  "attempts": [
+   {
+    "pass": false,
+    "score": 10,
+    "issues": [
+     "hand (the man's left hand): Thumb and fingers curl around the box, but the finger arrangement is ambiguous: the index appears abnormally short/stubby and the finger bases look fused where they meet the box, giving an unclear digit count and unnatural proportions."
+    ],
+    "minor": [],
+    "fix": "Render Daniel's hands separately with clearly articulated individual fingers and no skin-mesh merging where both hands grip the open ring box.",
+    "uuid": "df29c95b-f7da-4ab1-930b-6585bc0263e9",
+    "url": "https://im.runware.ai/image/os/a03d21/ws/3/ii/df29c95b-f7da-4ab1-930b-6585bc0263e9.jpg"
+   },
+   {
+    "pass": false,
+    "score": 11,
+    "issues": [
+     "hand (the man's left hand (holding box top)): Left hand holding box top; fingers appear overly long and the finger spacing/joints look unnatural, with the ring finger and little finger seeming elongated and awkwardly bent, giving a mildly melted/malformed look."
+    ],
+    "minor": [
+     "text: Green/colored glitch-like strips in the background read as stray text/symbols, though likely intended as glitch distortion."
+    ],
+    "fix": "Remove the colored text-like strips in the background, replacing them with soft bokeh glitch glow only.",
+    "uuid": "8fb4c004-25be-4b8c-8786-f381113b12f0",
+    "url": "https://im.runware.ai/image/os/a08dlim3/ws/3/ii/8fb4c004-25be-4b8c-8786-f381113b12f0.jpg"
+   },
+   {
+    "pass": true,
+    "score": 1,
+    "issues": [],
+    "minor": [
+     "limbs: The left hand (from viewer's perspective, right side of image) holding the ring box has an oddly splayed, slightly stubby thumb and the finger count is ambiguous at the edge of the box — a player would notice it looks slightly off."
+    ],
+    "fix": "",
+    "uuid": "7b2bba84-2d18-48b7-8d5a-be3544740029",
+    "url": "https://im.runware.ai/image/os/a08dlim3/ws/3/ii/7b2bba84-2d18-48b7-8d5a-be3544740029.jpg"
+   }
+  ],
+  "kept": 2,
+  "flagged": false
+ },
+ "K01.3.1": {
+  "attempts": [
+   {
+    "pass": false,
+    "score": 21,
+    "issues": [
+     "limbs: Hands are oddly clasped/stacked with ambiguous finger count and awkward joint arrangement at bottom.",
+     "eyes (Kai): Irises are a bright, luminous yellow-green that reads as lit from within — far closer to the rejected glowing examples than the approved deep-brown naturals. The pale, over-saturated colour is brighter than the surrounding skin and will read as creepy or supernatural unless that is an intentional character trait explicitly approved by the art director. Additionally, a stray render artefact line is visible cutting across the left brow area."
+    ],
+    "minor": [
+     "brief: City at night visible through window, but no loosened tie shown; he wears an open-collar shirt instead."
+    ],
+    "fix": "Render hands cleanly with correct five-finger anatomy resting naturally, and add a loosened tie around his collar.",
+    "uuid": "8d62e396-d6c0-4f2f-bf40-af0c69c43445",
+    "url": "https://im.runware.ai/image/os/a10dlim3/ws/3/ii/8d62e396-d6c0-4f2f-bf40-af0c69c43445.jpg"
+   },
+   {
+    "pass": false,
+    "score": 11,
+    "issues": [
+     "limbs: Hands are awkwardly positioned and the fingers of the lower-left hand appear elongated/overlapping oddly, with ambiguous connection."
+    ],
+    "minor": [
+     "hand (the man's left hand (lower)): Left hand (near tie) reads naturally, but the fingers of the partially-visible second hand at right have slightly uneven lengths and thin, soft tips that look faintly rubbery; minor rendering softness rather than clear anatomical error."
+    ],
+    "fix": "Render both hands with natural finger length, correct count and clear separation, in a relaxed believable pose.",
+    "uuid": "59871fd0-681a-4de5-a53e-ecf6182e8374",
+    "url": "https://im.runware.ai/image/os/a05d22/ws/3/ii/59871fd0-681a-4de5-a53e-ecf6182e8374.jpg"
+   },
+   {
+    "pass": true,
+    "score": 2,
+    "issues": [],
+    "minor": [
+     "limbs: Both hands float oddly in front of torso without clear interaction; fingers slightly stiff but connected correctly.",
+     "brief: City at night through window present, but no visible tie (shirt is open-collar, no loosened tie as described)."
+    ],
+    "fix": "",
+    "uuid": "2d13d925-30fe-44f6-828a-1222f3191af1",
+    "url": "https://im.runware.ai/image/os/a02d21/ws/3/ii/2d13d925-30fe-44f6-828a-1222f3191af1.jpg"
+   }
+  ],
+  "kept": 2,
+  "flagged": false
+ },
+ "MEM.R01.2": {
+  "attempts": [
+   {
+    "pass": false,
+    "score": 20,
+    "issues": [
+     "hand (the man's left hand on the silk): Left hand resting on silk; fingers appear overly long and slightly waxy/smoothed, with the finger spacing and knuckle definition looking unnatural, giving a mildly melted appearance a player could notice.",
+     "eyes: Both eyes appear to have an orange-amber glow/wash over the irises, giving an unnatural luminous appearance inconsistent with the reference's natural brown eyes. The right eye (viewer's left) also reads slightly more open than the left, creating mild asymmetry."
+    ],
+    "minor": [],
+    "fix": "Render irises as natural warm brown with no emissive glow or orange tint; ensure both eyes are the same size, level, and softly lit by the lamp rather than self-illuminated.",
+    "uuid": "288c700c-54ce-4a66-8172-855143179a61",
+    "url": "https://im.runware.ai/image/os/a03d21/ws/3/ii/288c700c-54ce-4a66-8172-855143179a61.jpg"
+   },
+   {
+    "pass": true,
+    "score": 2,
+    "issues": [],
+    "minor": [
+     "eyes: The right eye (viewer's left) appears very slightly narrower and more shadowed than the left, creating a subtle asymmetry. Neither eye glows or bulges, but the slight mismatch is noticeable on close inspection.",
+     "limbs: The left hand (resting flat on the silk) has fingers that appear slightly fused/merged at the base, lacking clear individual separation. A player would notice this on the prominent foreground hand."
+    ],
+    "fix": "",
+    "uuid": "d59d9e70-75cb-46a3-9eee-1ae44396b873",
+    "url": "https://im.runware.ai/image/os/a02d21/ws/3/ii/d59d9e70-75cb-46a3-9eee-1ae44396b873.jpg"
+   }
+  ],
+  "kept": 1,
+  "flagged": false
+ },
+ "LOOK.D01": {
+  "attempts": [
+   {
+    "pass": false,
+    "score": 11,
+    "issues": [
+     "hand (the woman's left hand): Left hand fingers appear short, stubby and partially fused with blurred, melted tips; thumb unclear and finger separation poorly defined."
+    ],
+    "minor": [
+     "body: Head slightly small relative to the very long legs; torso reads a bit short."
+    ],
+    "fix": "Slightly enlarge the head and lengthen the torso for more natural adult body proportions.",
+    "uuid": "6855004b-0bd0-4135-a00d-338b59369d16",
+    "url": "https://im.runware.ai/image/os/a04d20/ws/3/ii/6855004b-0bd0-4135-a00d-338b59369d16.jpg"
+   },
+   {
+    "pass": false,
+    "score": 10,
+    "issues": [
+     "hand (the woman's right hand): Hand hangs with fingers pointing down; the fingers appear elongated and somewhat fused/blurred with soft, poorly defined joints. Thumb is barely distinguishable. The overall shape reads as melted rather than crisp anatomy."
+    ],
+    "minor": [],
+    "fix": "Slightly shorten the leg length so the head-to-height ratio reads closer to 1:8, keeping all other proportions the same.",
+    "uuid": "4e3ee866-f1c3-4a11-968f-92cd1c38eb8f",
+    "url": "https://im.runware.ai/image/os/a01d21/ws/3/ii/4e3ee866-f1c3-4a11-968f-92cd1c38eb8f.jpg"
+   },
+   {
+    "pass": true,
+    "score": 2,
+    "issues": [],
+    "minor": [
+     "body: Legs are noticeably elongated relative to torso — a stylised idol-look choice, but legs occupy roughly 60% of total height which reads as slightly unnatural even for stylised CGI. Head-to-body ratio is acceptable.",
+     "limbs: Right hand (viewer's left) fingers appear slightly fused/underdefined at the lower edge of the frame; left hand is relaxed and acceptable. No missing or extra limbs."
+    ],
+    "fix": "",
+    "uuid": "c568dcd5-4d75-412a-b874-5d7d7fdfdc29",
+    "url": "https://im.runware.ai/image/os/a10dlim3/ws/3/ii/c568dcd5-4d75-412a-b874-5d7d7fdfdc29.jpg"
+   }
+  ],
+  "kept": 2,
+  "flagged": false
+ }
+}

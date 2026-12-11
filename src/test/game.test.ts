@@ -3,6 +3,7 @@ import { config, items, itemById, story, type Slot } from '../content';
 import { scoreDate } from '../game/scoring';
 import { legendaryChance, pullOne, pullTen, rollRarity, poolFor } from '../game/gacha';
 import manifest from '../../content/media-manifest.json';
+import cgiManifest from '../../content/media-manifest.cgi.json';
 import { existsSync } from 'node:fs';
 
 const seq = (vals: number[]) => { let i = 0; return () => vals[i++ % vals.length]; };
@@ -78,5 +79,17 @@ describe('gacha', () => {
     const r = pullOne(seq([0, 0]), {}, { pity: 30, totalPulls: 30, hadLegendary: false });
     expect(r.item.rarity).toBe('legendary');
     expect(r.state.pity).toBe(0);
+  });
+});
+
+describe('cgi art set', () => {
+  it('covers exactly the same shots as the main set', () => {
+    const main = manifest.shots.map((s) => s.code).sort();
+    const cgi = cgiManifest.shots.map((s) => s.code).sort();
+    expect(cgi).toEqual(main);
+  });
+  it('keeps the same references for every shot', () => {
+    const refs = new Map(manifest.shots.map((s) => [s.code, (s.refs ?? []).join()]));
+    for (const s of cgiManifest.shots) expect((s.refs ?? []).join(), s.code).toBe(refs.get(s.code));
   });
 });

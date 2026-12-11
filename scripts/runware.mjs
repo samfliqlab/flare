@@ -6,6 +6,7 @@ import { randomUUID } from 'node:crypto';
 const KEY = process.env.RUNWARE_API_KEY || 'proxy-injected';
 
 export async function runware(tasks, { retries = 3 } = {}) {
+  let held = 0;
   for (let attempt = 0; ; attempt++) {
     let json = {}, status = 0;
     try {
@@ -18,6 +19,14 @@ export async function runware(tasks, { retries = 3 } = {}) {
       json = await res.json().catch(() => ({}));
       if (res.ok && !json.errors?.length) return json.data;
     } catch (e) { json = { errors: [String(e)] }; }
+    // Runware holds credit for every request in flight; when the balance is all held, wait for it
+    // to free up instead of failing (this doesn't count as a retry).
+    if (JSON.stringify(json.errors ?? '').includes('concurrentRequestLimitExceeded') && held < 40) {
+      held++; attempt--;
+      if (held === 1 || held % 4 === 0) console.error(`[runware] balance held by requests in flight; waiting (${tasks[0]?.taskType} ${tasks[0]?.model ?? ''})`);
+      await new Promise((r) => setTimeout(r, 15000));
+      continue;
+    }
     if (attempt >= retries) throw new Error(`Runware ${status}: ${JSON.stringify(json.errors ?? json).slice(0, 800)}`);
     await new Promise((r) => setTimeout(r, 2500 * (attempt + 1)));
   }
