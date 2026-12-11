@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" class="art-cgi">
+<head>
+<meta charset="utf-8">
+<title>Flare · avatar and styling flow</title>
+<meta name="claude:search" content="Flare CGI playable flow test: pick one of three pre-built avatars, name her, play story shots with and without her, style the Theo date with item cards and see the rest of the date in your look">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700&family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+__GAMECSS__
+/* ---- screens this prototype adds: avatar mode and the name card, built from the game's own parts ---- */
+.av-faces { display: flex; gap: 8px; }
+.av-face { width: 56px; height: 56px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line-strong); background: #ddd; padding: 0; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.av-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.av-face.on { border-color: var(--aurora); box-shadow: 0 0 0 2px rgba(125, 255, 196, 0.5); transform: translateY(-3px); }
+.av-attrs { position: absolute; left: 12px; right: 12px; bottom: calc(var(--safe-bottom) + 96px); z-index: 6; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.av-attr { padding: 8px 10px; background: rgba(12, 9, 22, 0.78); border-left: 2px solid var(--edge); backdrop-filter: blur(6px); clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); animation: rise .5s ease both; }
+.av-attr span { display: block; font-family: var(--display); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--text-dim); }
+.av-attr b { font-size: 14px; font-weight: 600; }
+.name-card { position: absolute; left: 12px; right: 12px; bottom: calc(var(--safe-bottom) + 16px); z-index: 6; padding: 20px 18px 18px; background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px), linear-gradient(160deg, rgba(22,16,34,.94), rgba(9,7,18,.92)); border: 1px solid rgba(255,255,255,.14); border-left: 2px solid var(--edge); border-radius: 3px; animation: rise .5s ease both; }
+.name-card h2 { margin: 0 0 4px; font-family: var(--display); font-size: 24px; font-weight: 600; letter-spacing: .03em; }
+.name-card p { margin: 0 0 14px; }
+.name-card input { width: 100%; margin-bottom: 14px; padding: 13px 14px; font: 600 20px var(--display); letter-spacing: .06em; color: var(--text); background: rgba(0,0,0,.45); border: 1px solid var(--line-strong); border-radius: 2px; outline: none; }
+.name-card input:focus { border-color: var(--edge); box-shadow: 0 0 0 2px rgba(255,196,120,.25); }
+.end-card h2 { margin: 0 0 6px; font-family: var(--display); font-size: 26px; font-weight: 600; }
+.end-card .btn { margin-top: 10px; }
+.text-card { position: absolute; left: 24px; right: 24px; top: 30%; z-index: 6; padding: 14px 16px; background: rgba(255, 122, 182, .92); color: #1b0b16; font-weight: 600; font-size: 15px; border-radius: 18px 18px 18px 4px; box-shadow: 0 10px 30px rgba(0,0,0,.45); animation: pop .45s ease both; }
+.text-card small { display: block; font-family: var(--display); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; opacity: .7; margin-bottom: 4px; }
+.styling2 .look-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(7,6,15,.7) 0%, rgba(7,6,15,.25) 22%, transparent 40%, transparent 70%, rgba(7,6,15,.6) 100%); }
+@media (min-width: 520px) { #root { height: min(100vh, 932px); align-self: center; } .frame { border-radius: 26px; } body { align-items: center; } }
+</style>
+</head>
+<body>
+<div id="root"><div class="frame" id="frame"></div></div>
+<script>
+const IMG = __IMG__;
+const DATA = __DATA__;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const COLOR = { DANIEL: '#e0a868', THEO: '#ff8a7a', KAI: '#7f9cff', ME: '#f3c9a8', GWEN: '#ff7ab6' };
+const GEM = '<svg width="15" height="15" viewBox="0 0 24 24"><defs><linearGradient id="gg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#7dffc4"/><stop offset=".5" stop-color="#8fd8ff"/><stop offset="1" stop-color="#b48cff"/></linearGradient></defs><path d="M6 3h12l4 6-10 12L2 9z" fill="url(#gg)" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/><path d="M2 9h20M9 3 7 9l5 12 5-12-2-6" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".8"/></svg>';
+const SLOT_ICON = { dress: '👗', shoes: '👠', handbag: '👜', jacket: '🧥' };
+const SLOT_LABEL = { dress: 'Dress', shoes: 'Shoes', handbag: 'Bag', jacket: 'Jacket' };
+
+const S = { avatar: 'alicia', name: 'Alicia', worn: {}, i: 0, gems: 150 };
+const combo = () => DATA.slots.map((sl) => (S.worn[sl] === DATA.picks[sl][1][0] ? 'b' : 'a')).join('');
+const full = () => DATA.slots.every((sl) => S.worn[sl]);
+const img = (ref) => {
+  if (!ref) return null;
+  if (ref === 'hero') return IMG['hero.' + S.avatar];
+  if (ref === 'look') return IMG[`look.${S.avatar}.${combo()}`];
+  if (ref.startsWith('live:')) { const c = ref.slice(5); return IMG[c === 'D01.1.1' ? `live.D01.1.1.${S.avatar}` : `live.${c}.${S.avatar}.${combo()}`]; }
+  return IMG[ref];
+};
+
+// The script: v3 lines for the shots in this test. {N} is the player's name.
+const L = [
+  { t: 'title' },
+  { t: 'avatar' },
+  { t: 'name' },
+  { t: 'place', img: 'final.OP00.3.1', nm: 'Little Bean Cafe', sub: 'This morning' },
+  { t: 'say', who: 'KAI', img: 'final.OP00.3.1', text: 'Oat latte, extra shot. You look like you didn\'t sleep.' },
+  { t: 'say', who: 'ME', text: 'I slept. I had the dream again.' },
+  { t: 'say', who: 'KAI', text: 'The field?' },
+  { t: 'nar', text: 'Kai is my oldest friend. He was in the field that night too, with his dad. He\'s the only person who never told me I made it up.' },
+  { t: 'choice', options: [
+    { text: '"Do you want me to come check on your dad?"', then: [{ t: 'say', who: 'KAI', text: 'No. He\'d hate that. But thank you.' }] },
+    { text: '"Come watch the storm with me tonight. Like when we were kids."', then: [{ t: 'say', who: 'KAI', text: 'I can\'t. You already have plans.' }] },
+  ] },
+  { t: 'say', who: 'KAI', text: 'Wear something warm, {N}. It\'s going to be a big night.' },
+  { t: 'timeline', guy: 'DANIEL', name: 'Daniel\'s timeline' },
+  { t: 'place', img: 'live:D01.1.1', nm: 'Campus dorms', sub: 'Freshman week · six years ago' },
+  { t: 'nar', img: 'live:D01.1.1', text: 'Now I\'m eighteen again, moving into my college dorm. And I remember a whole other life.' },
+  { t: 'say', who: 'DANIEL', text: 'Ow. Okay. That box came out of nowhere.' },
+  { t: 'choice', options: [
+    { text: 'Help him up. "You okay?"', then: [{ t: 'say', who: 'DANIEL', text: 'I\'m great. Never better. I\'m Daniel. I live... right there.' }] },
+    { text: 'Laugh. "That box has been there all day."', then: [{ t: 'say', who: 'DANIEL', text: 'Then I have no excuse. I\'m Daniel. Hi.' }] },
+  ] },
+  { t: 'say', who: 'ME', text: 'I\'m {N}.' },
+  { t: 'nar', text: 'In this life we never got together. But the way he\'s looking at me... I didn\'t notice it the first time. I notice it now.' },
+  { t: 'timeline', guy: 'THEO', name: 'Theo\'s timeline' },
+  { t: 'place', img: 'final.T01.2.2', nm: 'The Doyle house', sub: 'Brooklyn · evening' },
+  { t: 'text', img: 'final.T01.2.2', from: 'Gwen', text: 'DO NOT cancel tonight. His name is Theo. He\'s in my printmaking class. He\'s cute and he\'s weird in a good way.' },
+  { t: 'nar', text: 'Gwen is my best friend from fashion school. She\'s been setting me up for a year. Fine. One drink. And I\'m going to look good doing it.' },
+  { t: 'styling' },
+  { t: 'reveal' },
+  { t: 'place', img: 'final.T01.2.3', nm: 'The Low Note', sub: 'Bushwick · night' },
+  { t: 'say', who: 'THEO', img: 'final.T01.2.3', text: 'Gwen undersold you. Massively.' },
+  { t: 'say', who: 'THEO', img: 'live:T01.3.1', text: 'So. Gwen says you\'re having a weird week.' },
+  { t: 'say', who: 'ME', text: 'My face went viral on the side of a warehouse. My brother is a cop and he\'s taking it personally. So, yes.' },
+  { t: 'say', who: 'THEO', text: 'And how do you feel about it? The painting.' },
+  { t: 'choice', options: [
+    { text: '"Furious. He didn\'t ask."', then: [{ t: 'say', who: 'THEO', text: 'Fair. Maybe he didn\'t know how to find you.' }] },
+    { text: '"Honestly? It\'s kind of beautiful. Don\'t tell Connor."', then: [{ t: 'say', who: 'THEO', text: 'Your secret\'s safe.' }] },
+  ] },
+  { t: 'place', img: 'live:T01.4.2', nm: 'Bushwick', sub: '1 a.m.' },
+  { t: 'nar', img: 'live:T01.4.2', text: 'Another mural. Of me. Still wet. And LUMEN is up the ladder, painting it.' },
+  { t: 'say', who: 'THEO', text: 'There you are.' },
+  { t: 'say', who: 'ME', text: 'You\'re LUMEN?' },
+  { t: 'say', who: 'THEO', text: 'Not so loud. And yes.' },
+  { t: 'end' },
+];
+let queue = [];   // replies after a choice
+let shown = null; // the backdrop image now on screen
+
+function backdrop(src) {
+  const old = $('.shot-layer');
+  if (old && shown === src) return old.outerHTML;
+  shown = src;
+  return `<div class="shot-layer"><img class="shot push" src="${src}" alt="" style="animation:fadeIn .8s ease both, push 18s ease-out both"><div class="vignette"></div></div>`;
+}
+function topbar({ skip = false, gems = false, back = false } = {}) {
+  return `<div class="topbar story-bar">${back ? '<button class="icon-btn" data-act="back" aria-label="Back">‹</button>' : ''}<button class="logo aurora-text" style="font-size:18px">FLARE</button><span class="spacer"></span>${skip ? '<button class="skip-btn" data-act="skip">Skip ››</button>' : ''}${gems ? `<span class="pill">${GEM} ${S.gems.toLocaleString()}</span>` : ''}</div>`;
+}
+function lastImg(i) { for (let k = i; k >= 0; k--) if (L[k].img) return L[k].img; return null; }
+const sub = (t) => t.replace(/\{N\}/g, S.name);
+
+function go(i) { S.i = i; queue = []; draw(); }
+function next() { if (queue.length) { queue.shift(); draw(); } else go(S.i + 1); }
+function skip() { let k = S.i + 1; while (k < L.length && !['choice', 'styling', 'timeline', 'end'].includes(L[k].t)) k++; go(k); }
+
+function draw() {
+  const F = $('#frame');
+  const node = queue[0] ?? L[S.i];
+  const bg = img(node.img ?? lastImg(S.i));
+  if (node.t === 'title') {
+    shown = null;
+    F.innerHTML = `<div class="screen title-screen" data-act="next"><div class="shot-layer"><img class="shot" src="${IMG.title}" alt=""></div>
+      <div class="title-center"><button class="logo aurora-text" style="font-size:64px">FLARE</button></div>
+      <div class="title-foot"><div class="title-tap">Tap to enter the timeline</div></div></div>`;
+    return;
+  }
+  if (node.t === 'avatar') return drawAvatar(F);
+  if (node.t === 'name') return drawName(F);
+  if (node.t === 'styling') return drawStyling(F);
+  if (node.t === 'reveal') return drawReveal(F);
+  if (node.t === 'end') return drawEnd(F);
+  let over = '';
+  if (node.t === 'place') over = `<button class="place-card" data-act="next"><div class="place-name"><span class="nm">${esc(node.nm)}</span><span class="sub">${esc(node.sub)}</span></div></button>`;
+  if (node.t === 'timeline') over = `<button class="timeline-card" data-act="next"><span class="small">Timeline switched</span><span class="big" style="color:${COLOR[node.guy]}">${esc(node.name)}</span></button>`;
+  if (node.t === 'say') {
+    const c = COLOR[node.who] ?? '#fff';
+    over = `<div class="dialogue" data-act="next" style="--who:${c}"><span class="who" style="color:${c}">${node.who === 'ME' ? esc(S.name) : node.who[0] + node.who.slice(1).toLowerCase()}</span><p>${esc(sub(node.text))}</p></div>`;
+  }
+  if (node.t === 'nar') over = `<div class="dialogue nar" data-act="next"><p>${esc(sub(node.text))}</p></div>`;
+  if (node.t === 'text') over = `<div class="text-card"><small>${esc(node.from)}</small>${esc(node.text)}</div><div class="dialogue nar" data-act="next"><p>A text from Gwen.</p></div>`;
+  if (node.t === 'choice') over = `<div class="choices">${node.options.map((o, k) => `<button class="choice" data-choice="${k}">${esc(sub(o.text))}</button>`).join('')}</div>`;
+  const tap = ['say', 'nar', 'text'].includes(node.t) ? '<button class="vn-tap" data-act="next" aria-label="Continue"></button>' : '';
+  F.innerHTML = `<div class="screen ${node.t === 'timeline' ? 'glitching' : ''}">${bg ? backdrop(bg) : ''}${topbar({ skip: node.t !== 'choice' && node.t !== 'timeline' && node.t !== 'place' })}${tap}${over}</div>`;
+}
+
+function drawAvatar(F) {
+  shown = null;
+  const a = DATA.avatars[S.avatar];
+  F.innerHTML = `<div class="screen styling2"><div class="look-stage"><img class="look-img" src="${IMG['hero.' + S.avatar]}" alt=""></div>
+    ${topbar()}
+    <div class="date-head"><h2>Who are you?</h2><p>Pick her look. You can change it later in the studio wardrobe.</p></div>
+    <div class="av-attrs" key="${S.avatar}">${[['Skin', a.skin], ['Hair', a.hair], ['Eyes', a.eyes], ['Clothes', a.clothes]].map(([k, v], n) => `<div class="av-attr" style="animation-delay:${n * 60}ms"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>
+    <div class="slot-bar"><div class="av-faces">${Object.keys(DATA.avatars).map((id) => `<button class="av-face ${id === S.avatar ? 'on' : ''}" data-av="${id}" aria-label="${id}"><img src="${IMG['face.' + id]}" alt=""></button>`).join('')}</div>
+    <button class="btn primary done-btn" data-act="next">Next</button></div></div>`;
+}
+function drawName(F) {
+  F.innerHTML = `<div class="screen styling2"><div class="look-stage"><img class="look-img" src="${IMG['hero.' + S.avatar]}" alt="" style="animation:none"></div>
+    ${topbar({ back: true })}
+    <div class="name-card"><h2>What should I call you?</h2><p class="fine">Change it any time. It's free.</p>
+    <input id="nm" maxlength="16" value="${esc(S.name)}" autocomplete="off" spellcheck="false">
+    <button class="btn primary wide" data-act="name">That's me</button></div></div>`;
+}
+function drawStyling(F, open = null) {
+  shown = null;
+  const worn = DATA.slots.map((sl) => S.worn[sl]).filter(Boolean);
+  const done = full();
+  const src = done ? img('look') : IMG['hero.' + S.avatar];
+  const tip = done ? 'Looking good. Tap Done' : open ? 'Tap a piece to put it on' : worn.length ? 'Fill every slot to see the whole look' : 'Tap a slot to see your pieces';
+  F.innerHTML = `<div class="screen styling2"><div class="look-stage"><img class="look-img" id="look" src="${src}" alt="">
+      ${!done && worn.length ? `<div class="look-chips">${worn.map((id) => `<img src="${IMG['item.' + id]}" alt="">`).join('')}</div>` : ''}</div>
+    ${topbar({ gems: true })}
+    <div class="date-head"><h2>First date: The Low Note</h2><p>A set-up date with an artist. Relaxed, a bit creative. Look like yourself, just the best version.</p></div>
+    <div class="coach">${tip}</div>
+    ${open ? `<div class="drawer"><div class="drawer-head"><b>${SLOT_LABEL[open]}</b><button class="icon-btn" data-act="close" aria-label="Close">✕</button></div>
+      <div class="scroll drawer-grid"><div class="grid3">
+        <button class="card pull-card" disabled style="opacity:.55"><span style="font-size:24px">🎁</span><span style="font-size:11px;font-weight:800">Pull</span><span class="pill" style="padding:3px 8px;font-size:11px">${GEM} 100</span></button>
+        ${DATA.picks[open].map(([id]) => { const it = DATA.items[id]; return `<button class="card ${it.rarity} ${S.worn[open] === id ? 'on' : ''}" data-wear="${open}:${id}"><div class="thumb"><img src="${IMG['item.' + id]}" alt=""></div><div class="hints"><span class="hint" title="His style">♥</span></div><div class="label"><div class="nm">${esc(it.name)}</div></div></button>`; }).join('')}
+      </div></div></div>` : ''}
+    <div class="slot-bar">${DATA.slots.map((sl) => `<button class="slot-btn ${open === sl ? 'on' : ''} ${S.worn[sl] ? 'filled' : ''}" data-slot="${sl}" aria-label="${SLOT_LABEL[sl]}">${S.worn[sl] ? `<img src="${IMG['item.' + S.worn[sl]]}" alt="">` : `<span class="ic">${SLOT_ICON[sl]}</span>`}</button>`).join('')}
+      <button class="btn primary done-btn" data-act="done" ${done ? '' : 'disabled'}>Done</button></div></div>`;
+  F.dataset.open = open ?? '';
+}
+function fit() {
+  let t = 0, s = 0;
+  for (const sl of DATA.slots) { const it = DATA.items[S.worn[sl]]; if (it.taste.some((x) => DATA.taste.includes(x))) t += 7.5; if (it.setting.some((x) => DATA.setting.includes(x))) s += 7.5; }
+  return t + s;
+}
+function drawReveal(F) {
+  const f = fit();
+  const res = f >= 50 ? ['He loves it', '#7dffc4'] : f >= 30 ? ['He likes it', '#f1cf8a'] : ['Not quite', '#ff9b9b'];
+  F.innerHTML = `<div class="screen"><div class="reveal-img"><img src="${img('look')}" alt="Your look" class="shot" style="animation:fadeIn 1s ease both"><div class="vignette"></div></div>
+    <div class="score-card slim" style="animation:rise .6s 1.1s ease both"><div class="result" style="color:${res[1]}">${res[0]}</div>
+    <div class="chem-gain" style="color:${COLOR.THEO}">♥ +${Math.round(f / 6)}</div>
+    <button class="btn primary wide" data-act="next">Continue</button></div></div>`;
+}
+function drawEnd(F) {
+  F.innerHTML = `<div class="screen">${backdrop(img('live:T01.4.2'))}${topbar({ gems: true })}
+    <div class="score-card end-card" style="animation:rise .6s ease both"><h2>End of the test</h2>
+    <p class="fine">Every image here was made for this avatar before you played. Try another path.</p>
+    <button class="btn primary wide" data-act="restyle">Restyle the date</button>
+    <button class="btn ghost wide" data-act="newlook">Change your look · ${GEM} 100</button>
+    <button class="btn ghost wide" data-act="replay">Play again</button></div></div>`;
+}
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act],[data-choice],[data-av],[data-slot],[data-wear]');
+  if (!el) return;
+  const F = $('#frame');
+  if (el.dataset.av) { S.avatar = el.dataset.av; drawAvatar(F); return; }
+  if (el.dataset.slot) { const sl = el.dataset.slot; drawStyling(F, F.dataset.open === sl ? null : sl); return; }
+  if (el.dataset.wear) {
+    const [sl, id] = el.dataset.wear.split(':');
+    S.worn[sl] = S.worn[sl] === id ? null : id;
+    const wasFull = full();
+    drawStyling(F, sl);
+    if (wasFull) {  // the look is pre-built: a short beat, as the live render would have
+      const st = $('.look-stage'); const busy = document.createElement('div'); busy.className = 'look-busy'; busy.innerHTML = '<span class="spinner"></span>'; st.appendChild(busy);
+      $('#look').style.opacity = '.55'; setTimeout(() => { busy.remove(); $('#look').style.opacity = ''; }, 650);
+    }
+    return;
+  }
+  if (el.dataset.choice != null) { const o = (queue[0] ?? L[S.i]).options[+el.dataset.choice]; S.i++; queue = [...o.then]; draw(); return; }
+  const act = el.dataset.act;
+  if (act === 'next') next();
+  else if (act === 'skip') skip();
+  else if (act === 'back') go(S.i - 1);
+  else if (act === 'name') { const v = $('#nm').value.trim(); S.name = (v || 'Alicia').slice(0, 16); next(); }
+  else if (act === 'close') drawStyling(F, null);
+  else if (act === 'done') next();
+  else if (act === 'restyle') go(L.findIndex((n) => n.t === 'styling'));
+  else if (act === 'newlook') { S.gems = Math.max(0, S.gems - 100); go(1); }
+  else if (act === 'replay') { S.worn = {}; go(3); }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && $('#nm')) $('[data-act=name]').click(); });
+
+// sparkling energy on every tap, as in the game
+(() => {
+  const COLORS = ['#fff6cf', '#ffd35a', '#ffb12a', '#ff7a3a', '#b6ffcf'];
+  const layer = document.createElement('div'); layer.className = 'spark-layer'; document.body.appendChild(layer);
+  let last = 0;
+  window.addEventListener('pointerdown', (e) => {
+    const now = performance.now(); if (now - last < 60) return; last = now;
+    const wave = document.createElement('div'); wave.className = 'spark-wave'; wave.style.left = e.clientX + 'px'; wave.style.top = e.clientY + 'px';
+    for (let k = 0; k < 9; k++) { const p = document.createElement('i'); const a = (k / 9) * Math.PI * 2 + Math.random() * 0.6; const d = 22 + Math.random() * 26;
+      p.style.setProperty('--dx', Math.cos(a) * d + 'px'); p.style.setProperty('--dy', Math.sin(a) * d + 'px'); p.style.setProperty('--c', COLORS[k % 5]); p.style.animationDelay = Math.random() * 60 + 'ms'; wave.appendChild(p); }
+    layer.appendChild(wave); setTimeout(() => wave.remove(), 800);
+  }, { passive: true, capture: true });
+})();
+draw();
+</script>
+</body>
+</html>

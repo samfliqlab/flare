@@ -33,7 +33,11 @@ async function render(file, prompt, images, [w, h] = [768, 1376]) {
   if (!FORCE && (await exists(file))) return file;
   const task = { taskType: 'imageInference', model: MODEL, width: w, height: h, numberResults: 1, outputFormat: 'JPG', includeCost: true, positivePrompt: prompt.slice(0, 2900) };
   if (images.length) task.inputs = { referenceImages: await Promise.all(images.map(up)) };
-  const [r] = await runware([task]);
+  let r;
+  for (let k = 0; ; k++) {
+    try { [r] = await runware([task]); break; }
+    catch (e) { if (k >= 8) throw e; console.log('retry', file, String(e).slice(0, 90)); await new Promise((ok) => setTimeout(ok, 25000)); }
+  }
   cost += Number(r.cost) || 0;
   await download(r.imageURL, file);
   log.push({ file, prompt, images, cost: r.cost });
@@ -81,6 +85,8 @@ export const SHOTS = {
     prompt: 'A cosy neighbourhood cafe in warm morning light. Kai sits at a small corner table by the window with two coffee cups waiting in front of him, looking up toward the camera with a reserved half-smile. He wears a charcoal wool overcoat over a black knit sweater.' },
   'D01.1.1': { kind: 'plate', title: 'Dorm hallway, freshman week', beat: 'Alicia holding a box of fabric. A tall guy trips over a box and lands at her feet.', guys: ['daniel'],
     prompt: 'A crowded college dorm hallway on move-in day, cardboard moving boxes stacked everywhere, warm afternoon light from a window at the end. WOMAN stands in the middle holding an open cardboard box full of folded fabric, looking down in surprise. Daniel, in a navy hoodie and jeans, has tripped over a box and sits sprawled on the floor at her feet, looking up at her sheepishly. Exactly two people in the shot: the woman standing and Daniel on the floor (only one Daniel); the hallway behind them is empty.' },
+  'T01.2.2': { kind: 'final', title: 'Doyle kitchen, evening', beat: 'Close on the phone: a text from Gwen.', guys: [],
+    prompt: 'Close-up of a smartphone lying face up on a warm wooden kitchen counter in the evening, screen lit with a chat app showing a few pink message bubbles (no readable text), a mug of tea and a sketchbook beside it, soft warm pendant light, cosy family kitchen blurred behind. No people, no hands, no faces anywhere.', style: 'Polished real-time 3D game environment art, Unreal Engine 5 style still life from a premium otome romance game, not a photograph: clean stylised materials, cinematic lighting with gentle bloom, shallow depth of field. An empty scene with no people at all. No captions, no watermark.' },
   'T01.2.3': { kind: 'final', title: 'The Low Note, he sees her', beat: 'Theo at the bar stands up when she walks in. He stares, then grins.', guys: ['theo'],
     prompt: 'Her point of view walking into a small dim Bushwick bar: candles in jars, old records on the wall, a record player glowing behind the bar. Theo has just stood up from his bar stool and is staring toward the camera, starting to grin. He wears a vintage open camp-collar shirt with a faded print over a white tee, black jeans, a faint smudge of green paint on one knuckle.' },
   'T01.3.1': { kind: 'plate', title: 'The Low Note, corner booth', beat: 'Alicia and Theo in a corner booth. A faint smudge of green paint on his knuckle.', guys: ['theo'], date: true,
@@ -132,7 +138,7 @@ if (STEPS.includes('plates') || STEPS.includes('finals')) {
   await Promise.all(Object.entries(SHOTS).filter(([c, s]) => want(c) && STEPS.includes(s.kind === 'plate' ? 'plates' : 'finals')).map(async ([code, s]) => {
     const { images, notes } = sceneRefs(s);
     const text = s.prompt.replace('WOMAN', 'A grey clay mannequin standing in for the woman').replace(/the woman/g, 'the mannequin');
-    const prompt = `${STYLE}\nScene: ${text}${s.kind === 'plate' ? `\nThe woman is ${MANNEQUIN}. Everyone and everything else is fully finished.` : ''}\n${notes.join(' ')}`;
+    const prompt = `${s.style ?? STYLE}\nScene: ${text}${s.kind === 'plate' ? `\nThe woman is ${MANNEQUIN}. Everyone and everything else is fully finished.` : ''}\n${notes.join(' ')}`;
     await render(s.kind === 'plate' ? plateFile(code) : finalFile(code), prompt, images);
   }));
 }
@@ -153,6 +159,58 @@ ${notes.join(' ')}`;
   });
   // run in small batches to stay friendly with the shared balance
   for (let i = 0; i < jobs.length; i += 6) await Promise.all(jobs.slice(i, i + 6).map((j) => j()));
+}
+
+// ---- full mix-and-match for T01: two cards per slot, 16 looks per avatar; every image pre-built per avatar
+export const SLOTS = ['dress', 'shoes', 'handbag', 'jacket'];
+export const PICKS = {
+  dress: [['HC18', 'a paint-splattered denim shirt dress'], ['HC25', 'a mint-green satin slip dress']],
+  shoes: [['HC20', 'white-and-black high-top canvas sneakers'], ['HC28', 'retro cream platform sandals']],
+  handbag: [['HC23', 'a patchwork fabric tote bag'], ['HC27', 'a small beaded mini bag']],
+  jacket: [['HC24', 'an oversized olive bomber jacket'], ['HC29', 'a cropped natural linen blazer worn open']],
+};
+export const COMBOS = [...Array(16).keys()].map((n) => SLOTS.map((_, i) => ((n >> (3 - i)) & 1 ? 'b' : 'a')).join(''));
+const comboItems = (c) => SLOTS.map((sl, i) => PICKS[sl][c[i] === 'a' ? 0 : 1]);
+const comboLook = (av, c) => `${OUT}/look.${av}.1.${c}.jpg`;
+const comboLive = (code, av, c) => `${OUT}/live.${code}.${av}.1.${c}.jpg`;
+const heroFile = (av) => `${OUT}/hero.${av}.jpg`;
+
+if (STEPS.includes('hero')) {
+  await Promise.all(Object.entries(AVATARS).filter(([id]) => want(id)).map(([id, a]) => render(heroFile(id), `${STYLE}
+Full-body portrait of exactly one young woman standing in a relaxed, confident pose, head to toe in frame, centred, looking softly toward the camera with a small smile, in a moody creative fashion studio at night: clothing racks, a dress form, warm practical lights and a gentle aurora glow through a skylight.
+Image 1 is her character sheet: keep her face, skin tone, eyes, exact hairstyle and her outfit exactly (${a.outfit}).`, [avatarFile(id, 1)])));
+}
+if (STEPS.includes('combos')) {
+  const { copyFile } = await import('node:fs/promises');
+  for (const id of Object.keys(AVATARS)) {
+    for (const [c, old] of [['aaaa', 'street'], ['bbbb', 'pastel']]) {
+      if (!(await exists(comboLook(id, c)))) await copyFile(lookFile(id, 1, old), comboLook(id, c));
+      for (const code of ['T01.3.1', 'T01.4.2']) if (!(await exists(comboLive(code, id, c)))) await copyFile(liveFile(code, id, 1, old), comboLive(code, id, c));
+    }
+  }
+  const lookJobs = [];
+  for (const id of Object.keys(AVATARS)) if (want(id)) for (const c of COMBOS) lookJobs.push(async () => {
+    const it = comboItems(c);
+    const grid = `${OUT}/items.${c}.jpg`;
+    if (!(await exists(grid))) execFileSync('ffmpeg', ['-v', 'error', '-y', ...it.flatMap(([i]) => ['-i', `art/raw/ITEM.${i}.jpg`]), '-filter_complex', '[0]scale=512:512[a];[1]scale=512:512[b];[2]scale=512:512[c];[3]scale=512:512[d];[a][b][c][d]xstack=inputs=4:layout=0_0|w0_0|0_h0|w0_h0', '-q:v', '3', grid]);
+    const desc = it.map(([, d]) => d).join(', ');
+    await render(comboLook(id, c), `${STYLE}
+Full-body fashion reference of exactly one woman (a single person, shown once) on a plain light-grey studio background, standing in a relaxed three-quarter pose, head to toe in frame.
+Image 1 is her character sheet: keep her face, skin tone, eyes and her exact hairstyle, length and colour (braids stay braids, curls stay curls), but NOT her clothes there.
+Image 2 shows four clothing item cards: dress them all on her together, matching each item's colour, material and shape exactly: ${desc}.`, [avatarFile(id, 1), grid]);
+  });
+  for (let i = 0; i < lookJobs.length; i += 6) await Promise.all(lookJobs.slice(i, i + 6).map((j) => j()));
+  const liveJobs = [];
+  for (const id of Object.keys(AVATARS)) if (want(id)) for (const c of COMBOS) for (const code of ['T01.3.1', 'T01.4.2']) liveJobs.push(async () => {
+    const s = SHOTS[code];
+    const desc = comboItems(c).map(([, d]) => d).join(', ');
+    const prompt = `${STYLE}
+Image 1 is a finished scene in which a grey clay mannequin stands in for a woman. Replace the mannequin with the woman in image 2: the same face, skin tone, eyes and exact hairstyle, wearing exactly the date outfit shown in image 3 (${desc}), not the clothes in image 2. Put her exactly where the mannequin is, with the same pose, gesture, scale and direction, lit by the scene's own light. Keep everything else in image 1 the same: the camera, the set, the light and every other person. No grey mannequin and no mannequin stand may remain.
+Scene: ${s.prompt.replace('WOMAN', 'The woman')}
+Image 4 is Theo's character sheet, only to keep his face right; leave him as he is in image 1.`;
+    await render(comboLive(code, id, c), prompt, [plateFile(code), avatarFile(id, 1), comboLook(id, c), SHEET.theo]);
+  });
+  for (let i = 0; i < liveJobs.length; i += 6) await Promise.all(liveJobs.slice(i, i + 6).map((j) => j()));
 }
 const logFile = `${OUT}/log.json`;
 const old = (await exists(logFile)) ? JSON.parse(await readFile(logFile, 'utf8')) : [];

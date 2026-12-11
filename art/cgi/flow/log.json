@@ -1238,5 +1238,25 @@
    "art/cgi/sheets/theo.gpt.1.jpg"
   ],
   "cost": 0.0178
+ },
+ {
+  "file": "art/cgi/flow/hero.rose.jpg",
+  "prompt": "Polished real-time 3D game CGI, Unreal Engine 5 style render from a premium otome romance game, not a photograph: handsome K-pop idol looks, smooth skin with soft subsurface scattering, silky strand-rendered hair, eyes of natural size and shape with realistic irises, soft relaxed eyelids and small gentle catchlights (never glowing, never wide or staring), soft cinematic lighting with a gentle rim light and light bloom, gentle aurora green and violet accents in the light, shallow depth of field, intimate visual novel framing. Anatomy: natural adult proportions (head about one-eighth of body height, natural jaw and chin width, normal torso and leg length, shoulders in proportion to the head); both eyes the same size and shape, level, and looking the same way, with irises in deep natural colours (dark brown, deep grey-green) that are never bright amber, yellow or glowing and never look lit from inside; hands only in frame when the moment needs them, and then each hand has exactly five fingers in a relaxed, natural pose. No text, no captions, no logos, no watermark.\nFull-body portrait of exactly one young woman standing in a relaxed, confident pose, head to toe in frame, centred, looking softly toward the camera with a small smile, in a moody creative fashion studio at night: clothing racks, a dress form, warm practical lights and a gentle aurora glow through a skylight.\nImage 1 is her character sheet: keep her face, skin tone, eyes, exact hairstyle and her outfit exactly (a soft sage cardigan over a white camisole, a pleated cream midi skirt and brown loafers).",
+  "images": [
+   "art/cgi/flow/avatar.rose.1.jpg"
+  ],
+  "cost": 0.0071
+ },
+ {
+  "file": "art/cgi/flow/final.T01.2.2.jpg",
+  "prompt": "Polished real-time 3D game CGI, Unreal Engine 5 style render from a premium otome romance game, not a photograph: handsome K-pop idol looks, smooth skin with soft subsurface scattering, silky strand-rendered hair, eyes of natural size and shape with realistic irises, soft relaxed eyelids and small gentle catchlights (never glowing, never wide or staring), soft cinematic lighting with a gentle rim light and light bloom, gentle aurora green and violet accents in the light, shallow depth of field, intimate visual novel framing. Anatomy: natural adult proportions (head about one-eighth of body height, natural jaw and chin width, normal torso and leg length, shoulders in proportion to the head); both eyes the same size and shape, level, and looking the same way, with irises in deep natural colours (dark brown, deep grey-green) that are never bright amber, yellow or glowing and never look lit from inside; hands only in frame when the moment needs them, and then each hand has exactly five fingers in a relaxed, natural pose. No text, no captions, no logos, no watermark.\nScene: Close-up of a smartphone lying face up on a warm wooden kitchen counter in the evening, screen lit with a chat app showing a few pink message bubbles (no readable text), a mug of tea and a sketchbook beside it, soft warm pendant light, cosy family kitchen blurred behind. No people, no hands.\n",
+  "images": [],
+  "cost": 0.0024
+ },
+ {
+  "file": "art/cgi/flow/final.T01.2.2.jpg",
+  "prompt": "Polished real-time 3D game environment art, Unreal Engine 5 style still life from a premium otome romance game, not a photograph: clean stylised materials, cinematic lighting with gentle bloom, shallow depth of field. An empty scene with no people at all. No captions, no watermark.\nScene: Close-up of a smartphone lying face up on a warm wooden kitchen counter in the evening, screen lit with a chat app showing a few pink message bubbles (no readable text), a mug of tea and a sketchbook beside it, soft warm pendant light, cosy family kitchen blurred behind. No people, no hands, no faces anywhere.\n",
+  "images": [],
+  "cost": 0.0024
  }
 ]
