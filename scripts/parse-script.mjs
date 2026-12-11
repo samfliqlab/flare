@@ -1,10 +1,14 @@
 // Parses docs/prototype-script-v2.md (the plain-text script format) into game JSON:
 //   content/story.json  episodes -> flat node lists (with nested branches)
 //   content/items.json  every wearable item (basics, commons, rares, legendaries)
-// Usage: node scripts/parse-script.mjs
+// Usage: node scripts/parse-script.mjs [--script docs/prototype-script-v3.md --out content/cgi]
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
-const md = await readFile('docs/prototype-script-v2.md', 'utf8');
+const argv = process.argv.slice(2);
+const opt = (k, d) => (argv.includes(k) ? argv[argv.indexOf(k) + 1] : d);
+const SRC = opt('--script', 'docs/prototype-script-v2.md');
+const OUTDIR = opt('--out', 'content');
+const md = await readFile(SRC, 'utf8');
 
 // ---------- story ----------
 const blocks = [...md.matchAll(/```text\n([\s\S]*?)```/g)].map((m) => m[1]);
@@ -211,11 +215,11 @@ for (const r of tableAfter('**His (12, worn by any guy)**')) items.push({ id: r.
 for (const [heading, who] of [['## Commons for her (50)', 'her'], ['## Commons for him (50)', 'him']]) {
   for (const r of tableAfter(heading)) items.push({ id: r.id, name: r.name, for: who, slot: r.slot, guy: r.guy, rarity: 'common', taste: tags(r.taste), setting: tags(r.setting), class: r.class, pu: powerUps(r['power-up']), memory: r['memory (POV photo)'] });
 }
-for (const r of tableAfter('**Rares**')) items.push({ id: r.id, name: r.name, for: r.for, slot: r.slot, guy: r.guy, rarity: 'rare', taste: tags(r.taste), setting: tags(r.setting), class: r.class, pu: powerUps(r['power-up']), memory: r['memory scene'].replace(/^GIFT PULL\.\s*/, '') });
+for (const r of tableAfter('**Rares**')) items.push({ id: r.id, name: r.name, for: r.for, slot: r.slot, guy: r.guy, rarity: 'rare', taste: tags(r.taste), setting: tags(r.setting), class: r.class, pu: powerUps(r['power-up']), memory: /No memory/i.test(r['memory scene']) ? null : r['memory scene'].replace(/^GIFT PULL\.\s*/, '') });
 for (const r of tableAfter('**Legendaries**')) items.push({ id: r.id, name: r.name, for: r.for, slot: r.slot, guy: r.guy, rarity: 'legendary', taste: tags(r.taste), setting: tags(r.setting), class: r.class, pu: powerUps(r['power-ups']), memory: r['cinematic (POV)'] });
 
-await mkdir('content', { recursive: true });
-await writeFile('content/story.json', JSON.stringify({ episodes, dates }, null, 1));
-await writeFile('content/items.json', JSON.stringify(items, null, 1));
+await mkdir(OUTDIR, { recursive: true });
+await writeFile(`${OUTDIR}/story.json`, JSON.stringify({ episodes, dates }, null, 1));
+await writeFile(`${OUTDIR}/items.json`, JSON.stringify(items, null, 1));
 const imgs = Object.values(episodes).flatMap((e) => JSON.stringify(e).match(/"t":"(img|placeholder)"/g) ?? []).length;
 console.log(`episodes ${Object.keys(episodes).join(',')}; dates ${Object.keys(dates).join(',')}; images ${imgs}; items ${items.length} (${['basic', 'common', 'rare', 'legendary'].map((r) => items.filter((x) => x.rarity === r).length).join('/')})`);

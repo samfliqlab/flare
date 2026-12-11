@@ -1,0 +1,2764 @@
+[
+ {
+  "id": "HB01",
+  "name": "Oatmeal knit midi",
+  "for": "her",
+  "slot": "dress",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "KNIT"
+  ],
+  "setting": [
+   "COSY",
+   "CAMPUS"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "HB02",
+  "name": "Blush linen sundress",
+  "for": "her",
+  "slot": "dress",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "LINEN"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "CASUAL"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "HB03",
+  "name": "Black slip dress",
+  "for": "her",
+  "slot": "dress",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "SLEEK"
+  ],
+  "setting": [
+   "NIGHT",
+   "GALA"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "HB04",
+  "name": "White sneakers",
+  "for": "her",
+  "slot": "shoes",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "ARTSY"
+  ],
+  "setting": [
+   "CASUAL",
+   "STREET"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "HB05",
+  "name": "Tan loafers",
+  "for": "her",
+  "slot": "shoes",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "CLASSIC"
+  ],
+  "setting": [
+   "CAMPUS",
+   "COSY"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "HB06",
+  "name": "Black strappy heels",
+  "for": "her",
+  "slot": "shoes",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "SLEEK"
+  ],
+  "setting": [
+   "NIGHT",
+   "GALA"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "HB07",
+  "name": "White tee",
+  "for": "her",
+  "slot": "shirt",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "CLASSIC"
+  ],
+  "setting": [
+   "CASUAL",
+   "CAMPUS"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "HB08",
+  "name": "Lavender cardigan",
+  "for": "her",
+  "slot": "shirt",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "PASTEL"
+  ],
+  "setting": [
+   "COSY",
+   "CAMPUS"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "HB09",
+  "name": "Black silk cami",
+  "for": "her",
+  "slot": "shirt",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "SILK"
+  ],
+  "setting": [
+   "NIGHT",
+   "ROOFTOP"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "HB10",
+  "name": "Straight blue jeans",
+  "for": "her",
+  "slot": "pants",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "CLASSIC"
+  ],
+  "setting": [
+   "CASUAL",
+   "STREET"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "HB11",
+  "name": "Cream wide-leg trousers",
+  "for": "her",
+  "slot": "pants",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "LINEN"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "ROOFTOP"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "HB12",
+  "name": "Black tailored trousers",
+  "for": "her",
+  "slot": "pants",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "FORMAL"
+  ],
+  "setting": [
+   "NIGHT",
+   "GALA"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "HB13",
+  "name": "Canvas tote",
+  "for": "her",
+  "slot": "handbag",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "ARTSY"
+  ],
+  "setting": [
+   "CASUAL",
+   "CAMPUS"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "HB14",
+  "name": "Tan crossbody",
+  "for": "her",
+  "slot": "handbag",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "WARM"
+  ],
+  "setting": [
+   "CASUAL",
+   "COSY"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "HB15",
+  "name": "Black clutch",
+  "for": "her",
+  "slot": "handbag",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "MIDNIGHT"
+  ],
+  "setting": [
+   "NIGHT",
+   "GALA"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "HB16",
+  "name": "Denim jacket",
+  "for": "her",
+  "slot": "jacket",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "VINTAGE"
+  ],
+  "setting": [
+   "STREET",
+   "CASUAL"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "HB17",
+  "name": "Camel wool coat",
+  "for": "her",
+  "slot": "jacket",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "WARM"
+  ],
+  "setting": [
+   "COSY",
+   "OUTDOOR"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "HB18",
+  "name": "Black blazer",
+  "for": "her",
+  "slot": "jacket",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "TAILORED"
+  ],
+  "setting": [
+   "NIGHT",
+   "GALA"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "MB01",
+  "name": "White sneakers",
+  "for": "him",
+  "slot": "shoes",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "ARTSY"
+  ],
+  "setting": [
+   "CASUAL",
+   "STREET"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "MB02",
+  "name": "Brown leather boots",
+  "for": "him",
+  "slot": "shoes",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "CLASSIC"
+  ],
+  "setting": [
+   "COSY",
+   "OUTDOOR"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "MB03",
+  "name": "Black oxfords",
+  "for": "him",
+  "slot": "shoes",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "FORMAL"
+  ],
+  "setting": [
+   "GALA",
+   "NIGHT"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "MB04",
+  "name": "Grey crewneck sweater",
+  "for": "him",
+  "slot": "shirt",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "KNIT"
+  ],
+  "setting": [
+   "COSY",
+   "CAMPUS"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "MB05",
+  "name": "Paint-flecked white tee",
+  "for": "him",
+  "slot": "shirt",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "ARTSY"
+  ],
+  "setting": [
+   "STREET",
+   "CASUAL"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "MB06",
+  "name": "Black dress shirt",
+  "for": "him",
+  "slot": "shirt",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "SLEEK"
+  ],
+  "setting": [
+   "NIGHT",
+   "GALA"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "MB07",
+  "name": "Dark jeans",
+  "for": "him",
+  "slot": "pants",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "CLASSIC"
+  ],
+  "setting": [
+   "CASUAL",
+   "STREET"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "MB08",
+  "name": "Cream linen trousers",
+  "for": "him",
+  "slot": "pants",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "LINEN"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "ROOFTOP"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "MB09",
+  "name": "Charcoal suit trousers",
+  "for": "him",
+  "slot": "pants",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "TAILORED"
+  ],
+  "setting": [
+   "GALA",
+   "NIGHT"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "MB10",
+  "name": "Black hoodie",
+  "for": "him",
+  "slot": "jacket",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "VINTAGE"
+  ],
+  "setting": [
+   "STREET",
+   "NIGHT"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "MB11",
+  "name": "Camel overcoat",
+  "for": "him",
+  "slot": "jacket",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "WARM"
+  ],
+  "setting": [
+   "COSY",
+   "OUTDOOR"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "MB12",
+  "name": "Navy blazer",
+  "for": "him",
+  "slot": "jacket",
+  "guy": null,
+  "rarity": "basic",
+  "taste": [
+   "MIDNIGHT"
+  ],
+  "setting": [
+   "GALA",
+   "ROOFTOP"
+  ],
+  "class": null,
+  "pu": [],
+  "memory": null
+ },
+ {
+  "id": "HC01",
+  "name": "Cream cable-knit dress",
+  "for": "her",
+  "slot": "dress",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "KNIT",
+   "WARM"
+  ],
+  "setting": [
+   "COSY",
+   "CAMPUS"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Daniel outside the library, snow in his hair, holding out a cocoa"
+ },
+ {
+  "id": "HC02",
+  "name": "Camel wrap coat",
+  "for": "her",
+  "slot": "jacket",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "WARM",
+   "CLASSIC"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "COSY"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Daniel scraping ice off your windshield at 7 a.m., grinning"
+ },
+ {
+  "id": "HC03",
+  "name": "Brown suede loafers",
+  "for": "her",
+  "slot": "shoes",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "CLASSIC"
+  ],
+  "setting": [
+   "CAMPUS",
+   "CASUAL"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Daniel asleep on his chemistry textbook"
+ },
+ {
+  "id": "HC04",
+  "name": "Oatmeal turtleneck",
+  "for": "her",
+  "slot": "shirt",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "KNIT"
+  ],
+  "setting": [
+   "COSY",
+   "CAMPUS"
+  ],
+  "class": "SWEET",
+  "pu": [
+   {
+    "cat": "TENDER",
+    "stars": 1
+   }
+  ],
+  "memory": "Daniel wrapping his scarf around your neck without asking"
+ },
+ {
+  "id": "HC05",
+  "name": "Plaid wool midi skirt",
+  "for": "her",
+  "slot": "pants",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "CLASSIC",
+   "WARM"
+  ],
+  "setting": [
+   "CAMPUS",
+   "COSY"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Daniel in the dining hall, stealing your fries"
+ },
+ {
+  "id": "HC06",
+  "name": "Tan leather satchel",
+  "for": "her",
+  "slot": "handbag",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "CLASSIC"
+  ],
+  "setting": [
+   "CAMPUS",
+   "CASUAL"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Daniel carrying your portfolio across the quad in the rain"
+ },
+ {
+  "id": "HC07",
+  "name": "Ivory silk blouse",
+  "for": "her",
+  "slot": "shirt",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "TAILORED"
+  ],
+  "setting": [
+   "GALA",
+   "CAMPUS"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Daniel in the front row of your first student show, clapping too hard"
+ },
+ {
+  "id": "HC08",
+  "name": "Chocolate corduroy trousers",
+  "for": "her",
+  "slot": "pants",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "WARM"
+  ],
+  "setting": [
+   "CASUAL",
+   "COSY"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Daniel reading on the dorm lounge couch, feet on the table"
+ },
+ {
+  "id": "HC09",
+  "name": "Butter-yellow cardigan",
+  "for": "her",
+  "slot": "jacket",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "KNIT",
+   "WARM"
+  ],
+  "setting": [
+   "COSY",
+   "CASUAL"
+  ],
+  "class": "ACHE",
+  "pu": [],
+  "memory": "Daniel waving from a train window, going home for winter break"
+ },
+ {
+  "id": "HC10",
+  "name": "Navy ballet flats",
+  "for": "her",
+  "slot": "shoes",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "CLASSIC"
+  ],
+  "setting": [
+   "CAMPUS",
+   "GALA"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Daniel teaching you to waltz in an empty classroom"
+ },
+ {
+  "id": "HC11",
+  "name": "Camel tea dress",
+  "for": "her",
+  "slot": "dress",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "WARM",
+   "TAILORED"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "CASUAL"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Daniel at a farmers market, holding up two jars of honey to compare"
+ },
+ {
+  "id": "HC12",
+  "name": "Burgundy knit beret bag",
+  "for": "her",
+  "slot": "handbag",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "KNIT"
+  ],
+  "setting": [
+   "COSY",
+   "OUTDOOR"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Daniel laughing at a pumpkin patch, holding the ugliest pumpkin"
+ },
+ {
+  "id": "HC13",
+  "name": "Grey wool pea coat",
+  "for": "her",
+  "slot": "jacket",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "TAILORED",
+   "CLASSIC"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "GALA"
+  ],
+  "class": "ACHE",
+  "pu": [],
+  "memory": "Daniel under a streetlight, about to say something, not saying it"
+ },
+ {
+  "id": "HC14",
+  "name": "Cognac riding boots",
+  "for": "her",
+  "slot": "shoes",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "WARM",
+   "CLASSIC"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "CAMPUS"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Daniel offering a hand over a muddy creek on a hike"
+ },
+ {
+  "id": "HC15",
+  "name": "Cream pleated trousers",
+  "for": "her",
+  "slot": "pants",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "TAILORED"
+  ],
+  "setting": [
+   "GALA",
+   "CAMPUS"
+  ],
+  "class": "DEVOTED",
+  "pu": [
+   {
+    "cat": "POISE",
+    "stars": 1
+   }
+  ],
+  "memory": "Daniel fixing his tie in a mirror before your graduation"
+ },
+ {
+  "id": "HC16",
+  "name": "Heather knit sweater dress",
+  "for": "her",
+  "slot": "dress",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "KNIT"
+  ],
+  "setting": [
+   "COSY",
+   "CASUAL"
+  ],
+  "class": "ACHE",
+  "pu": [],
+  "memory": "Daniel on the dorm stairs at 2 a.m., talking you through a breakup"
+ },
+ {
+  "id": "HC17",
+  "name": "Gingham button-down",
+  "for": "her",
+  "slot": "shirt",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "CLASSIC"
+  ],
+  "setting": [
+   "CASUAL",
+   "OUTDOOR"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Daniel at a picnic, sunburnt nose, peeling you an orange"
+ },
+ {
+  "id": "HC18",
+  "name": "Paint-splash denim dress",
+  "for": "her",
+  "slot": "dress",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "ARTSY",
+   "VINTAGE"
+  ],
+  "setting": [
+   "STREET",
+   "CASUAL"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Theo with a smear of green paint on his jaw, laughing"
+ },
+ {
+  "id": "HC19",
+  "name": "Lilac linen shirt",
+  "for": "her",
+  "slot": "shirt",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "LINEN",
+   "PASTEL"
+  ],
+  "setting": [
+   "CASUAL",
+   "OUTDOOR"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Theo sketching you on a napkin at a diner"
+ },
+ {
+  "id": "HC20",
+  "name": "High-top canvas sneakers",
+  "for": "her",
+  "slot": "shoes",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "ARTSY"
+  ],
+  "setting": [
+   "STREET",
+   "NIGHT"
+  ],
+  "class": "SPICE",
+  "pu": [],
+  "memory": "Theo dropping from a fire escape, landing right in front of you"
+ },
+ {
+  "id": "HC21",
+  "name": "Vintage band tee",
+  "for": "her",
+  "slot": "shirt",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "VINTAGE"
+  ],
+  "setting": [
+   "STREET",
+   "CASUAL"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Theo at a record store, holding up an album cover next to your face"
+ },
+ {
+  "id": "HC22",
+  "name": "Peach wide-leg linen pants",
+  "for": "her",
+  "slot": "pants",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "LINEN",
+   "PASTEL"
+  ],
+  "setting": [
+   "ROOFTOP",
+   "OUTDOOR"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Theo on a rooftop at sunrise, paint cans around his feet"
+ },
+ {
+  "id": "HC23",
+  "name": "Patchwork tote",
+  "for": "her",
+  "slot": "handbag",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "ARTSY",
+   "VINTAGE"
+  ],
+  "setting": [
+   "STREET",
+   "CASUAL"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Theo pulling spray cans out of your tote like a magician"
+ },
+ {
+  "id": "HC24",
+  "name": "Oversized bomber jacket",
+  "for": "her",
+  "slot": "jacket",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "VINTAGE"
+  ],
+  "setting": [
+   "NIGHT",
+   "STREET"
+  ],
+  "class": "SPICE",
+  "pu": [
+   {
+    "cat": "EDGE",
+    "stars": 1
+   }
+  ],
+  "memory": "Theo with his hood up, finger to his lips, sirens behind him"
+ },
+ {
+  "id": "HC25",
+  "name": "Mint slip dress",
+  "for": "her",
+  "slot": "dress",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "PASTEL"
+  ],
+  "setting": [
+   "ROOFTOP",
+   "NIGHT"
+  ],
+  "class": "SPICE",
+  "pu": [],
+  "memory": "Theo watching you from across a dark gallery, not looking away"
+ },
+ {
+  "id": "HC26",
+  "name": "Cuffed painter overalls",
+  "for": "her",
+  "slot": "pants",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "ARTSY"
+  ],
+  "setting": [
+   "STREET",
+   "CASUAL"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Theo stencilling a tiny heart on your sneaker"
+ },
+ {
+  "id": "HC27",
+  "name": "Beaded mini bag",
+  "for": "her",
+  "slot": "handbag",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "PASTEL",
+   "VINTAGE"
+  ],
+  "setting": [
+   "NIGHT",
+   "ROOFTOP"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Theo on a fire escape, eating noodles from the carton"
+ },
+ {
+  "id": "HC28",
+  "name": "Retro platform sandals",
+  "for": "her",
+  "slot": "shoes",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "VINTAGE",
+   "PASTEL"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "ROOFTOP"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Theo on Coney Island boardwalk, holding two melting cones"
+ },
+ {
+  "id": "HC29",
+  "name": "Cropped linen blazer",
+  "for": "her",
+  "slot": "jacket",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "LINEN"
+  ],
+  "setting": [
+   "CASUAL",
+   "GALA"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Theo hanging your sketch in his secret studio"
+ },
+ {
+  "id": "HC30",
+  "name": "Tie-dye crop top",
+  "for": "her",
+  "slot": "shirt",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "ARTSY",
+   "PASTEL"
+  ],
+  "setting": [
+   "STREET",
+   "CASUAL"
+  ],
+  "class": "SPICE",
+  "pu": [
+   {
+    "cat": "CHAOS",
+    "stars": 1
+   }
+  ],
+  "memory": "Theo tagging a subway poster while you keep watch, both grinning"
+ },
+ {
+  "id": "HC31",
+  "name": "Floral sundress",
+  "for": "her",
+  "slot": "dress",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "PASTEL",
+   "LINEN"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "CASUAL"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Theo in a community garden, flowers tucked behind his ear"
+ },
+ {
+  "id": "HC32",
+  "name": "Washed black jeans",
+  "for": "her",
+  "slot": "pants",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "VINTAGE"
+  ],
+  "setting": [
+   "NIGHT",
+   "STREET"
+  ],
+  "class": "SPICE",
+  "pu": [],
+  "memory": "Theo leaning on a wet brick wall, mask pulled down, smirking"
+ },
+ {
+  "id": "HC33",
+  "name": "Velvet scrunchie bag",
+  "for": "her",
+  "slot": "handbag",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "VINTAGE"
+  ],
+  "setting": [
+   "NIGHT",
+   "CASUAL"
+  ],
+  "class": "ACHE",
+  "pu": [],
+  "memory": "Theo looking at a painted-over mural, quiet"
+ },
+ {
+  "id": "HC34",
+  "name": "Green suede boots",
+  "for": "her",
+  "slot": "shoes",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "ARTSY"
+  ],
+  "setting": [
+   "STREET",
+   "NIGHT"
+  ],
+  "class": "SPICE",
+  "pu": [],
+  "memory": "Theo pulling you into a doorway as headlights sweep past"
+ },
+ {
+  "id": "HC35",
+  "name": "Midnight satin cami",
+  "for": "her",
+  "slot": "shirt",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SILK",
+   "MIDNIGHT"
+  ],
+  "setting": [
+   "NIGHT",
+   "GALA"
+  ],
+  "class": "SPICE",
+  "pu": [],
+  "memory": "Kai loosening his tie in an elevator, eyes on you"
+ },
+ {
+  "id": "HC36",
+  "name": "Black column gown",
+  "for": "her",
+  "slot": "dress",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SLEEK",
+   "FORMAL"
+  ],
+  "setting": [
+   "GALA",
+   "NIGHT"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Kai offering his arm at the top of a staircase"
+ },
+ {
+  "id": "HC37",
+  "name": "Silver strappy heels",
+  "for": "her",
+  "slot": "shoes",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SLEEK"
+  ],
+  "setting": [
+   "GALA",
+   "ROOFTOP"
+  ],
+  "class": "SPICE",
+  "pu": [],
+  "memory": "Kai kneeling to fix the strap of your shoe"
+ },
+ {
+  "id": "HC38",
+  "name": "Navy tailored trousers",
+  "for": "her",
+  "slot": "pants",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "FORMAL",
+   "MIDNIGHT"
+  ],
+  "setting": [
+   "GALA",
+   "NIGHT"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Kai at a long glass desk, city behind him, looking up"
+ },
+ {
+  "id": "HC39",
+  "name": "Cropped tuxedo jacket",
+  "for": "her",
+  "slot": "jacket",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "FORMAL",
+   "SLEEK"
+  ],
+  "setting": [
+   "GALA",
+   "NIGHT"
+  ],
+  "class": "SPICE",
+  "pu": [
+   {
+    "cat": "ALLURE",
+    "stars": 1
+   }
+  ],
+  "memory": "Kai draping his jacket over your bare shoulders"
+ },
+ {
+  "id": "HC40",
+  "name": "Pearl minaudiere",
+  "for": "her",
+  "slot": "handbag",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SLEEK",
+   "SILK"
+  ],
+  "setting": [
+   "GALA",
+   "NIGHT"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Kai handing you a velvet box, refusing to explain"
+ },
+ {
+  "id": "HC41",
+  "name": "Ink-blue silk slip",
+  "for": "her",
+  "slot": "dress",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SILK",
+   "MIDNIGHT"
+  ],
+  "setting": [
+   "NIGHT",
+   "ROOFTOP"
+  ],
+  "class": "SPICE",
+  "pu": [],
+  "memory": "Kai on a private terrace, city lights in his eyes"
+ },
+ {
+  "id": "HC42",
+  "name": "White silk shirt",
+  "for": "her",
+  "slot": "shirt",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SILK"
+  ],
+  "setting": [
+   "GALA",
+   "CASUAL"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Kai asleep in a car after a long flight, hand still holding yours"
+ },
+ {
+  "id": "HC43",
+  "name": "Black leather trousers",
+  "for": "her",
+  "slot": "pants",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SLEEK",
+   "MIDNIGHT"
+  ],
+  "setting": [
+   "NIGHT",
+   "ROOFTOP"
+  ],
+  "class": "SPICE",
+  "pu": [],
+  "memory": "Kai on a motorbike at 3 a.m., helmet under his arm"
+ },
+ {
+  "id": "HC44",
+  "name": "Black patent pumps",
+  "for": "her",
+  "slot": "shoes",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "FORMAL"
+  ],
+  "setting": [
+   "GALA",
+   "NIGHT"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Kai giving a speech, finding you in the crowd"
+ },
+ {
+  "id": "HC45",
+  "name": "Midnight cape coat",
+  "for": "her",
+  "slot": "jacket",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "MIDNIGHT",
+   "FORMAL"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "GALA"
+  ],
+  "class": "ACHE",
+  "pu": [],
+  "memory": "Kai alone on a dark observatory roof, staring at the sky"
+ },
+ {
+  "id": "HC46",
+  "name": "Silver chain bag",
+  "for": "her",
+  "slot": "handbag",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SLEEK"
+  ],
+  "setting": [
+   "NIGHT",
+   "GALA"
+  ],
+  "class": "SPICE",
+  "pu": [],
+  "memory": "Kai stealing a sip of your champagne"
+ },
+ {
+  "id": "HC47",
+  "name": "Navy wrap dress",
+  "for": "her",
+  "slot": "dress",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "MIDNIGHT"
+  ],
+  "setting": [
+   "NIGHT",
+   "CASUAL"
+  ],
+  "class": "ACHE",
+  "pu": [],
+  "memory": "Kai as a boy, holding a telescope too big for him"
+ },
+ {
+  "id": "HC48",
+  "name": "Charcoal cashmere sweater",
+  "for": "her",
+  "slot": "shirt",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SLEEK"
+  ],
+  "setting": [
+   "COSY",
+   "CASUAL"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Kai in your old kitchen, eating your mom's empanadas"
+ },
+ {
+  "id": "HC49",
+  "name": "Silk palazzo pants",
+  "for": "her",
+  "slot": "pants",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SILK"
+  ],
+  "setting": [
+   "ROOFTOP",
+   "GALA"
+  ],
+  "class": "SPICE",
+  "pu": [],
+  "memory": "Kai turning from a balcony rail, tie gone, collar open"
+ },
+ {
+  "id": "HC50",
+  "name": "Black velvet blazer",
+  "for": "her",
+  "slot": "jacket",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "FORMAL",
+   "MIDNIGHT"
+  ],
+  "setting": [
+   "NIGHT",
+   "GALA"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Kai in a hospital corridor at dawn, waiting for you"
+ },
+ {
+  "id": "MC01",
+  "name": "Cream cable-knit sweater",
+  "for": "him",
+  "slot": "shirt",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "KNIT",
+   "WARM"
+  ],
+  "setting": [
+   "COSY",
+   "CAMPUS"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Daniel by a dorm window, sleeves over his hands, smiling at you"
+ },
+ {
+  "id": "MC02",
+  "name": "Camel suit jacket",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "TAILORED",
+   "WARM"
+  ],
+  "setting": [
+   "GALA",
+   "CAMPUS"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Daniel adjusting your corsage with shaky fingers"
+ },
+ {
+  "id": "MC03",
+  "name": "Brown Chelsea boots",
+  "for": "him",
+  "slot": "shoes",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "CLASSIC"
+  ],
+  "setting": [
+   "CASUAL",
+   "OUTDOOR"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Daniel jumping in a puddle to make you laugh"
+ },
+ {
+  "id": "MC04",
+  "name": "Tan chinos",
+  "for": "him",
+  "slot": "pants",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "CLASSIC"
+  ],
+  "setting": [
+   "CAMPUS",
+   "CASUAL"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Daniel on the quad lawn, book over his face"
+ },
+ {
+  "id": "MC05",
+  "name": "Oxford blue shirt",
+  "for": "him",
+  "slot": "shirt",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "CLASSIC",
+   "TAILORED"
+  ],
+  "setting": [
+   "CAMPUS",
+   "GALA"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Daniel practising a presentation on you, nervous"
+ },
+ {
+  "id": "MC06",
+  "name": "Shearling-collar jacket",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "WARM"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "COSY"
+  ],
+  "class": "SWEET",
+  "pu": [
+   {
+    "cat": "TENDER",
+    "stars": 1
+   }
+  ],
+  "memory": "Daniel opening his jacket so you can share the warmth"
+ },
+ {
+  "id": "MC07",
+  "name": "Navy knit polo",
+  "for": "him",
+  "slot": "shirt",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "KNIT"
+  ],
+  "setting": [
+   "CASUAL",
+   "OUTDOOR"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Daniel at a bowling alley, celebrating a gutter ball"
+ },
+ {
+  "id": "MC08",
+  "name": "Grey flannel trousers",
+  "for": "him",
+  "slot": "pants",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "TAILORED",
+   "WARM"
+  ],
+  "setting": [
+   "GALA",
+   "COSY"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Daniel at Thanksgiving with your friends, carving badly"
+ },
+ {
+  "id": "MC09",
+  "name": "White leather sneakers",
+  "for": "him",
+  "slot": "shoes",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "CLASSIC"
+  ],
+  "setting": [
+   "CASUAL",
+   "CAMPUS"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Daniel jogging backwards in front of you, teasing"
+ },
+ {
+  "id": "MC10",
+  "name": "Corduroy trucker jacket",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "WARM",
+   "CLASSIC"
+  ],
+  "setting": [
+   "CASUAL",
+   "OUTDOOR"
+  ],
+  "class": "ACHE",
+  "pu": [],
+  "memory": "Daniel walking away after a fight, turning back once"
+ },
+ {
+  "id": "MC11",
+  "name": "Fair Isle sweater",
+  "for": "him",
+  "slot": "shirt",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "KNIT"
+  ],
+  "setting": [
+   "COSY",
+   "OUTDOOR"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Daniel wearing a terrible holiday sweater, proud"
+ },
+ {
+  "id": "MC12",
+  "name": "Dark selvedge jeans",
+  "for": "him",
+  "slot": "pants",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "CLASSIC"
+  ],
+  "setting": [
+   "CASUAL",
+   "STREET"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Daniel building a bookshelf, instructions upside down"
+ },
+ {
+  "id": "MC13",
+  "name": "Cognac brogues",
+  "for": "him",
+  "slot": "shoes",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "TAILORED"
+  ],
+  "setting": [
+   "GALA",
+   "CAMPUS"
+  ],
+  "class": "DEVOTED",
+  "pu": [
+   {
+    "cat": "POISE",
+    "stars": 1
+   }
+  ],
+  "memory": "Daniel standing up for you in a seminar"
+ },
+ {
+  "id": "MC14",
+  "name": "Camel cashmere crewneck",
+  "for": "him",
+  "slot": "shirt",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "WARM",
+   "KNIT"
+  ],
+  "setting": [
+   "COSY",
+   "CASUAL"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Daniel making you soup when you had the flu"
+ },
+ {
+  "id": "MC15",
+  "name": "Olive field jacket",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "CLASSIC"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "CAMPUS"
+  ],
+  "class": "ACHE",
+  "pu": [],
+  "memory": "Daniel at the airport gate, waving one last time"
+ },
+ {
+  "id": "MC16",
+  "name": "Khaki pleated trousers",
+  "for": "him",
+  "slot": "pants",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "TAILORED"
+  ],
+  "setting": [
+   "CAMPUS",
+   "GALA"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Daniel dancing badly at a wedding, pulling you in"
+ },
+ {
+  "id": "MC17",
+  "name": "Suede desert boots",
+  "for": "him",
+  "slot": "shoes",
+  "guy": "DANIEL",
+  "rarity": "common",
+  "taste": [
+   "WARM"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "CASUAL"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Daniel carrying you piggyback after a twisted ankle"
+ },
+ {
+  "id": "MC18",
+  "name": "Salmon linen shirt",
+  "for": "him",
+  "slot": "shirt",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "LINEN",
+   "PASTEL"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "ROOFTOP"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Theo barefoot on a pier, sleeves rolled, reaching for you"
+ },
+ {
+  "id": "MC19",
+  "name": "Paint-splattered work jacket",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "ARTSY"
+  ],
+  "setting": [
+   "STREET",
+   "CASUAL"
+  ],
+  "class": "SPICE",
+  "pu": [],
+  "memory": "Theo pinning you gently against a fresh wall, paint still wet"
+ },
+ {
+  "id": "MC20",
+  "name": "Cream linen trousers",
+  "for": "him",
+  "slot": "pants",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "LINEN"
+  ],
+  "setting": [
+   "ROOFTOP",
+   "OUTDOOR"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Theo lying on a rooftop, pointing out shapes in the clouds"
+ },
+ {
+  "id": "MC21",
+  "name": "Beat-up high-tops",
+  "for": "him",
+  "slot": "shoes",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "ARTSY",
+   "VINTAGE"
+  ],
+  "setting": [
+   "STREET",
+   "NIGHT"
+  ],
+  "class": "SPICE",
+  "pu": [],
+  "memory": "Theo vaulting a fence, offering you a hand over it"
+ },
+ {
+  "id": "MC22",
+  "name": "Vintage bowling shirt",
+  "for": "him",
+  "slot": "shirt",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "VINTAGE",
+   "PASTEL"
+  ],
+  "setting": [
+   "CASUAL",
+   "NIGHT"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Theo winning you a stuffed bear at a street fair"
+ },
+ {
+  "id": "MC23",
+  "name": "Black hoodie with tag",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "VINTAGE"
+  ],
+  "setting": [
+   "NIGHT",
+   "STREET"
+  ],
+  "class": "SPICE",
+  "pu": [
+   {
+    "cat": "EDGE",
+    "stars": 1
+   }
+  ],
+  "memory": "Theo's eyes above a black mask, glinting"
+ },
+ {
+  "id": "MC24",
+  "name": "Rolled painter pants",
+  "for": "him",
+  "slot": "pants",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "ARTSY"
+  ],
+  "setting": [
+   "STREET",
+   "CASUAL"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Theo in his studio, music loud, dancing with a brush"
+ },
+ {
+  "id": "MC25",
+  "name": "Woven leather sandals",
+  "for": "him",
+  "slot": "shoes",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "LINEN"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "ROOFTOP"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Theo's feet next to yours, dangling off a water tower"
+ },
+ {
+  "id": "MC26",
+  "name": "Lilac knit vest",
+  "for": "him",
+  "slot": "shirt",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "PASTEL"
+  ],
+  "setting": [
+   "CASUAL",
+   "COSY"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Theo reading poetry aloud, badly, on purpose"
+ },
+ {
+  "id": "MC27",
+  "name": "Washed denim jacket",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "VINTAGE"
+  ],
+  "setting": [
+   "STREET",
+   "CASUAL"
+  ],
+  "class": "ACHE",
+  "pu": [],
+  "memory": "Theo watching cops paint over his mural, jaw tight"
+ },
+ {
+  "id": "MC28",
+  "name": "Soft salmon blazer",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "PASTEL",
+   "LINEN"
+  ],
+  "setting": [
+   "GALA",
+   "CASUAL"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Theo at his first legit show, looking only at you"
+ },
+ {
+  "id": "MC29",
+  "name": "Black cargo pants",
+  "for": "him",
+  "slot": "pants",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "VINTAGE"
+  ],
+  "setting": [
+   "NIGHT",
+   "STREET"
+  ],
+  "class": "SPICE",
+  "pu": [
+   {
+    "cat": "CHAOS",
+    "stars": 1
+   }
+  ],
+  "memory": "Theo grinning, sirens behind you, both running"
+ },
+ {
+  "id": "MC30",
+  "name": "Paint-flecked loafers",
+  "for": "him",
+  "slot": "shoes",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "ARTSY",
+   "LINEN"
+  ],
+  "setting": [
+   "CASUAL",
+   "GALA"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Theo teaching you to stencil on your kitchen floor"
+ },
+ {
+  "id": "MC31",
+  "name": "Open-collar camp shirt",
+  "for": "him",
+  "slot": "shirt",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "LINEN",
+   "ARTSY"
+  ],
+  "setting": [
+   "ROOFTOP",
+   "NIGHT"
+  ],
+  "class": "SPICE",
+  "pu": [],
+  "memory": "Theo in a doorway at midnight, paint on his collarbone"
+ },
+ {
+  "id": "MC32",
+  "name": "Patched corduroy jacket",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "VINTAGE",
+   "ARTSY"
+  ],
+  "setting": [
+   "COSY",
+   "STREET"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Theo asleep on a couch covered in sketches"
+ },
+ {
+  "id": "MC33",
+  "name": "Drawstring linen shorts",
+  "for": "him",
+  "slot": "pants",
+  "guy": "THEO",
+  "rarity": "common",
+  "taste": [
+   "LINEN",
+   "PASTEL"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "CASUAL"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Theo running into the ocean fully clothed"
+ },
+ {
+  "id": "MC34",
+  "name": "Midnight-blue tuxedo jacket",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "MIDNIGHT",
+   "FORMAL"
+  ],
+  "setting": [
+   "GALA",
+   "NIGHT"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Kai at the foot of a glass staircase, holding out a hand"
+ },
+ {
+  "id": "MC35",
+  "name": "Charcoal silk shirt",
+  "for": "him",
+  "slot": "shirt",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SILK",
+   "SLEEK"
+  ],
+  "setting": [
+   "NIGHT",
+   "ROOFTOP"
+  ],
+  "class": "SPICE",
+  "pu": [],
+  "memory": "Kai unbuttoning his cuffs, slowly, watching you"
+ },
+ {
+  "id": "MC36",
+  "name": "Slim black trousers",
+  "for": "him",
+  "slot": "pants",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SLEEK",
+   "FORMAL"
+  ],
+  "setting": [
+   "GALA",
+   "NIGHT"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Kai pacing his office, on the phone, stopping when you walk in"
+ },
+ {
+  "id": "MC37",
+  "name": "Polished black derbies",
+  "for": "him",
+  "slot": "shoes",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "FORMAL"
+  ],
+  "setting": [
+   "GALA",
+   "NIGHT"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Kai stepping out of a car into camera flashes"
+ },
+ {
+  "id": "MC38",
+  "name": "Navy double-breasted suit jacket",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "MIDNIGHT",
+   "TAILORED"
+  ],
+  "setting": [
+   "GALA",
+   "ROOFTOP"
+  ],
+  "class": "SPICE",
+  "pu": [
+   {
+    "cat": "ALLURE",
+    "stars": 1
+   }
+  ],
+  "memory": "Kai leaning close to whisper something, not touching you"
+ },
+ {
+  "id": "MC39",
+  "name": "Black turtleneck",
+  "for": "him",
+  "slot": "shirt",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SLEEK"
+  ],
+  "setting": [
+   "NIGHT",
+   "CASUAL"
+  ],
+  "class": "ACHE",
+  "pu": [],
+  "memory": "Kai on a dark balcony, alone, rain on the glass"
+ },
+ {
+  "id": "MC40",
+  "name": "Midnight wool overcoat",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "MIDNIGHT"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "NIGHT"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Kai holding an umbrella over you, getting soaked himself"
+ },
+ {
+  "id": "MC41",
+  "name": "Pleated navy trousers",
+  "for": "him",
+  "slot": "pants",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "MIDNIGHT",
+   "TAILORED"
+  ],
+  "setting": [
+   "GALA",
+   "CASUAL"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Kai at your old childhood swing set, sitting on the too-small seat"
+ },
+ {
+  "id": "MC42",
+  "name": "Velvet slippers",
+  "for": "him",
+  "slot": "shoes",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SLEEK",
+   "SILK"
+  ],
+  "setting": [
+   "COSY",
+   "NIGHT"
+  ],
+  "class": "SPICE",
+  "pu": [],
+  "memory": "Kai in his penthouse kitchen at 2 a.m., making you pasta"
+ },
+ {
+  "id": "MC43",
+  "name": "White silk dress shirt",
+  "for": "him",
+  "slot": "shirt",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SILK",
+   "FORMAL"
+  ],
+  "setting": [
+   "GALA",
+   "NIGHT"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Kai's tie undone, top button open, laughing for once"
+ },
+ {
+  "id": "MC44",
+  "name": "Black leather jacket",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SLEEK",
+   "MIDNIGHT"
+  ],
+  "setting": [
+   "NIGHT",
+   "STREET"
+  ],
+  "class": "SPICE",
+  "pu": [
+   {
+    "cat": "POISE",
+    "stars": 1
+   }
+  ],
+  "memory": "Kai on a motorbike, tossing you the spare helmet"
+ },
+ {
+  "id": "MC45",
+  "name": "Grey cashmere joggers",
+  "for": "him",
+  "slot": "pants",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SLEEK"
+  ],
+  "setting": [
+   "COSY",
+   "CASUAL"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Kai on his couch with a telescope manual, glasses on"
+ },
+ {
+  "id": "MC46",
+  "name": "Navy suede loafers",
+  "for": "him",
+  "slot": "shoes",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "MIDNIGHT"
+  ],
+  "setting": [
+   "CASUAL",
+   "ROOFTOP"
+  ],
+  "class": "SWEET",
+  "pu": [],
+  "memory": "Kai skipping a board meeting to walk with you"
+ },
+ {
+  "id": "MC47",
+  "name": "Navy silk pyjama shirt",
+  "for": "him",
+  "slot": "shirt",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SILK",
+   "MIDNIGHT"
+  ],
+  "setting": [
+   "COSY",
+   "NIGHT"
+  ],
+  "class": "SPICE",
+  "pu": [],
+  "memory": "Kai half-asleep, reaching for you in the dark"
+ },
+ {
+  "id": "MC48",
+  "name": "Charcoal dinner jacket",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "FORMAL"
+  ],
+  "setting": [
+   "GALA",
+   "NIGHT"
+  ],
+  "class": "ACHE",
+  "pu": [],
+  "memory": "Kai at his father's empty desk, hand on the chair"
+ },
+ {
+  "id": "MC49",
+  "name": "Midnight tux trousers",
+  "for": "him",
+  "slot": "pants",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "MIDNIGHT",
+   "FORMAL"
+  ],
+  "setting": [
+   "GALA",
+   "ROOFTOP"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Kai straightening your necklace before you walk in"
+ },
+ {
+  "id": "MC50",
+  "name": "Black Chelsea boots",
+  "for": "him",
+  "slot": "shoes",
+  "guy": "KAI",
+  "rarity": "common",
+  "taste": [
+   "SLEEK"
+  ],
+  "setting": [
+   "STREET",
+   "NIGHT"
+  ],
+  "class": "ACHE",
+  "pu": [],
+  "memory": "Kai walking away in the rain, then stopping"
+ },
+ {
+  "id": "R01",
+  "name": "Aurora Print Slip Dress",
+  "for": "her",
+  "slot": "dress",
+  "guy": "THEO",
+  "rarity": "rare",
+  "taste": [
+   "ARTSY",
+   "SILK"
+  ],
+  "setting": [
+   "NIGHT",
+   "ROOFTOP"
+  ],
+  "class": "SWEET",
+  "pu": [
+   {
+    "cat": "TENDER",
+    "stars": 2
+   }
+  ],
+  "memory": null
+ },
+ {
+  "id": "R02",
+  "name": "Midnight Mural Hoodie",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "THEO",
+  "rarity": "rare",
+  "taste": [
+   "VINTAGE",
+   "ARTSY"
+  ],
+  "setting": [
+   "NIGHT",
+   "STREET"
+  ],
+  "class": "SPICE",
+  "pu": [
+   {
+    "cat": "CHAOS",
+    "stars": 2
+   }
+  ],
+  "memory": "Theo and Alicia hide from a patrol in a narrow doorway, his hood over both their heads. She can feel him laughing. He whispers: don't breathe"
+ },
+ {
+  "id": "R03",
+  "name": "Peach Silk Kimono",
+  "for": "her",
+  "slot": "jacket",
+  "guy": "THEO",
+  "rarity": "rare",
+  "taste": [
+   "PASTEL",
+   "SILK"
+  ],
+  "setting": [
+   "ROOFTOP",
+   "COSY"
+  ],
+  "class": "DEVOTED",
+  "pu": [],
+  "memory": "Morning on Theo's roof. He shows her the one painting he will never sell: her, asleep, from a night she doesn't remember"
+ },
+ {
+  "id": "R04",
+  "name": "Paint-Kissed Overalls",
+  "for": "him",
+  "slot": "pants",
+  "guy": "THEO",
+  "rarity": "rare",
+  "taste": [
+   "ARTSY",
+   "LINEN"
+  ],
+  "setting": [
+   "STREET",
+   "CASUAL"
+  ],
+  "class": "SPICE",
+  "pu": [
+   {
+    "cat": "ALLURE",
+    "stars": 3
+   }
+  ],
+  "memory": "Theo paints a small aurora on her wrist with his finger. Then on her collarbone. He asks if he should stop. She says no"
+ },
+ {
+  "id": "R05",
+  "name": "Varsity Formal Tux",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "DANIEL",
+  "rarity": "rare",
+  "taste": [
+   "TAILORED",
+   "CLASSIC"
+  ],
+  "setting": [
+   "GALA",
+   "CAMPUS"
+  ],
+  "class": "ACHE",
+  "pu": [
+   {
+    "cat": "TENDER",
+    "stars": 1
+   }
+  ],
+  "memory": "Junior formal. Daniel came with someone else; they break up by the end of the night. He catches Alicia's eye across the room and mouths: save me"
+ },
+ {
+  "id": "R06",
+  "name": "Library Cashmere Wrap",
+  "for": "her",
+  "slot": "jacket",
+  "guy": "DANIEL",
+  "rarity": "rare",
+  "taste": [
+   "KNIT",
+   "WARM"
+  ],
+  "setting": [
+   "COSY",
+   "CAMPUS"
+  ],
+  "class": "SWEET",
+  "pu": [
+   {
+    "cat": "POISE",
+    "stars": 2
+   }
+  ],
+  "memory": "Finals week, 3 a.m., the library. Daniel falls asleep on her shoulder. She stays still for an hour so she doesn't wake him"
+ },
+ {
+  "id": "R07",
+  "name": "Graduation Day Dress",
+  "for": "her",
+  "slot": "dress",
+  "guy": "DANIEL",
+  "rarity": "rare",
+  "taste": [
+   "CLASSIC",
+   "TAILORED"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "GALA"
+  ],
+  "class": "DEVOTED",
+  "pu": [
+   {
+    "cat": "TENDER",
+    "stars": 3
+   }
+  ],
+  "memory": "Graduation. Daniel finds her in the crowd, caps flying. He starts to say he's been in love with her since freshman year, and her friends drag her away"
+ },
+ {
+  "id": "R08",
+  "name": "Vellistra Gala Gown",
+  "for": "her",
+  "slot": "dress",
+  "guy": "KAI",
+  "rarity": "rare",
+  "taste": [
+   "MIDNIGHT",
+   "SILK"
+  ],
+  "setting": [
+   "GALA",
+   "NIGHT"
+  ],
+  "class": "DEVOTED",
+  "pu": [
+   {
+    "cat": "POISE",
+    "stars": 3
+   }
+  ],
+  "memory": "Kai's first gala. He gives a speech about his father without saying his name. Only Alicia knows. Afterwards he can't speak, and she just holds his hand"
+ },
+ {
+  "id": "R09",
+  "name": "Observatory Coat",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "KAI",
+  "rarity": "rare",
+  "taste": [
+   "MIDNIGHT",
+   "FORMAL"
+  ],
+  "setting": [
+   "OUTDOOR",
+   "ROOFTOP"
+  ],
+  "class": "ACHE",
+  "pu": [
+   {
+    "cat": "EDGE",
+    "stars": 2
+   }
+  ],
+  "memory": "Kai's private observatory. Fifteen years of storm charts on the walls. He says he didn't want her to see it, didn't want her to think he's like his father"
+ },
+ {
+  "id": "R10",
+  "name": "Silk Midnight Shirt",
+  "for": "him",
+  "slot": "shirt",
+  "guy": "KAI",
+  "rarity": "rare",
+  "taste": [
+   "SILK",
+   "SLEEK"
+  ],
+  "setting": [
+   "NIGHT",
+   "ROOFTOP"
+  ],
+  "class": "SPICE",
+  "pu": [
+   {
+    "cat": "ALLURE",
+    "stars": 2
+   }
+  ],
+  "memory": "The elevator stalls between floors. Kai, who controls everything, has no plan. He laughs, really laughs, and doesn't step back when she steps in"
+ },
+ {
+  "id": "L01",
+  "name": "The Proposal Coat",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "DANIEL",
+  "rarity": "legendary",
+  "taste": [
+   "TAILORED",
+   "WARM"
+  ],
+  "setting": [
+   "ROOFTOP",
+   "GALA"
+  ],
+  "class": "DEVOTED",
+  "pu": [
+   {
+    "cat": "TENDER",
+    "stars": 3
+   },
+   {
+    "cat": "POISE",
+    "stars": 3
+   }
+  ],
+  "memory": "Daniel's timeline, years later. Snow on a campus rooftop where they first met. Daniel, older, kneels with no speech at all, just \"It was always you.\" She says yes. The lights of the city go on one by one behind him"
+ },
+ {
+  "id": "L02",
+  "name": "LUMEN's Last Wall",
+  "for": "her",
+  "slot": "dress",
+  "guy": "THEO",
+  "rarity": "legendary",
+  "taste": [
+   "ARTSY",
+   "PASTEL"
+  ],
+  "setting": [
+   "NIGHT",
+   "STREET"
+  ],
+  "class": "SPICE",
+  "pu": [
+   {
+    "cat": "ALLURE",
+    "stars": 3
+   },
+   {
+    "cat": "CHAOS",
+    "stars": 3
+   }
+  ],
+  "memory": "Night. A giant mural of the two of them across a whole building. Sirens. Theo unmasks in front of the crowd and kisses her as the police lights wash over them. He doesn't run this time"
+ },
+ {
+  "id": "L03",
+  "name": "The Storm Tuxedo",
+  "for": "him",
+  "slot": "jacket",
+  "guy": "KAI",
+  "rarity": "legendary",
+  "taste": [
+   "MIDNIGHT",
+   "FORMAL"
+  ],
+  "setting": [
+   "ROOFTOP",
+   "GALA"
+  ],
+  "class": "ACHE",
+  "pu": [
+   {
+    "cat": "EDGE",
+    "stars": 3
+   },
+   {
+    "cat": "TENDER",
+    "stars": 3
+   }
+  ],
+  "memory": "Kai's glass rooftop under a faint aurora. He finally says it, every word he never let himself say, the way his father never did. The aurora flares as he kisses her"
+ }
+]

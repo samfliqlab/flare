@@ -1,0 +1,2904 @@
+{
+ "episodes": {
+  "OP00": {
+   "id": "OP00",
+   "title": "Storm Day",
+   "timeline": "MAIN",
+   "nodes": [
+    {
+     "t": "scene",
+     "id": "OP00.1",
+     "loc": "FIELD_PAST",
+     "time": "night, 15 years ago"
+    },
+    {
+     "t": "place",
+     "code": "OP00.1.1",
+     "name": "Fifteen years ago"
+    },
+    {
+     "t": "img",
+     "code": "OP00.1.1",
+     "text": "Flashback. Young Alicia (8) and her mom Maya lie in a field under a green and violet aurora."
+    },
+    {
+     "t": "nar",
+     "text": "I was eight. A solar storm hit Earth, and the sky over our town turned green."
+    },
+    {
+     "t": "nar",
+     "text": "Mom and I were lying in the field behind our house, watching it."
+    },
+    {
+     "t": "img",
+     "code": "OP00.1.2",
+     "text": "Close on Maya, smiling at young Alicia, aurora light on her face."
+    },
+    {
+     "t": "say",
+     "who": "MAYA",
+     "tone": "",
+     "text": "Remember this, mija. You don't have to choose what looks right. You choose what you want."
+    },
+    {
+     "t": "img",
+     "code": "OP00.1.3",
+     "text": "Maya glows. Young Alicia reaches for her."
+    },
+    {
+     "t": "nar",
+     "text": "Then Mom started to glow. And then she was gone."
+    },
+    {
+     "t": "nar",
+     "text": "The police said she walked out on us. Nobody believed what I saw. Kids make things up."
+    },
+    {
+     "t": "placeholder",
+     "code": "OP00.1.1",
+     "text": "Cinematic of this scene replaces OP00.1 when ready."
+    },
+    {
+     "t": "fx",
+     "fx": "FADE",
+     "note": ""
+    },
+    {
+     "t": "scene",
+     "id": "OP00.2",
+     "loc": "ALICIA_APT_BEDROOM",
+     "time": "dawn"
+    },
+    {
+     "t": "place",
+     "code": "ESTAB.ALICIA_APT_BEDROOM",
+     "name": "Alicia's apartment · Brooklyn"
+    },
+    {
+     "t": "img",
+     "code": "OP00.2.1",
+     "text": "Close on Alicia (Alicia.2) waking with a gasp, morning light, phone buzzing on the pillow."
+    },
+    {
+     "t": "nar",
+     "text": "The same dream again. I've had it since I was eight."
+    },
+    {
+     "t": "img",
+     "code": "OP00.N1",
+     "text": "A small TV on the dresser: a morning news anchor, and behind her a graphic of the sun throwing out a huge flare."
+    },
+    {
+     "t": "say",
+     "who": "NEWS",
+     "tone": "",
+     "text": "Good morning, New York. Tonight, the biggest solar storm in over a hundred years hits Earth."
+    },
+    {
+     "t": "say",
+     "who": "NEWS",
+     "tone": "",
+     "text": "The northern lights will be visible right over the city. Power companies are on alert."
+    },
+    {
+     "t": "nar",
+     "text": "A solar storm. The first one this big since the night Mom disappeared."
+    },
+    {
+     "t": "choice",
+     "id": "OP00.C0",
+     "date": false,
+     "options": [
+      {
+       "id": "A",
+       "text": "Turn it up.",
+       "effects": []
+      },
+      {
+       "id": "B",
+       "text": "Turn it off.",
+       "effects": []
+      }
+     ],
+     "pu": null,
+     "roll": false,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "NEWS",
+        "tone": "",
+        "text": "Experts say the last storm this strong was fifteen years ago. That night, several people were reported missing."
+       }
+      ],
+      "B": [
+       {
+        "t": "nar",
+        "text": "I don't need the news. I remember exactly what a storm like that looks like."
+       }
+      ]
+     }
+    },
+    {
+     "t": "nar",
+     "text": "Tonight I'm going to be outside, looking up. Whatever happens."
+    },
+    {
+     "t": "scene",
+     "id": "OP00.3",
+     "loc": "LITTLE_BEAN",
+     "time": "morning"
+    },
+    {
+     "t": "place",
+     "code": "ESTAB.LITTLE_BEAN",
+     "name": "Little Bean Cafe"
+    },
+    {
+     "t": "img",
+     "code": "OP00.3.1",
+     "text": "Kai (Kai.main1) already at their usual table, two cups waiting. He looks up, half-smile."
+    },
+    {
+     "t": "say",
+     "who": "KAI",
+     "tone": "",
+     "text": "Oat latte, extra shot. You look like you didn't sleep."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "I slept. I had the dream again."
+    },
+    {
+     "t": "say",
+     "who": "KAI",
+     "tone": "",
+     "text": "The field?"
+    },
+    {
+     "t": "nar",
+     "text": "Kai is my oldest friend. He was in the field that night too, with his dad."
+    },
+    {
+     "t": "nar",
+     "text": "He's the only person who never told me I made it up."
+    },
+    {
+     "t": "say",
+     "who": "KAI",
+     "tone": "",
+     "text": "It's the storm. Everyone's talking about it. My dad's locked himself in his office with the blinds down. He does that every time there's a big one."
+    },
+    {
+     "t": "choice",
+     "id": "OP00.C1",
+     "date": false,
+     "options": [
+      {
+       "id": "A",
+       "text": "“Do you want me to come check on him?”",
+       "effects": []
+      },
+      {
+       "id": "B",
+       "text": "“Come watch it with me tonight. Like when we were kids.”",
+       "effects": []
+      }
+     ],
+     "pu": null,
+     "roll": false,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "KAI",
+        "tone": "",
+        "text": "No. He'd hate that. But thank you."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "KAI",
+        "tone": "",
+        "text": "I can't. You already have plans."
+       }
+      ]
+     }
+    },
+    {
+     "t": "say",
+     "who": "KAI",
+     "tone": "",
+     "text": "Daniel's been texting me about rooftop lighting all week. He's planned something big for you tonight."
+    },
+    {
+     "t": "nar",
+     "text": "Something big? Daniel and I have been together six years. Is he going to..."
+    },
+    {
+     "t": "say",
+     "who": "KAI",
+     "tone": "",
+     "text": "Wear something warm. It's going to be a big night."
+    },
+    {
+     "t": "nar",
+     "text": "He doesn't look happy about it. I don't ask why."
+    },
+    {
+     "t": "scene",
+     "id": "OP00.4",
+     "loc": "ASTRA_STUDIO",
+     "time": "late morning"
+    },
+    {
+     "t": "place",
+     "code": "ESTAB.ASTRA_STUDIO",
+     "name": "Astra Studio · Brooklyn"
+    },
+    {
+     "t": "img",
+     "code": "OP00.4.1",
+     "text": "Bright Brooklyn studio, mannequins in Alicia's storm collection."
+    },
+    {
+     "t": "nar",
+     "text": "This is my studio. My first collection launches next week. It's all about the storm I saw as a kid."
+    },
+    {
+     "t": "img",
+     "code": "OP00.4.2",
+     "text": "Theo (Theo.main1) leans in the doorway holding a flat portfolio."
+    },
+    {
+     "t": "say",
+     "who": "THEO",
+     "tone": "",
+     "text": "Delivery for the woman who's been staring at the sun all week."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "You're not supposed to stare at the sun, Theo."
+    },
+    {
+     "t": "say",
+     "who": "THEO",
+     "tone": "",
+     "text": "Then stop being so bright. Open it."
+    },
+    {
+     "t": "nar",
+     "text": "Theo prints the fabrics for my collection. Everyone at the studio calls him my work husband."
+    },
+    {
+     "t": "pull",
+     "kind": "GIFT",
+     "fixed": "R01"
+    },
+    {
+     "t": "say",
+     "who": "THEO",
+     "tone": "",
+     "text": "I painted the print at four in the morning. I couldn't stop picturing you in it."
+    },
+    {
+     "t": "choice",
+     "id": "OP00.C2",
+     "date": false,
+     "options": [
+      {
+       "id": "A",
+       "text": "“It's perfect. Don't let it go to your head.”",
+       "effects": []
+      },
+      {
+       "id": "B",
+       "text": "“Four in the morning? Theo, you need to sleep.”",
+       "effects": []
+      }
+     ],
+     "pu": null,
+     "roll": false,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "THEO",
+        "tone": "",
+        "text": "Too late. Straight to my head."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "THEO",
+        "tone": "",
+        "text": "Sleep is for people who don't love their work."
+       }
+      ]
+     }
+    },
+    {
+     "t": "scene",
+     "id": "OP00.5",
+     "loc": "ASTRA_STUDIO",
+     "time": "afternoon"
+    },
+    {
+     "t": "img",
+     "code": "OP00.5.1",
+     "text": "A fit model stands on the studio platform. Racks wheeled in behind her."
+    },
+    {
+     "t": "nar",
+     "text": "The press preview is at five. I need one look to open the show."
+    },
+    {
+     "t": "nar",
+     "text": "The theme is the storm. Dark, sleek and a little dangerous."
+    },
+    {
+     "t": "system",
+     "op": "grantBasics"
+    },
+    {
+     "t": "date",
+     "id": "TUT01"
+    },
+    {
+     "t": "result",
+     "branches": {
+      "ANY": [
+       {
+        "t": "say",
+        "who": "ALICIA",
+        "tone": "",
+        "text": "That's it. That's the storm."
+       }
+      ]
+     }
+    },
+    {
+     "t": "scene",
+     "id": "OP00.6",
+     "loc": "ASTRA_STUDIO",
+     "time": "dusk"
+    },
+    {
+     "t": "img",
+     "code": "OP00.6.1",
+     "text": "Daniel (Daniel.main1) in the studio doorway, nervous smile, holding a thermos and a wool blanket."
+    },
+    {
+     "t": "say",
+     "who": "DANIEL",
+     "tone": "",
+     "text": "Hey. You ready? I have a rooftop. And snacks. And a blanket, because you always forget to be cold until you're freezing."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "You planned something."
+    },
+    {
+     "t": "say",
+     "who": "DANIEL",
+     "tone": "",
+     "text": "I plan everything. That's my whole thing."
+    },
+    {
+     "t": "nar",
+     "text": "Daniel lent me a pen in the second week of college and never asked for it back. We've been together ever since. Six years."
+    },
+    {
+     "t": "choice",
+     "id": "OP00.C3",
+     "date": false,
+     "options": [
+      {
+       "id": "A",
+       "text": "Kiss his cheek. ”Lead the way.”",
+       "effects": []
+      },
+      {
+       "id": "B",
+       "text": "“Snacks, plural? Okay, I'm in.”",
+       "effects": []
+      }
+     ],
+     "pu": null,
+     "roll": false,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "DANIEL",
+        "tone": "",
+        "text": "Okay. Wow. Okay, follow me."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "DANIEL",
+        "tone": "",
+        "text": "Plural. I'm not an amateur."
+       }
+      ]
+     }
+    },
+    {
+     "t": "scene",
+     "id": "OP00.7",
+     "loc": "BLOOM_TERRACE",
+     "time": "night"
+    },
+    {
+     "t": "place",
+     "code": "ESTAB.BLOOM_TERRACE",
+     "name": "Bloom Terrace · that night"
+    },
+    {
+     "t": "img",
+     "code": "OP00.7.1",
+     "text": "Wide. Fairy-lit rooftop garden, Brooklyn skyline. The sky is starting to ripple green. Alicia wrapped in the blanket."
+    },
+    {
+     "t": "nar",
+     "text": "The storm starts just after nine. The whole sky turns green, then violet."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "Daniel. Look. It's happening."
+    },
+    {
+     "t": "img",
+     "code": "OP00.7.2",
+     "text": "Close on Alicia, aurora light on her face, eyes wet."
+    },
+    {
+     "t": "nar",
+     "text": "It looks exactly like the night Mom disappeared."
+    },
+    {
+     "t": "img",
+     "code": "OP00.7.3",
+     "text": "Low angle. Daniel (Daniel.1) down on one knee, ring box open, hands shaking."
+    },
+    {
+     "t": "say",
+     "who": "DANIEL",
+     "tone": "",
+     "text": "I had a whole speech. But honestly... Alicia, will you marry me?"
+    },
+    {
+     "t": "nar",
+     "text": "Six years. A ring. Everything I ever planned."
+    },
+    {
+     "t": "nar",
+     "text": "So why can't I breathe?"
+    },
+    {
+     "t": "fx",
+     "fx": "FLICKER",
+     "note": ""
+    },
+    {
+     "t": "img",
+     "code": "OP00.7.4",
+     "text": "Same angle. It is Kai on one knee now, in a tux, ring box open."
+    },
+    {
+     "t": "say",
+     "who": "KAI",
+     "tone": "",
+     "text": "Alicia. Marry me."
+    },
+    {
+     "t": "fx",
+     "fx": "GLITCH",
+     "note": ""
+    },
+    {
+     "t": "img",
+     "code": "OP00.N2",
+     "text": "Close on Alicia, shocked, the aurora pulsing, looking down at whoever is kneeling."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "Whoa. What the hell? What's happening?"
+    },
+    {
+     "t": "nar",
+     "text": "That was Kai. Kai, in a tux, proposing to me. That's not possible."
+    },
+    {
+     "t": "fx",
+     "fx": "FLICKER",
+     "note": ""
+    },
+    {
+     "t": "img",
+     "code": "OP00.7.5",
+     "text": "Same angle. Theo on one knee, barefoot on the gravel, smiling like he already knows the answer."
+    },
+    {
+     "t": "say",
+     "who": "THEO",
+     "tone": "",
+     "text": "There you are. Say yes."
+    },
+    {
+     "t": "fx",
+     "fx": "GLITCH",
+     "note": ""
+    },
+    {
+     "t": "img",
+     "code": "OP00.7.6",
+     "text": "Back to Daniel, confused, still kneeling. The aurora above pulses white."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "I... I don't..."
+    },
+    {
+     "t": "fx",
+     "fx": "FLASH",
+     "note": ""
+    },
+    {
+     "t": "fx",
+     "fx": "CRACK3",
+     "note": ""
+    },
+    {
+     "t": "stab",
+     "op": "set",
+     "n": 50,
+     "note": "hidden until the hub"
+    },
+    {
+     "t": "scene",
+     "id": "OP00.8",
+     "loc": "SPLIT_SCREEN",
+     "time": "n/a"
+    },
+    {
+     "t": "img",
+     "code": "OP00.8.1",
+     "text": "The screen shatters into three shards. Left shard: Daniel's face, younger, laughing. Middle shard: Theo's face, hood half up, paint on his cheek. Right shard: Kai's face, serious, city lights behind him."
+    },
+    {
+     "t": "nar",
+     "text": "Three faces. Three lives. And somehow, all of them are mine."
+    },
+    {
+     "t": "system",
+     "op": "split"
+    }
+   ]
+  },
+  "HUB00": {
+   "id": "HUB00",
+   "title": "Something Followed Me Home",
+   "timeline": "MAIN",
+   "nodes": [
+    {
+     "t": "scene",
+     "id": "HUB00.1",
+     "loc": "BLOOM_TERRACE",
+     "time": "night"
+    },
+    {
+     "t": "fx",
+     "fx": "FLASH",
+     "note": ""
+    },
+    {
+     "t": "timeline",
+     "guy": "MAIN"
+    },
+    {
+     "t": "img",
+     "code": "HUB00.1.1",
+     "text": "Back on the rooftop. Daniel still kneeling, ring box open, the aurora fading."
+    },
+    {
+     "t": "nar",
+     "text": "I'm back on the roof. Daniel is still kneeling. Here, only a few seconds have passed."
+    },
+    {
+     "t": "nar",
+     "text": "But I just lived a whole other life. And I remember every second of it."
+    },
+    {
+     "t": "say",
+     "who": "DANIEL",
+     "tone": "",
+     "text": "Ally? You're shaking. Is that a no? Is it too soon?"
+    },
+    {
+     "t": "choice",
+     "id": "HUB00.C1",
+     "date": false,
+     "options": [
+      {
+       "id": "A",
+       "text": "“I need a minute. I'm so sorry.”",
+       "effects": []
+      },
+      {
+       "id": "B",
+       "text": "“Don't move. I'll be right back.”",
+       "effects": []
+      }
+     ],
+     "pu": null,
+     "roll": false,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "DANIEL",
+        "tone": "",
+        "text": "Okay. Take a minute. Take ten. I'll be here."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "DANIEL",
+        "tone": "",
+        "text": "Ally, wait!"
+       }
+      ]
+     }
+    },
+    {
+     "t": "img",
+     "code": "HUB00.1.2",
+     "text": "Alicia runs for the stairwell door, blanket falling off. Daniel half-stands, ring still open."
+    },
+    {
+     "t": "scene",
+     "id": "HUB00.2",
+     "loc": "ASTRA_HALLWAY",
+     "time": "night"
+    },
+    {
+     "t": "place",
+     "code": "ESTAB.ASTRA_HALLWAY",
+     "name": "Astra Studio · the hallway"
+    },
+    {
+     "t": "img",
+     "code": "HUB00.2.1",
+     "text": "Shaky POV down the dark studio hallway, lights flickering."
+    },
+    {
+     "t": "fx",
+     "fx": "SHAKE",
+     "note": ""
+    },
+    {
+     "t": "nar",
+     "text": "My studio is two floors down. I need a locked door and five minutes to think."
+    },
+    {
+     "t": "scene",
+     "id": "HUB00.3",
+     "loc": "ASTRA_STUDIO",
+     "time": "night"
+    },
+    {
+     "t": "place",
+     "code": "ESTAB.ASTRA_STUDIO",
+     "name": "Astra Studio · that night"
+    },
+    {
+     "t": "img",
+     "code": "HUB00.3.1",
+     "text": "Alicia back against the closed door, sliding to the floor. The studio is dark."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "Okay. Breathe. There's a logical explanation for this."
+    },
+    {
+     "t": "fx",
+     "fx": "HUM",
+     "note": "rising"
+    },
+    {
+     "t": "img",
+     "code": "HUB00.3.2",
+     "text": "A spark of green-gold light peels out of Alicia's chest and hovers at eye level."
+    },
+    {
+     "t": "say",
+     "who": "FRAGMENT",
+     "tone": "",
+     "text": "Oh. Hi. Whoa. You're big."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "I'm having a stroke."
+    },
+    {
+     "t": "say",
+     "who": "FRAGMENT",
+     "tone": "",
+     "text": "I don't think so? Honestly, I don't know. I just got here."
+    },
+    {
+     "t": "choice",
+     "id": "HUB00.C2",
+     "date": false,
+     "options": [
+      {
+       "id": "A",
+       "text": "“What ARE you?”",
+       "effects": []
+      },
+      {
+       "id": "B",
+       "text": "Throw a fabric swatch at it.",
+       "effects": []
+      }
+     ],
+     "pu": null,
+     "roll": false,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "FRAGMENT",
+        "tone": "",
+        "text": "I don't know. I was hoping you'd know."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "FRAGMENT",
+        "tone": "",
+        "text": "Ow. Okay. I don't know what I am either, so that's fair."
+       }
+      ]
+     }
+    },
+    {
+     "t": "scene",
+     "id": "HUB00.4",
+     "loc": "ASTRA_STUDIO",
+     "time": "night"
+    },
+    {
+     "t": "say",
+     "who": "FRAGMENT",
+     "tone": "",
+     "text": "The light in the sky tonight. I was in it. Then I fell out of it, and into you."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "Into me?"
+    },
+    {
+     "t": "say",
+     "who": "FRAGMENT",
+     "tone": "",
+     "text": "Don't ask me how. I don't remember anything before the storm. Not my name. Not what I am. Nothing."
+    },
+    {
+     "t": "say",
+     "who": "FRAGMENT",
+     "tone": "",
+     "text": "Except one thing. It came back while you were in that other life just now. Want to see?"
+    },
+    {
+     "t": "system",
+     "op": "unlockMemory",
+     "id": "M00"
+    },
+    {
+     "t": "memory",
+     "id": "M00",
+     "nodes": [
+      {
+       "t": "img",
+       "code": "HUB00.4.1",
+       "text": "POV from inside the light. The rooftop below, frozen. Alicia glowing, cracking into three beams. A spark dives toward her."
+      },
+      {
+       "t": "say",
+       "who": "FRAGMENT",
+       "tone": "V.O.",
+       "text": "Falling. Light everywhere. Her. And one thought: not again."
+      }
+     ]
+    },
+    {
+     "t": "say",
+     "who": "FRAGMENT",
+     "tone": "",
+     "text": "\"Not again.\" I have no idea what that means. But I want to."
+    },
+    {
+     "t": "nar",
+     "text": "Not again. Mom vanished in a storm just like this one."
+    },
+    {
+     "t": "scene",
+     "id": "HUB00.5",
+     "loc": "ASTRA_STUDIO",
+     "time": "night"
+    },
+    {
+     "t": "img",
+     "code": "HUB00.5.1",
+     "text": "The studio lights up around them: racks, corkboard, three portrait frames, a cracked glass meter."
+    },
+    {
+     "t": "say",
+     "who": "FRAGMENT",
+     "tone": "",
+     "text": "Here's the thing. Before you jumped, I had nothing. Now I have that."
+    },
+    {
+     "t": "say",
+     "who": "FRAGMENT",
+     "tone": "",
+     "text": "So I think when you jump, I remember. And when you get close to one of them, I feel... brighter. Maybe that brings more back."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "You want me to keep doing this? I just lived a whole other life by accident."
+    },
+    {
+     "t": "say",
+     "who": "FRAGMENT",
+     "tone": "",
+     "text": "And how was he?"
+    },
+    {
+     "t": "choice",
+     "id": "HUB00.C3",
+     "date": false,
+     "options": [
+      {
+       "id": "A",
+       "text": "“...Actually, kind of wonderful.”",
+       "effects": []
+      },
+      {
+       "id": "B",
+       "text": "“That's not the point.”",
+       "effects": []
+      }
+     ],
+     "pu": null,
+     "roll": false,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "FRAGMENT",
+        "tone": "",
+        "text": "See? Everybody wins."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "FRAGMENT",
+        "tone": "",
+        "text": "That's a yes. I'm made of light, not stupid."
+       }
+      ]
+     }
+    },
+    {
+     "t": "stab",
+     "op": "show"
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "And what's that? The cracked glass on the wall?"
+    },
+    {
+     "t": "say",
+     "who": "FRAGMENT",
+     "tone": "",
+     "text": "No idea. It showed up when we got here. It says Timeline Stability."
+    },
+    {
+     "t": "say",
+     "who": "FRAGMENT",
+     "tone": "",
+     "text": "It was at a hundred when I fell. Now it's not. If the timelines break down, something bad happens. I can feel it."
+    },
+    {
+     "t": "system",
+     "op": "hubTutorial",
+     "steps": [
+      "Portraits: Tap a portrait to enter his timeline.",
+      "Wardrobe: Your outfits. Pull for more here. Outfits from his timeline carry memories of him.",
+      "Memory Board: Memories you've unlocked. Wearing his memories on a date helps.",
+      "Stability: Great dates push it up. Bad dates push it down."
+     ]
+    },
+    {
+     "t": "say",
+     "who": "FRAGMENT",
+     "tone": "",
+     "text": "So. You go see them. I get my memories back. Deal?"
+    },
+    {
+     "t": "scene",
+     "id": "HUB00.6",
+     "loc": "ASTRA_STUDIO",
+     "time": "night"
+    },
+    {
+     "t": "img",
+     "code": "HUB00.6.1",
+     "text": "Two of the three portraits glow. Knocking on the studio door, soft."
+    },
+    {
+     "t": "say",
+     "who": "DANIEL",
+     "tone": "O.S.",
+     "text": "Ally? I'm not mad. I'm just out here. Whenever you're ready."
+    },
+    {
+     "t": "say",
+     "who": "FRAGMENT",
+     "tone": "",
+     "text": "Sweet. Not now, though. Pick a life."
+    },
+    {
+     "t": "nar",
+     "text": "I came down here to stop this. Instead, I'm deciding who to see first."
+    },
+    {
+     "t": "system",
+     "op": "toHub"
+    },
+    {
+     "t": "end"
+    }
+   ]
+  },
+  "D01": {
+   "id": "D01",
+   "title": "Freshers Formal",
+   "timeline": "DANIEL",
+   "nodes": [
+    {
+     "t": "scene",
+     "id": "D01.1",
+     "loc": "DORM_HALL",
+     "time": "afternoon, 6 years ago"
+    },
+    {
+     "t": "timeline",
+     "guy": "DANIEL"
+    },
+    {
+     "t": "place",
+     "code": "ESTAB.DORM_HALL",
+     "name": "Campus dorms · freshman week, six years ago"
+    },
+    {
+     "t": "fx",
+     "fx": "GLITCH",
+     "note": ""
+    },
+    {
+     "t": "img",
+     "code": "D01.1.1",
+     "text": "A crowded dorm hallway, moving boxes everywhere. Alicia (Alicia.college1) holding a box of fabric. A tall guy (Daniel.college1) trips over a box and lands at her feet."
+    },
+    {
+     "t": "nar",
+     "text": "Whoa. What just happened? One second I'm on a rooftop and Daniel is proposing.",
+     "cond": "first"
+    },
+    {
+     "t": "nar",
+     "text": "Now I'm eighteen again, moving into my college dorm. And I remember a whole other life. One where Daniel and I never got together.",
+     "cond": "first"
+    },
+    {
+     "t": "nar",
+     "text": "Both lives are in my head at the same time. And they both feel real.",
+     "cond": "first"
+    },
+    {
+     "t": "nar",
+     "text": "It's happening again. Freshman year, in the life where Daniel and I are just friends.",
+     "cond": "later"
+    },
+    {
+     "t": "say",
+     "who": "DANIEL",
+     "tone": "",
+     "text": "Ow. Okay. That box came out of nowhere."
+    },
+    {
+     "t": "choice",
+     "id": "D01.C1",
+     "date": false,
+     "options": [
+      {
+       "id": "A",
+       "text": "Help him up. ”You okay?”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "DANIEL",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "id": "B",
+       "text": "Laugh. ”That box has been there all day.”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "DANIEL",
+         "n": 2
+        }
+       ]
+      }
+     ],
+     "pu": null,
+     "roll": false,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "DANIEL",
+        "tone": "",
+        "text": "I'm great. Never better. I'm Daniel. I live... (points) right there."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "DANIEL",
+        "tone": "",
+        "text": "Then I have no excuse. I'm Daniel. Hi."
+       }
+      ]
+     }
+    },
+    {
+     "t": "img",
+     "code": "D01.1.2",
+     "text": "Close on Daniel, looking at her a beat too long."
+    },
+    {
+     "t": "nar",
+     "text": "This is the first time I ever met Daniel. In my real life, he lent me a pen a week later, and we got together that same month."
+    },
+    {
+     "t": "nar",
+     "text": "In this life, that never happens. But the way he's looking at me... I didn't notice it the first time. I notice it now."
+    },
+    {
+     "t": "scene",
+     "id": "D01.2",
+     "loc": "DORM_ROOM",
+     "time": "evening"
+    },
+    {
+     "t": "place",
+     "code": "ESTAB.DORM_ROOM",
+     "name": "Alicia and Gwen's dorm room"
+    },
+    {
+     "t": "img",
+     "code": "D01.2.1",
+     "text": "A tiny dorm room, two beds, dresses laid out. Alicia and Gwen (Gwen.1) getting ready. Alicia staring at her phone."
+    },
+    {
+     "t": "nar",
+     "text": "This is Gwen, my roommate. In this life, she's my best friend."
+    },
+    {
+     "t": "nar",
+     "text": "Tonight is the Freshers Formal, the first big party of the year. My high-school boyfriend, Tyler, is supposed to drive up and take me."
+    },
+    {
+     "t": "img",
+     "code": "D01.2.2",
+     "text": "Close on the phone. A text from Tyler: \"cant make it tonight sorry babe\""
+    },
+    {
+     "t": "say",
+     "who": "GWEN",
+     "tone": "",
+     "text": "He did not."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "He did."
+    },
+    {
+     "t": "say",
+     "who": "GWEN",
+     "tone": "",
+     "text": "Okay. You're coming with me and my lab partner. It'll be weird, but it'll be fun weird."
+    },
+    {
+     "t": "img",
+     "code": "D01.2.3",
+     "text": "A knock. Daniel in the open doorway, holding a tie."
+    },
+    {
+     "t": "say",
+     "who": "DANIEL",
+     "tone": "",
+     "text": "Hey. Sorry. Thin walls. I heard. (beat) My date tonight is my laptop. So if you want someone to go with... as friends."
+    },
+    {
+     "t": "choice",
+     "id": "D01.C2",
+     "date": false,
+     "options": [
+      {
+       "id": "A",
+       "text": "“As friends. Yes. Thank you.”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "DANIEL",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "id": "B",
+       "text": "“You were listening through the wall?”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "DANIEL",
+         "n": 2
+        }
+       ]
+      }
+     ],
+     "pu": null,
+     "roll": false,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "DANIEL",
+        "tone": "",
+        "text": "Great. Cool. Great. Eight o'clock?"
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "DANIEL",
+        "tone": "",
+        "text": "In my defence, Gwen is very loud. Eight o'clock?"
+       }
+      ]
+     }
+    },
+    {
+     "t": "img",
+     "code": "D01.2.4",
+     "text": "Daniel leaves. Gwen turns to Alicia, eyebrows up."
+    },
+    {
+     "t": "say",
+     "who": "GWEN",
+     "tone": "",
+     "text": "Hallway guy. Nice."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "It's not like that. He's just being nice."
+    },
+    {
+     "t": "choice",
+     "id": "D01.CA",
+     "date": false,
+     "options": [
+      {
+       "id": "A",
+       "text": "“He's just being nice. Right?”",
+       "effects": []
+      },
+      {
+       "id": "B",
+       "text": "“Okay, he's a little cute.”",
+       "effects": []
+      }
+     ],
+     "pu": null,
+     "roll": false,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "GWEN",
+        "tone": "",
+        "text": "Sure. Guys always offer their whole night to be nice."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "GWEN",
+        "tone": "",
+        "text": "A little? Al, he looked at you like you invented the sun."
+       }
+      ]
+     }
+    },
+    {
+     "t": "nar",
+     "text": "In my real life, I never went to this formal. I stayed in and waited for Tyler to call. He never did."
+    },
+    {
+     "t": "nar",
+     "text": "This time I'm going. And I want to look good."
+    },
+    {
+     "t": "pull",
+     "kind": "FREE"
+    },
+    {
+     "t": "date",
+     "id": "D01"
+    },
+    {
+     "t": "result",
+     "branches": {
+      "HIGH": [
+       {
+        "t": "img",
+        "code": "D01.2.5",
+        "text": "Daniel at the bottom of the dorm stairs in a slightly too-big suit. He looks up and forgets what he was going to say."
+       },
+       {
+        "t": "say",
+        "who": "DANIEL",
+        "tone": "",
+        "text": "Oh. Wow. Okay. Hi. You look... hi."
+       }
+      ],
+      "PASS": [
+       {
+        "t": "img",
+        "code": "D01.2.6",
+        "text": "Same, Daniel smiles warmly."
+       },
+       {
+        "t": "say",
+        "who": "DANIEL",
+        "tone": "",
+        "text": "Look at you. Okay, now I'm underdressed."
+       }
+      ],
+      "FAIL": [
+       {
+        "t": "say",
+        "who": "DANIEL",
+        "tone": "",
+        "text": "You look great. You might be cold, though?"
+       },
+       {
+        "t": "nar",
+        "text": "He's right. Let me try again."
+       },
+       {
+        "t": "replayDate",
+        "id": "D01"
+       }
+      ]
+     }
+    },
+    {
+     "t": "scene",
+     "id": "D01.3",
+     "loc": "UNION_HALL",
+     "time": "night"
+    },
+    {
+     "t": "place",
+     "code": "ESTAB.UNION_HALL",
+     "name": "Freshers Formal · Student Union"
+    },
+    {
+     "t": "img",
+     "code": "D01.3.1",
+     "text": "Wide. A student union hall with string lights, a bad DJ, a bowl of bright red punch. Freshmen dancing awkwardly."
+    },
+    {
+     "t": "nar",
+     "text": "The Freshers Formal. Three hundred eighteen-year-olds who don't know anyone yet."
+    },
+    {
+     "t": "say",
+     "who": "DANIEL",
+     "tone": "",
+     "text": "Okay. Strategy. We stand near the punch, we look mysterious, and we leave if it gets weird."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "It's already weird."
+    },
+    {
+     "t": "say",
+     "who": "DANIEL",
+     "tone": "",
+     "text": "Then we're doing great."
+    },
+    {
+     "t": "choice",
+     "id": "D01.C3",
+     "date": true,
+     "options": [
+      {
+       "id": "A",
+       "text": "Drag him onto the dance floor.",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "DANIEL",
+         "n": 3
+        }
+       ]
+      },
+      {
+       "id": "B",
+       "text": "“Mysterious by the punch. I'm in.”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "DANIEL",
+         "n": 2
+        }
+       ]
+      }
+     ],
+     "pu": [
+      "EASE",
+      "CHAOS",
+      "TENDER"
+     ],
+     "roll": true,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "DANIEL",
+        "tone": "",
+        "text": "I can't dance. I want that on the record."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "DANIEL",
+        "tone": "",
+        "text": "This punch is mostly sugar. I love it."
+       }
+      ]
+     }
+    },
+    {
+     "t": "img",
+     "code": "D01.3.2",
+     "text": "Daniel dancing badly and not caring, Alicia laughing."
+    },
+    {
+     "t": "nar",
+     "text": "He's a terrible dancer. He doesn't care at all. I'd forgotten how much I loved that about him."
+    },
+    {
+     "t": "scene",
+     "id": "D01.4",
+     "loc": "UNION_HALL",
+     "time": "night"
+    },
+    {
+     "t": "img",
+     "code": "D01.4.1",
+     "text": "A slow song starts. Couples pair off. Daniel and Alicia stand awkwardly at the edge of the floor."
+    },
+    {
+     "t": "say",
+     "who": "DANIEL",
+     "tone": "",
+     "text": "So. Slow song. We could sit this one out. Totally fine. Friends sit out slow songs all the time."
+    },
+    {
+     "t": "choice",
+     "id": "D01.C4",
+     "date": true,
+     "options": [
+      {
+       "id": "A",
+       "text": "“One song. As friends.”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "DANIEL",
+         "n": 3
+        }
+       ]
+      },
+      {
+       "id": "B",
+       "text": "“Let's get some air.”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "DANIEL",
+         "n": 2
+        }
+       ]
+      }
+     ],
+     "pu": [
+      "TENDER",
+      "ALLURE",
+      "POISE"
+     ],
+     "roll": true,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "DANIEL",
+        "tone": "",
+        "text": "As friends. Yeah. Totally."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "DANIEL",
+        "tone": "",
+        "text": "Air. Good. Air is great."
+       }
+      ]
+     }
+    },
+    {
+     "t": "fx",
+     "fx": "FLICKER",
+     "note": ""
+    },
+    {
+     "t": "img",
+     "code": "D01.4.2",
+     "text": "For one frame Daniel is the main-timeline Daniel (Daniel.1), older, kneeling with the ring."
+    },
+    {
+     "t": "stab",
+     "op": "add",
+     "n": -1,
+     "note": "scripted glitch"
+    },
+    {
+     "t": "fx",
+     "fx": "GLITCH",
+     "note": ""
+    },
+    {
+     "t": "img",
+     "code": "D01.4.3",
+     "text": "Back to eighteen-year-old Daniel, puzzled."
+    },
+    {
+     "t": "nar",
+     "text": "For a second he was the other Daniel. Six years older, on the roof, with the ring."
+    },
+    {
+     "t": "say",
+     "who": "DANIEL",
+     "tone": "",
+     "text": "You okay? You looked at me like you'd seen a ghost."
+    },
+    {
+     "t": "scene",
+     "id": "D01.5",
+     "loc": "CAMPUS_QUAD",
+     "time": "night"
+    },
+    {
+     "t": "place",
+     "code": "ESTAB.CAMPUS_QUAD",
+     "name": "The campus quad · after the formal"
+    },
+    {
+     "t": "img",
+     "code": "D01.5.1",
+     "text": "Walking back across a dark quad. Daniel has put his suit jacket over her shoulders."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "Why did you offer? Tonight. You don't even know me."
+    },
+    {
+     "t": "say",
+     "who": "DANIEL",
+     "tone": "",
+     "text": "Everyone should get a good first night. (beat) And I wanted to."
+    },
+    {
+     "t": "choice",
+     "id": "D01.C5",
+     "date": true,
+     "options": [
+      {
+       "id": "A",
+       "text": "“I'm really glad it was you.”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "DANIEL",
+         "n": 3
+        }
+       ]
+      },
+      {
+       "id": "B",
+       "text": "“Same time next year? As friends?”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "DANIEL",
+         "n": 2
+        }
+       ]
+      }
+     ],
+     "pu": [
+      "TENDER",
+      "POISE",
+      "EASE"
+     ],
+     "roll": true,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "DANIEL",
+        "tone": "quiet",
+        "text": "Yeah. Me too."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "DANIEL",
+        "tone": "a little too fast",
+        "text": "Friends. Yeah. Definitely."
+       }
+      ]
+     }
+    },
+    {
+     "t": "nar",
+     "text": "He fell for me today. In the hallway, with a box on his foot."
+    },
+    {
+     "t": "nar",
+     "text": "It's going to take me years to notice. Unless this time, I'm paying attention."
+    },
+    {
+     "t": "stab",
+     "op": "add",
+     "n": -0.5,
+     "note": "episode creep"
+    },
+    {
+     "t": "fx",
+     "fx": "FLASH",
+     "note": ""
+    },
+    {
+     "t": "exitEpisode"
+    },
+    {
+     "t": "end"
+    }
+   ]
+  },
+  "T01": {
+   "id": "T01",
+   "title": "Viral",
+   "timeline": "THEO",
+   "nodes": [
+    {
+     "t": "scene",
+     "id": "T01.1",
+     "loc": "DOYLE_KITCHEN",
+     "time": "morning"
+    },
+    {
+     "t": "timeline",
+     "guy": "THEO"
+    },
+    {
+     "t": "place",
+     "code": "ESTAB.DOYLE_KITCHEN",
+     "name": "The Doyle house · Queens"
+    },
+    {
+     "t": "fx",
+     "fx": "GLITCH",
+     "note": ""
+    },
+    {
+     "t": "img",
+     "code": "T01.1.1",
+     "text": "A warm, cluttered family kitchen. Alicia (Alicia.theo1) at the counter, staring at her phone. Connor (Connor.1) behind her, also staring at his phone."
+    },
+    {
+     "t": "nar",
+     "text": "Whoa. What just happened? One second I'm on a rooftop and Daniel is proposing.",
+     "cond": "first"
+    },
+    {
+     "t": "nar",
+     "text": "Now I'm in a kitchen in Queens, and I remember a whole other life. A family I never had.",
+     "cond": "first"
+    },
+    {
+     "t": "nar",
+     "text": "Both lives are in my head at the same time. And they both feel real.",
+     "cond": "first"
+    },
+    {
+     "t": "nar",
+     "text": "It's happening again. I'm at the Doyles', in the life where I grew up with them.",
+     "cond": "later"
+    },
+    {
+     "t": "nar",
+     "text": "In this life, the Doyles adopted me when I was nine. I'm in my last year of fashion school. And this is my brother, Connor. He's a cop."
+    },
+    {
+     "t": "img",
+     "code": "T01.1.2",
+     "text": "Close on Alicia's phone. A post with 2 million views: a huge mural of a woman's face in green and violet light. Her face. Caption: \"Who is LUMEN's mystery girl?\""
+    },
+    {
+     "t": "nar",
+     "text": "That's my face. Twenty feet tall, on a warehouse in Red Hook."
+    },
+    {
+     "t": "nar",
+     "text": "LUMEN is a street artist. Nobody knows who he is. He paints glowing skies on buildings all over the city, and the police want him badly."
+    },
+    {
+     "t": "say",
+     "who": "CONNOR",
+     "tone": "",
+     "text": "He painted my sister. On a wall. This guy is a menace."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "I've had forty messages since six a.m. Someone asked for my autograph at the bodega."
+    },
+    {
+     "t": "say",
+     "who": "CONNOR",
+     "tone": "",
+     "text": "I'm going to find him, Al. I'm on his case now. Personally."
+    },
+    {
+     "t": "choice",
+     "id": "T01.C1",
+     "date": false,
+     "options": [
+      {
+       "id": "A",
+       "text": "“Good. Find him.”",
+       "effects": []
+      },
+      {
+       "id": "B",
+       "text": "“Why would he paint me? I've never met him.”",
+       "effects": []
+      }
+     ],
+     "pu": null,
+     "roll": false,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "CONNOR",
+        "tone": "",
+        "text": "Oh, I will. Nobody does this to my family."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "CONNOR",
+        "tone": "",
+        "text": "That's what scares me. He knows your face."
+       }
+      ]
+     }
+    },
+    {
+     "t": "scene",
+     "id": "T01.2",
+     "loc": "DOYLE_KITCHEN",
+     "time": "evening"
+    },
+    {
+     "t": "img",
+     "code": "T01.2.1",
+     "text": "Alicia's phone buzzing. A text from Gwen."
+    },
+    {
+     "t": "nar",
+     "text": "Gwen is my best friend from fashion school. She's been setting me up on dates for a year. They never go well."
+    },
+    {
+     "t": "img",
+     "code": "T01.2.2",
+     "text": "Close on the phone. GWEN: \"DO NOT cancel tonight. His name is Theo. He's in my printmaking class. He's cute and he's weird in a good way.\""
+    },
+    {
+     "t": "choice",
+     "id": "T01.CA",
+     "date": false,
+     "options": [
+      {
+       "id": "A",
+       "text": "Text back: ”My face is on a wall. I'm not in a dating mood.”",
+       "effects": []
+      },
+      {
+       "id": "B",
+       "text": "Text back: ”Fine. One drink.”",
+       "effects": []
+      }
+     ],
+     "pu": null,
+     "roll": false,
+     "replies": {
+      "A": [
+       {
+        "t": "nar",
+        "text": "Gwen replies: \"That's exactly why you need a drink. GO.\""
+       }
+      ],
+      "B": [
+       {
+        "t": "nar",
+        "text": "Gwen replies: \"One drink is how all great love stories start.\""
+       }
+      ]
+     }
+    },
+    {
+     "t": "nar",
+     "text": "Fine. One drink. And I'm going to look good doing it."
+    },
+    {
+     "t": "pull",
+     "kind": "FREE"
+    },
+    {
+     "t": "date",
+     "id": "T01"
+    },
+    {
+     "t": "result",
+     "branches": {
+      "HIGH": [
+       {
+        "t": "img",
+        "code": "T01.2.3",
+        "text": "Theo (Theo.T1) at the bar stands up when she walks in. He stares, then grins."
+       },
+       {
+        "t": "say",
+        "who": "THEO",
+        "tone": "",
+        "text": "Gwen undersold you. Massively."
+       }
+      ],
+      "PASS": [
+       {
+        "t": "say",
+        "who": "THEO",
+        "tone": "",
+        "text": "Hey. You came. Gwen said you might bail."
+       }
+      ],
+      "FAIL": [
+       {
+        "t": "say",
+        "who": "THEO",
+        "tone": "",
+        "text": "Hi. You look... like you'd rather be somewhere else."
+       },
+       {
+        "t": "nar",
+        "text": "He's not wrong. Let me try again."
+       },
+       {
+        "t": "replayDate",
+        "id": "T01"
+       }
+      ]
+     }
+    },
+    {
+     "t": "scene",
+     "id": "T01.3",
+     "loc": "BUSHWICK_BAR",
+     "time": "night"
+    },
+    {
+     "t": "place",
+     "code": "ESTAB.BUSHWICK_BAR",
+     "name": "The Low Note · Bushwick"
+    },
+    {
+     "t": "img",
+     "code": "T01.3.1",
+     "text": "A small, dim bar, candles in jars, a record playing. Alicia and Theo in a corner booth. A faint smudge of green paint on his knuckle."
+    },
+    {
+     "t": "nar",
+     "text": "In my other life, Theo is my work husband. In this one, I've never met him before tonight."
+    },
+    {
+     "t": "say",
+     "who": "THEO",
+     "tone": "",
+     "text": "So. Gwen says you're having a weird week."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "My face went viral on the side of a warehouse. My brother is a cop and he's taking it personally. So, yes."
+    },
+    {
+     "t": "say",
+     "who": "THEO",
+     "tone": "careful",
+     "text": "And how do you feel about it? The painting."
+    },
+    {
+     "t": "choice",
+     "id": "T01.C2",
+     "date": true,
+     "options": [
+      {
+       "id": "A",
+       "text": "“Furious. He didn't ask.”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "THEO",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "id": "B",
+       "text": "“Honestly? It's kind of beautiful. Don't tell Connor.”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "THEO",
+         "n": 3
+        }
+       ]
+      }
+     ],
+     "pu": [
+      "EDGE",
+      "CHAOS",
+      "TENDER"
+     ],
+     "roll": true,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "THEO",
+        "tone": "",
+        "text": "Fair. Maybe he didn't know how to find you."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "THEO",
+        "tone": "smiling into his drink",
+        "text": "Your secret's safe."
+       }
+      ]
+     }
+    },
+    {
+     "t": "img",
+     "code": "T01.3.2",
+     "text": "The TV above the bar shows the mural on the news."
+    },
+    {
+     "t": "fx",
+     "fx": "FLICKER",
+     "note": ""
+    },
+    {
+     "t": "img",
+     "code": "T01.3.3",
+     "text": "For one frame, the painted face on the TV changes to Kai's."
+    },
+    {
+     "t": "stab",
+     "op": "add",
+     "n": -1,
+     "note": "scripted glitch"
+    },
+    {
+     "t": "fx",
+     "fx": "GLITCH",
+     "note": ""
+    },
+    {
+     "t": "nar",
+     "text": "For a second, the face on the wall wasn't mine. It was Kai's."
+    },
+    {
+     "t": "say",
+     "who": "THEO",
+     "tone": "",
+     "text": "You okay? You went somewhere just now."
+    },
+    {
+     "t": "choice",
+     "id": "T01.C3",
+     "date": true,
+     "options": [
+      {
+       "id": "A",
+       "text": "“I'm here. I'm just having a strange night.”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "THEO",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "id": "B",
+       "text": "“Tell me something true about you. Quick.”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "THEO",
+         "n": 3
+        }
+       ]
+      }
+     ],
+     "pu": [
+      "ALLURE",
+      "TENDER",
+      "EASE"
+     ],
+     "roll": true,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "THEO",
+        "tone": "",
+        "text": "Strange is good. Strange is my favourite."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "THEO",
+        "tone": "",
+        "text": "I don't sleep much. I'm usually out at night, working. (beat) Painting."
+       }
+      ]
+     }
+    },
+    {
+     "t": "scene",
+     "id": "T01.4",
+     "loc": "BUSHWICK_STREET",
+     "time": "1 a.m."
+    },
+    {
+     "t": "place",
+     "code": "ESTAB.BUSHWICK_STREET",
+     "name": "Bushwick · 1 a.m."
+    },
+    {
+     "t": "img",
+     "code": "T01.4.1",
+     "text": "Empty street, wet asphalt. Alicia walking home alone. On a huge brick wall, a half-finished mural of her face in green light. A hooded figure up a ladder."
+    },
+    {
+     "t": "nar",
+     "text": "Theo said goodnight at the subway. No kiss. I'm a little disappointed."
+    },
+    {
+     "t": "nar",
+     "text": "Then I turn the corner, and there's another mural. Of me. Still wet. And LUMEN is up the ladder, painting it."
+    },
+    {
+     "t": "nar",
+     "text": "I should call Connor. I should definitely call Connor."
+    },
+    {
+     "t": "img",
+     "code": "T01.4.2",
+     "text": "The figure turns. The hood falls. It's Theo, paint on his cheek, the same green as his knuckle."
+    },
+    {
+     "t": "say",
+     "who": "THEO",
+     "tone": "soft, not surprised",
+     "text": "There you are."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "You're LUMEN?"
+    },
+    {
+     "t": "say",
+     "who": "THEO",
+     "tone": "",
+     "text": "Not so loud. And yes."
+    },
+    {
+     "t": "nar",
+     "text": "The guy I just had a date with has been painting my face all over the city."
+    },
+    {
+     "t": "choice",
+     "id": "T01.C4",
+     "date": true,
+     "options": [
+      {
+       "id": "A",
+       "text": "“You set this whole date up. You knew who I was.”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "THEO",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "id": "B",
+       "text": "Take out your phone. ”My brother's a cop.”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "THEO",
+         "n": 2
+        }
+       ]
+      }
+     ],
+     "pu": [
+      "EDGE",
+      "ALLURE",
+      "CHAOS"
+     ],
+     "roll": true,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "THEO",
+        "tone": "",
+        "text": "I didn't. Gwen did. I nearly fell off my chair when you walked in."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "THEO",
+        "tone": "",
+        "text": "I know. That's what makes this fun."
+       }
+      ]
+     }
+    },
+    {
+     "t": "fx",
+     "fx": "HUM",
+     "note": ""
+    },
+    {
+     "t": "nar",
+     "text": "Sirens. Two blocks away, and getting closer."
+    },
+    {
+     "t": "say",
+     "who": "THEO",
+     "tone": "",
+     "text": "That's my cue. (he grins) This was a great first date, Alicia."
+    },
+    {
+     "t": "img",
+     "code": "T01.4.3",
+     "text": "Theo drops off the ladder and runs, laughing, into the dark. Alicia alone in front of her own face."
+    },
+    {
+     "t": "nar",
+     "text": "I have my phone in my hand. Connor's number is right there."
+    },
+    {
+     "t": "nar",
+     "text": "I put it back in my pocket."
+    },
+    {
+     "t": "stab",
+     "op": "add",
+     "n": -0.5,
+     "note": "episode creep"
+    },
+    {
+     "t": "fx",
+     "fx": "FLASH",
+     "note": ""
+    },
+    {
+     "t": "exitEpisode"
+    },
+    {
+     "t": "end"
+    }
+   ]
+  },
+  "K01": {
+   "id": "K01",
+   "title": "The Dinner Party",
+   "timeline": "KAI",
+   "nodes": [
+    {
+     "t": "scene",
+     "id": "K01.1",
+     "loc": "MAYA_HOUSE",
+     "time": "evening"
+    },
+    {
+     "t": "timeline",
+     "guy": "KAI"
+    },
+    {
+     "t": "place",
+     "code": "ESTAB.MAYA_HOUSE",
+     "name": "The Reyes house · Brooklyn Heights"
+    },
+    {
+     "t": "fx",
+     "fx": "GLITCH",
+     "note": ""
+    },
+    {
+     "t": "img",
+     "code": "K01.1.1",
+     "text": "A warm brownstone dining room, candles, ten guests around a long table, laughter. Alicia (Alicia.kai1) in the doorway, frozen."
+    },
+    {
+     "t": "nar",
+     "text": "Whoa. What just happened? One second I'm on a rooftop and Daniel is proposing.",
+     "cond": "first"
+    },
+    {
+     "t": "nar",
+     "text": "Now I'm at a dinner party in Brooklyn Heights, and I remember a whole other life. One I never lived.",
+     "cond": "first"
+    },
+    {
+     "t": "nar",
+     "text": "Both lives are in my head at the same time. And they both feel real.",
+     "cond": "first"
+    },
+    {
+     "t": "nar",
+     "text": "It's happening again. I'm at Mom's house, in the life where she never left.",
+     "cond": "later"
+    },
+    {
+     "t": "img",
+     "code": "K01.1.2",
+     "text": "Maya (Maya.1: fifties, warm, silver streak in her dark hair) comes through the kitchen door carrying a dish, sees Alicia and lights up."
+    },
+    {
+     "t": "say",
+     "who": "MAYA",
+     "tone": "",
+     "text": "Mija! You came. Come here, come here."
+    },
+    {
+     "t": "nar",
+     "text": "That's my mom. Fifteen years older than the last time I saw her. Alive."
+    },
+    {
+     "t": "nar",
+     "text": "In this life, the storm never took her. It took Kai's dad instead."
+    },
+    {
+     "t": "choice",
+     "id": "K01.C1",
+     "date": false,
+     "options": [
+      {
+       "id": "A",
+       "text": "Hug her and don't let go.",
+       "effects": []
+      },
+      {
+       "id": "B",
+       "text": "“Mom. You're here.”",
+       "effects": []
+      }
+     ],
+     "pu": null,
+     "roll": false,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "MAYA",
+        "tone": "laughing",
+        "text": "Okay, okay. You saw me on Sunday. What's gotten into you?"
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "MAYA",
+        "tone": "",
+        "text": "Of course I'm here. It's my house. Are you feeling okay?"
+       }
+      ]
+     }
+    },
+    {
+     "t": "img",
+     "code": "K01.1.3",
+     "text": "An empty chair at the table, a place card: KAI."
+    },
+    {
+     "t": "say",
+     "who": "MAYA",
+     "tone": "",
+     "text": "I invited Kai. Again. He said he'd come. Again."
+    },
+    {
+     "t": "img",
+     "code": "K01.1.4",
+     "text": "Alicia at the window. Across the street, a huge, dark modern house, every window black."
+    },
+    {
+     "t": "nar",
+     "text": "That's Kai's house. In this life, Kai and I grew up across the street from each other."
+    },
+    {
+     "t": "nar",
+     "text": "His dad, Luca, disappeared in the storm when we were kids. Kai never really came back from that."
+    },
+    {
+     "t": "nar",
+     "text": "Now he's a billionaire. He runs a company that studies solar storms. And he never comes to anything."
+    },
+    {
+     "t": "say",
+     "who": "MAYA",
+     "tone": "beside her",
+     "text": "He's lonely in there. He thinks if he stops wanting things, nothing can hurt him."
+    },
+    {
+     "t": "say",
+     "who": "MAYA",
+     "tone": "",
+     "text": "But you can't stop wanting things just to keep from being hurt. Somebody needs to tell him that."
+    },
+    {
+     "t": "scene",
+     "id": "K01.2",
+     "loc": "MAYA_HOUSE",
+     "time": "later"
+    },
+    {
+     "t": "img",
+     "code": "K01.2.1",
+     "text": "Maya pressing a thick cream envelope into Alicia's hands. Gold lettering: THE VELLISTRA GALA."
+    },
+    {
+     "t": "say",
+     "who": "MAYA",
+     "tone": "",
+     "text": "His foundation's gala is on Friday. It's the only night of the year he leaves that house. He has to go. It's his name on the door."
+    },
+    {
+     "t": "say",
+     "who": "MAYA",
+     "tone": "",
+     "text": "Go. Drag him back to the living."
+    },
+    {
+     "t": "choice",
+     "id": "K01.CA",
+     "date": false,
+     "options": [
+      {
+       "id": "A",
+       "text": "“He won't want to see me.”",
+       "effects": []
+      },
+      {
+       "id": "B",
+       "text": "“Okay. For you.”",
+       "effects": []
+      }
+     ],
+     "pu": null,
+     "roll": false,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "MAYA",
+        "tone": "",
+        "text": "He always wants to see you. He just won't admit it."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "MAYA",
+        "tone": "",
+        "text": "Not for me. For him. And maybe a little for you."
+       }
+      ]
+     }
+    },
+    {
+     "t": "nar",
+     "text": "I have no idea how long I'll be in this life. But I'm going to that gala."
+    },
+    {
+     "t": "pull",
+     "kind": "FREE"
+    },
+    {
+     "t": "date",
+     "id": "K01"
+    },
+    {
+     "t": "result",
+     "branches": {
+      "HIGH": [
+       {
+        "t": "img",
+        "code": "K01.2.2",
+        "text": "Kai (Kai.1) at the top of a glass staircase. He stops mid-sentence with a donor and doesn't start again."
+       },
+       {
+        "t": "say",
+        "who": "KAI",
+        "tone": "quiet",
+        "text": "Alicia."
+       }
+      ],
+      "PASS": [
+       {
+        "t": "say",
+        "who": "KAI",
+        "tone": "",
+        "text": "Alicia. You... came. Okay."
+       }
+      ],
+      "FAIL": [
+       {
+        "t": "say",
+        "who": "KAI",
+        "tone": "",
+        "text": "You'll be cold up there. And photographed. Mostly photographed."
+       },
+       {
+        "t": "nar",
+        "text": "Let me try again."
+       },
+       {
+        "t": "replayDate",
+        "id": "K01"
+       }
+      ]
+     }
+    },
+    {
+     "t": "scene",
+     "id": "K01.3",
+     "loc": "VELLISTRA_ROOFTOP",
+     "time": "Friday night"
+    },
+    {
+     "t": "place",
+     "code": "ESTAB.VELLISTRA_ROOFTOP",
+     "name": "The Vellistra Gala · Manhattan"
+    },
+    {
+     "t": "img",
+     "code": "K01.3.1",
+     "text": "Wide. Glass rooftop ballroom, candles, a string quartet, a huge screen showing slow solar footage."
+    },
+    {
+     "t": "nar",
+     "text": "The Vellistra Foundation for Solar Research. After his dad vanished, Kai built a billion-dollar company to study the storms."
+    },
+    {
+     "t": "say",
+     "who": "KAI",
+     "tone": "",
+     "text": "Your mom sent you."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "My mom sent me."
+    },
+    {
+     "t": "say",
+     "who": "KAI",
+     "tone": "sighs",
+     "text": "Of course she did. Smile at the man in the bow tie. He's giving us twelve million."
+    },
+    {
+     "t": "choice",
+     "id": "K01.C2",
+     "date": true,
+     "options": [
+      {
+       "id": "A",
+       "text": "Charm the donor.",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "KAI",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "id": "B",
+       "text": "“Steal me a drink and get me out of here.”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "KAI",
+         "n": 3
+        }
+       ]
+      }
+     ],
+     "pu": [
+      "POISE",
+      "CHAOS",
+      "EASE"
+     ],
+     "roll": true,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "KAI",
+        "tone": "watching her work the room",
+        "text": "...You're better at this than me."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "KAI",
+        "tone": "almost a smile",
+        "text": "Balcony. Two minutes. Don't tell anyone."
+       }
+      ]
+     }
+    },
+    {
+     "t": "fx",
+     "fx": "FLICKER",
+     "note": ""
+    },
+    {
+     "t": "img",
+     "code": "K01.3.2",
+     "text": "For one frame, among the donors, Daniel stands holding a ring box, searching the crowd."
+    },
+    {
+     "t": "stab",
+     "op": "add",
+     "n": -1,
+     "note": "scripted glitch"
+    },
+    {
+     "t": "fx",
+     "fx": "GLITCH",
+     "note": ""
+    },
+    {
+     "t": "nar",
+     "text": "For a second, I saw Daniel in the crowd. Holding the ring. Looking for me."
+    },
+    {
+     "t": "scene",
+     "id": "K01.4",
+     "loc": "VELLISTRA_BALCONY",
+     "time": "night"
+    },
+    {
+     "t": "place",
+     "code": "ESTAB.VELLISTRA_BALCONY",
+     "name": "The balcony · Vellistra Gala"
+    },
+    {
+     "t": "img",
+     "code": "K01.4.1",
+     "text": "A quiet glass balcony, the city below. Kai's tie loosened. He's staring at her."
+    },
+    {
+     "t": "say",
+     "who": "KAI",
+     "tone": "",
+     "text": "You flinched just now. Like you saw something that wasn't there."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "It's been a weird night."
+    },
+    {
+     "t": "choice",
+     "id": "K01.C3",
+     "date": true,
+     "options": [
+      {
+       "id": "A",
+       "text": "“Why are you looking at me like that?”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "KAI",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "id": "B",
+       "text": "“You used to talk to me, Kai. What happened?”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "KAI",
+         "n": 3
+        }
+       ]
+      }
+     ],
+     "pu": [
+      "EDGE",
+      "TENDER",
+      "POISE"
+     ],
+     "roll": true,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "KAI",
+        "tone": "",
+        "text": "Because you're flickering. At the edges. Like he did."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "KAI",
+        "tone": "quiet",
+        "text": "My dad happened. And now... (he stops) You're flickering. At the edges. Like he did."
+       }
+      ]
+     }
+    },
+    {
+     "t": "nar",
+     "text": "Like he did. His dad. The night of the storm."
+    },
+    {
+     "t": "nar",
+     "text": "He can see it. He can see what's happening to me."
+    },
+    {
+     "t": "say",
+     "who": "ALICIA",
+     "tone": "",
+     "text": "Kai. What do you mean, like he did?"
+    },
+    {
+     "t": "choice",
+     "id": "K01.C4",
+     "date": true,
+     "options": [
+      {
+       "id": "A",
+       "text": "Grab his hand before he can leave.",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "KAI",
+         "n": 3
+        }
+       ]
+      },
+      {
+       "id": "B",
+       "text": "“Please. Nobody else believes me.”",
+       "effects": [
+        {
+         "t": "chem",
+         "guy": "KAI",
+         "n": 3
+        }
+       ]
+      }
+     ],
+     "pu": [
+      "TENDER",
+      "ALLURE",
+      "EDGE"
+     ],
+     "roll": true,
+     "replies": {
+      "A": [
+       {
+        "t": "say",
+        "who": "KAI",
+        "tone": "looks at her hand for a long time, then gently lets go",
+        "text": "Not tonight."
+       }
+      ],
+      "B": [
+       {
+        "t": "say",
+        "who": "KAI",
+        "tone": "something breaks in his face, then closes again",
+        "text": "I believe you. That's the problem."
+       }
+      ]
+     }
+    },
+    {
+     "t": "say",
+     "who": "KAI",
+     "tone": "",
+     "text": "I have to go. Tell your mom thank you for the invitation."
+    },
+    {
+     "t": "img",
+     "code": "K01.4.2",
+     "text": "Kai walking away through the glass doors without looking back."
+    },
+    {
+     "t": "nar",
+     "text": "He knows something. Maybe everything."
+    },
+    {
+     "t": "nar",
+     "text": "And in this life, my mother is alive, waiting for me to come home and tell her how it went."
+    },
+    {
+     "t": "stab",
+     "op": "add",
+     "n": -0.5,
+     "note": "episode creep"
+    },
+    {
+     "t": "fx",
+     "fx": "FLASH",
+     "note": ""
+    },
+    {
+     "t": "exitEpisode"
+    },
+    {
+     "t": "end"
+    }
+   ]
+  }
+ },
+ "dates": {
+  "TUT01": {
+   "id": "TUT01",
+   "who": "HER",
+   "guy": null,
+   "setting": "collection preview shoot, storm theme",
+   "settingTags": [
+    "NIGHT",
+    "ROOFTOP",
+    "GALA"
+   ],
+   "tasteTags": [
+    "SILK",
+    "SLEEK"
+   ],
+   "class": null,
+   "slots": [
+    "dress",
+    "shoes",
+    "handbag",
+    "jacket"
+   ],
+   "brief": "Open the show with the storm. Dark, sleek, a little dangerous.",
+   "tips": [
+    "Tap a slot to see your pieces",
+    "Tap a piece to put it on",
+    "Fill every slot then tap Done"
+   ]
+  },
+  "D01": {
+   "id": "D01",
+   "who": "HER",
+   "guy": "DANIEL",
+   "setting": "Freshers Formal in the student union hall, string lights, cheap punch",
+   "settingTags": [
+    "CAMPUS",
+    "GALA",
+    "COSY"
+   ],
+   "tasteTags": [
+    "CLASSIC",
+    "WARM",
+    "KNIT",
+    "TAILORED"
+   ],
+   "class": "SWEET",
+   "slots": [
+    "dress",
+    "shoes",
+    "handbag",
+    "jacket"
+   ],
+   "brief": "Your first college formal, with a guy you met today. Warm and classic. Nothing that looks like you're trying too hard."
+  },
+  "T01": {
+   "id": "T01",
+   "who": "HER",
+   "guy": "THEO",
+   "setting": "a first date at a small bar in Bushwick, candles and old records",
+   "settingTags": [
+    "NIGHT",
+    "STREET",
+    "CASUAL"
+   ],
+   "tasteTags": [
+    "ARTSY",
+    "LINEN",
+    "PASTEL",
+    "VINTAGE"
+   ],
+   "class": "SPICE",
+   "slots": [
+    "dress",
+    "shoes",
+    "handbag",
+    "jacket"
+   ],
+   "brief": "A set-up date with an artist. Relaxed, a bit creative. Look like yourself, just the best version."
+  },
+  "K01": {
+   "id": "K01",
+   "who": "HER",
+   "guy": "KAI",
+   "setting": "black-tie charity gala on a glass rooftop in Manhattan, the Vellistra Foundation",
+   "settingTags": [
+    "GALA",
+    "NIGHT",
+    "ROOFTOP"
+   ],
+   "tasteTags": [
+    "MIDNIGHT",
+    "SLEEK",
+    "SILK",
+    "FORMAL"
+   ],
+   "class": "DEVOTED",
+   "slots": [
+    "dress",
+    "shoes",
+    "handbag",
+    "jacket"
+   ],
+   "brief": "Cameras, donors and money. Kai will pretend not to notice what you wear. He'll notice."
+  }
+ }
+}

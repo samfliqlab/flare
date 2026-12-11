@@ -7,7 +7,7 @@ import { Styling } from './Styling';
 import { Reveal } from './Reveal';
 import { audio } from '../audio/audio';
 
-const NAMES: Record<string, string> = { ALICIA: 'Alicia', DANIEL: 'Daniel', THEO: 'Theo', KAI: 'Kai', FRAGMENT: 'The Fragment', CONNOR: 'Connor', MAYA: 'Mamá', NEWS: 'News' };
+const NAMES: Record<string, string> = { ALICIA: 'Alicia', DANIEL: 'Daniel', THEO: 'Theo', KAI: 'Kai', FRAGMENT: 'The Fragment', CONNOR: 'Connor', MAYA: 'Mamá', NEWS: 'News', GWEN: 'Gwen' };
 
 export function StoryScreen() {
   const run = useGame((s) => s.save.run);
