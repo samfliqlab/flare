@@ -14,6 +14,9 @@ __GAMECSS__
 .av-face { width: 56px; height: 56px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line-strong); background: #ddd; padding: 0; transition: transform .2s, box-shadow .2s, border-color .2s; }
 .av-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .av-face.on { border-color: var(--aurora); box-shadow: 0 0 0 2px rgba(125, 255, 196, 0.5); transform: translateY(-3px); }
+.av-head { position: absolute; left: 0; right: 0; bottom: calc(var(--safe-bottom) + 214px); z-index: 6; text-align: center; padding: 0 20px; pointer-events: none; }
+.av-head h2 { margin: 0; font-family: var(--display); font-size: 32px; font-weight: 600; letter-spacing: .04em; text-shadow: 0 2px 18px rgba(0,0,0,.85); }
+.av-head p { margin: 4px 0 0; font-size: 13px; color: #ece6ff; text-shadow: 0 1px 10px rgba(0,0,0,.9); }
 .av-attrs { position: absolute; left: 12px; right: 12px; bottom: calc(var(--safe-bottom) + 96px); z-index: 6; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .av-attr { padding: 8px 10px; background: rgba(12, 9, 22, 0.78); border-left: 2px solid var(--edge); backdrop-filter: blur(6px); clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); animation: rise .5s ease both; }
 .av-attr span { display: block; font-family: var(--display); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--text-dim); }
@@ -44,7 +47,7 @@ const SLOT_ICON = { dress: '👗', shoes: '👠', handbag: '👜', jacket: '🧥
 const SLOT_LABEL = { dress: 'Dress', shoes: 'Shoes', handbag: 'Bag', jacket: 'Jacket' };
 
 const S = { avatar: 'alicia', name: 'Alicia', worn: {}, i: 0, gems: 150 };
-const combo = () => DATA.slots.map((sl) => (S.worn[sl] === DATA.picks[sl][1][0] ? 'b' : 'a')).join('');
+const combo = () => DATA.slots.map((sl) => (!S.worn[sl] ? '_' : S.worn[sl] === DATA.picks[sl][1][0] ? 'b' : 'a')).join('');
 const full = () => DATA.slots.every((sl) => S.worn[sl]);
 const img = (ref) => {
   if (!ref) return null;
@@ -155,7 +158,7 @@ function drawAvatar(F) {
   const a = DATA.avatars[S.avatar];
   F.innerHTML = `<div class="screen styling2"><div class="look-stage"><img class="look-img" src="${IMG['hero.' + S.avatar]}" alt=""></div>
     ${topbar()}
-    <div class="date-head"><h2>Who are you?</h2><p>Pick her look. You can change it later in the studio wardrobe.</p></div>
+        <div class="av-head"><h2>Who are you?</h2><p>Pick your look. You can change it later in the studio wardrobe.</p></div>
     <div class="av-attrs" key="${S.avatar}">${[['Skin', a.skin], ['Hair', a.hair], ['Eyes', a.eyes], ['Clothes', a.clothes]].map(([k, v], n) => `<div class="av-attr" style="animation-delay:${n * 60}ms"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>
     <div class="slot-bar"><div class="av-faces">${Object.keys(DATA.avatars).map((id) => `<button class="av-face ${id === S.avatar ? 'on' : ''}" data-av="${id}" aria-label="${id}"><img src="${IMG['face.' + id]}" alt=""></button>`).join('')}</div>
     <button class="btn primary done-btn" data-act="next">Next</button></div></div>`;
@@ -171,10 +174,10 @@ function drawStyling(F, open = null) {
   shown = null;
   const worn = DATA.slots.map((sl) => S.worn[sl]).filter(Boolean);
   const done = full();
-  const src = done ? img('look') : IMG['hero.' + S.avatar];
-  const tip = done ? 'Looking good. Tap Done' : open ? 'Tap a piece to put it on' : worn.length ? 'Fill every slot to see the whole look' : 'Tap a slot to see your pieces';
+  const src = img('look');
+  const tip = done ? 'Looking good. Tap Done' : open ? 'Tap a piece to put it on' : worn.length ? 'Fill every slot to finish the look' : 'Tap a slot to see your pieces';
   F.innerHTML = `<div class="screen styling2"><div class="look-stage"><img class="look-img" id="look" src="${src}" alt="">
-      ${!done && worn.length ? `<div class="look-chips">${worn.map((id) => `<img src="${IMG['item.' + id]}" alt="">`).join('')}</div>` : ''}</div>
+</div>
     ${topbar({ gems: true })}
     <div class="date-head"><h2>First date: The Low Note</h2><p>A set-up date with an artist. Relaxed, a bit creative. Look like yourself, just the best version.</p></div>
     <div class="coach">${tip}</div>
@@ -217,13 +220,14 @@ document.addEventListener('click', (e) => {
   if (el.dataset.slot) { const sl = el.dataset.slot; drawStyling(F, F.dataset.open === sl ? null : sl); return; }
   if (el.dataset.wear) {
     const [sl, id] = el.dataset.wear.split(':');
+    const prev = $('#look')?.src;
     S.worn[sl] = S.worn[sl] === id ? null : id;
-    const wasFull = full();
+    const token = (S.gen = (S.gen ?? 0) + 1);
     drawStyling(F, sl);
-    if (wasFull) {  // the look is pre-built: a short beat, as the live render would have
-      const st = $('.look-stage'); const busy = document.createElement('div'); busy.className = 'look-busy'; busy.innerHTML = '<span class="spinner"></span>'; st.appendChild(busy);
-      $('#look').style.opacity = '.55'; setTimeout(() => { busy.remove(); $('#look').style.opacity = ''; }, 650);
-    }
+    // pre-built here; in the game this is the live render of the new look. Keep the old picture up until it lands.
+    const look = $('#look'); const next = look.src; if (prev) { look.src = prev; look.style.animation = 'none'; }
+    const busy = document.createElement('div'); busy.className = 'look-busy'; busy.innerHTML = '<span class="spinner"></span>'; $('.look-stage').appendChild(busy);
+    setTimeout(() => { if (S.gen !== token || !$('#look')) return; busy.remove(); const l = $('#look'); l.src = next; l.style.animation = 'fadeIn .5s ease both'; }, 900);
     return;
   }
   if (el.dataset.choice != null) { const o = (queue[0] ?? L[S.i]).options[+el.dataset.choice]; S.i++; queue = [...o.then]; draw(); return; }

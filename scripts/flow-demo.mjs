@@ -212,6 +212,25 @@ Image 4 is Theo's character sheet, only to keep his face right; leave him as he 
   });
   for (let i = 0; i < liveJobs.length; i += 6) await Promise.all(liveJobs.slice(i, i + 6).map((j) => j()));
 }
+
+// ---- partial outfits: every state of the four slots ('_' empty, 'a', 'b'), so each change shows a render
+if (STEPS.includes('partials')) {
+  const states = [];
+  for (let n = 0; n < 81; n++) { let c = '', m = n; for (let i = 0; i < 4; i++) { c = '_ab'[m % 3] + c; m = Math.floor(m / 3); } if (c.includes('_')) states.push(c); }
+  const COVERS = { dress: 'the dress replaces her own top and trousers or skirt', shoes: 'the shoes replace her own shoes', handbag: 'she carries the bag', jacket: 'the jacket replaces any jacket or cardigan of her own and is worn over everything' };
+  const jobs = [];
+  for (const [id, a] of Object.entries(AVATARS)) if (want(id)) for (const c of states) jobs.push(async () => {
+    const chosen = SLOTS.map((sl, i) => (c[i] === '_' ? null : [sl, ...PICKS[sl][c[i] === 'a' ? 0 : 1]])).filter(Boolean);
+    const images = [avatarFile(id, 1), ...chosen.map(([, i]) => `art/raw/ITEM.${i}.jpg`)];
+    const pieces = chosen.map(([sl, , d], k) => `image ${k + 2} is ${d} (${COVERS[sl]})`).join('; ');
+    const prompt = `${STYLE}
+Full-body fashion reference of exactly one woman (a single person, shown once) on a plain light-grey studio background, standing in a relaxed three-quarter pose, head to toe in frame.
+Image 1 is her character sheet: keep her face, skin tone, eyes and her exact hairstyle, length and colour (braids stay braids, curls stay curls).
+${chosen.length ? `She wears her own everyday outfit from image 1 (${a.outfit}), except for these pieces from the item cards, matching each one's colour, material and shape exactly: ${pieces}.` : `She wears exactly her own everyday outfit from image 1 (${a.outfit}).`}`;
+    await render(comboLook(id, c), prompt, images);
+  });
+  for (let i = 0; i < jobs.length; i += 6) await Promise.all(jobs.slice(i, i + 6).map((j) => j()));
+}
 const logFile = `${OUT}/log.json`;
 const old = (await exists(logFile)) ? JSON.parse(await readFile(logFile, 'utf8')) : [];
 await writeFile(logFile, JSON.stringify([...old, ...log], null, 1));
