@@ -15,8 +15,8 @@ const refs = JSON.parse(await readFile('art/cgi/refs/uploaded.json', 'utf8'));
 export const CAST = {
   daniel: { ref: 'daniel', who: 'Daniel, a Korean-American man of 24, tall with a lean athletic build, soft oval face, warm dark brown eyes, thick soft dark brown hair swept to the side, a kind open expression' },
   theo: { ref: 'theo', who: 'Theo, a Korean man of 24, slim and wiry, tousled ash-golden blond hair, dark brown eyes, small gold hoop earrings, a playful half-smile' },
-  kai: { ref: 'kai', who: 'Kai, a Korean man of 26, tall and broad-shouldered with an elegant build, black wavy curls falling over his brow, dark grey-green eyes, a faint scar through his right eyebrow, a reserved expression' },
-  gwen: { ref: null, who: 'Gwen, a woman of 21, petite and energetic, East Asian and white mixed heritage, a sharp chin-length black bob with blunt bangs, bright dark eyes, small silver ear cuffs, freckles, a mischievous grin' },
+  kai: { ref: 'kai', keep: 'face', who: 'Kai, a Korean man of 26, tall and broad-shouldered with an elegant build, dark purple wavy curls (a deep plum-violet, clearly purple, not black) falling over his brow, dark grey-green eyes, a faint scar through his right eyebrow, a reserved expression' },
+  gwen: { ref: null, who: 'Gwen, a woman of 21, petite and energetic, East Asian and white mixed heritage, a sharp chin-length blond bob with blunt bangs and one bold metallic-gold streak at the front, bright dark eyes, a single long feather earring dangling from her left ear, freckles, a mischievous grin' },
   connor: { ref: null, who: 'Connor, a white Irish-American man of 28, broad and solid like a former college linebacker, a short buzzcut of sandy brown hair, light stubble, blue eyes, a strong straight nose, a protective big-brother look' },
   maya: { ref: null, who: 'Maya, a Mexican-American woman of 55, warm and graceful, medium height, long dark wavy hair with a silver streak at the front, honey-brown eyes, laugh lines, warm olive skin, a loving smile' },
   maya_young: { ref: null, who: 'Maya, a Mexican-American woman of 38, warm and graceful, medium height, long dark wavy hair without any grey, honey-brown eyes, warm olive skin, a loving smile' },
@@ -44,8 +44,8 @@ let cost = 0;
 await Promise.all(only.flatMap((id) => Array.from({ length: N }, async (_, k) => {
   const c = CAST[id];
   const imgs = []; const notes = [];
-  if (c.ref) { imgs.push(refs[c.ref]); notes.push(`Image ${imgs.length} shows this exact character's face and hair: keep that face and hair exactly.`); }
-  if (SAME) { imgs.push(SAME); notes.push(`Image ${imgs.length} is this same person's approved sheet at a different age: keep the same face, bone structure and colouring, changed only by age as described.`); }
+  if (c.ref) { imgs.push(refs[c.ref]); notes.push(c.keep === 'face' ? `Image ${imgs.length} shows this exact character's face: keep that face exactly, but give him the hair colour described above, not the one in the image.` : `Image ${imgs.length} shows this exact character's face and hair: keep that face and hair exactly.`); }
+  if (SAME) { imgs.push(SAME); notes.push(`Image ${imgs.length} is this same person's earlier sheet: keep the same face, bone structure, build, layout and colouring, changing only what the description above says differs (age, hair, accessories).`); }
   if (STYLE) { imgs.push(STYLE); notes.push(`Image ${imgs.length} is ANOTHER character from the same game, given only for the art style, render quality and sheet layout: match that stylised 3D CGI look exactly (smooth idealised game skin, not a photograph), but do NOT copy his face, hair, body or gender.`); }
   const task = { taskType: 'imageInference', model: MODEL, width: 1536, height: 864, numberResults: 1, outputFormat: 'JPG', includeCost: true, positivePrompt: sheetPrompt(c) + (notes.length ? '\n' + notes.join(' ') : '') };
   if (imgs.length) task.inputs = { referenceImages: imgs };
