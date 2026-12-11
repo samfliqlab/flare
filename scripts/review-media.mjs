@@ -36,10 +36,20 @@ let spent = 0;
 /** Total Runware cost of review calls so far in this process. */
 export const reviewCost = () => spent;
 
+/** Runware passes image blocks through to the provider, so each family wants its own shape. */
+function forModel(model, b) {
+  if (b.type !== 'image') return b;
+  const url = `data:${b.source.media_type};base64,${b.source.data}`;
+  if (model.startsWith('anthropic:')) return b;
+  if (model.startsWith('openai:')) return { type: 'input_image', image_url: url };
+  return { type: 'image_url', image_url: { url } }; // Google Gemini and other OpenAI-compatible chat models
+}
+
 async function ask(model, content, system) {
   for (let k = 0; ; k++) {
     try {
-      const [r] = await runware([{ taskType: 'textInference', model, includeCost: true, messages: [{ role: 'user', content: [{ type: 'text', text: system }, ...content] }] }], { retries: 2 });
+      const msg = [{ type: 'text', text: system }, ...content].map((b) => forModel(model, b));
+      const [r] = await runware([{ taskType: 'textInference', model, includeCost: true, messages: [{ role: 'user', content: msg }] }], { retries: 2 });
       const text = r.text ?? '';
       const m = text.match(/\{[\s\S]*\}/);
       if (!m) throw new Error(`no JSON in reply: ${text.slice(0, 200)}`);
@@ -185,7 +195,7 @@ function proportions(figures) {
   return out;
 }
 
-async function onePass(model, args) {
+export async function onePass(model, args) {
   const whole = await wholeImage(model, args);
   const [hands, eyes] = await Promise.all([
     handsCheck(model, args.image, whole.hands ?? []),

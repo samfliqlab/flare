@@ -31,7 +31,7 @@ const PEOPLE = {
   MAYA: { ref: null, desc: 'Maya, a warm Latina woman in her thirties with long dark wavy hair' },
 };
 if (VARIANT === 'cgi') {
-  PEOPLE.DANIEL.desc = 'the young Korean-American man from the reference (same face, soft dark brown hair in a centre part)';
+  PEOPLE.DANIEL.desc = 'the young Korean-American man from the reference (same face, thick soft dark brown hair swept to the side)';
   PEOPLE.THEO.desc = 'the young Korean man from the reference (same face, tousled ash-golden blond hair, small gold hoop earrings)';
   PEOPLE.KAI.desc = 'the young Korean man from the reference (same face, black wavy curls over his brow, dark grey-green eyes, a faint scar through his eyebrow)';
 }

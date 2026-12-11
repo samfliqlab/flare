@@ -61,6 +61,11 @@ node scripts/build-live.mjs --variant cgi                     # variants/cgi/liv
 npm run build && npm run build:cgi                            # dist/ and dist/cgi/
 ```
 
+### Models and prompts
+
+- **Image models.** FLUX 3 Klein renders most shots (about 0.005 credits each). Shots with two people go to GPT Image 2 (`FLARE_STRONG_MODEL`, about 0.01), because Klein tends to split them into two panels; so does the last review retry of any shot. Override the default with `FLARE_IMAGE_MODEL`.
+- **Prompt director** (`scripts/direct-prompt.mjs`, on with `--variant`, off with `--no-direct`). For every shot with a character in it, Opus 4.8 (`FLARE_DIRECTOR`) looks at the images the render will get (the set layout or parent image, and each face reference) and writes the prompt: which image is which person, a detailed identity description of each, and one concrete frame with a pose that keeps hands simple. The identity descriptions are written once per character into `art/<variant>/refs/sheets.json` (edit them there; delete one to rewrite it). On a review retry the director rewrites the prompt from the reviewer's findings. Every prompt is logged in `art/<variant>/prompts.json`.
+
 ### Quality review (`--review`)
 
 `gen-media --review` checks every new render before it's kept (`scripts/review-media.mjs`, Claude vision through Runware):

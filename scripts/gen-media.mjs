@@ -5,6 +5,13 @@
 //   the best attempt. Results go to <art>/review.json.
 // --variant cgi: reads content/media-manifest.cgi.json and art/cgi/refs, writes variants/cgi/media and art/cgi/raw.
 //   Clay sets, item product shots and the title sky have no people in them, so they are copied from the main set.
+// Model routing: FLUX Klein by default (cheap, good on one person). Shots with two people go to a stronger
+//   model (FLARE_STRONG_MODEL, default GPT Image 2), since Klein tends to split them into panels; so does the
+//   last review retry of any shot.
+// Prompt director (on by default with --variant; --no-direct turns it off): for every shot with a character
+//   in it, a vision model (scripts/direct-prompt.mjs) looks at the images the render gets and writes the
+//   prompt, including a detailed identity description of each person; on a review retry it rewrites the
+//   prompt from the reviewer's findings. Prompts are logged to <art>/prompts.json.
 // Needs RUNWARE_API_KEY (in the Claude cloud environment the proxy supplies it; in GitHub Actions it is a repo secret).
 // Skips any shot whose public/media/<code>.webp already exists, so re-running fills gaps.
 // Order matters: clay sets first, then scenes (edits of clay), then the studio chain (each an edit of its parent).
@@ -12,6 +19,7 @@ import { readFile, writeFile, mkdir, access, copyFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { runware, download } from './runware.mjs';
 import { review, briefOf, isEmptyShot, reviewCost } from './review-media.mjs';
+import { direct, characterSheets, directorCost } from './direct-prompt.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k) => (args.includes(k) ? args[args.indexOf(k) + 1] : null);
@@ -22,8 +30,12 @@ const CONC = Number(arg('--concurrency') ?? 6);
 const REVIEW = args.includes('--review');
 const TRIES = Number(arg('--tries') ?? 3);
 const MODEL = process.env.FLARE_IMAGE_MODEL ?? 'bfl:flux@3-image-klein';
+const STRONG = process.env.FLARE_STRONG_MODEL ?? 'openai:gpt-image@2';
 const VARIANT = arg('--variant');
 const ART = VARIANT ? `art/${VARIANT}` : 'art';
+const DIRECT = !!VARIANT && !args.includes('--no-direct');
+/** Klein for one person; the stronger model for two people, and for the last retry. */
+const modelFor = (shot, qa) => (shot.refs.length >= 2 || (REVIEW && qa >= 2) ? STRONG : MODEL);
 const shared = (code) => !!VARIANT && /^(CLAY|ITEM|TITLE)\./.test(code);
 const SIZES = { portrait: [768, 1376], square: [768, 768] };
 const OUT = VARIANT ? `variants/${VARIANT}/media` : 'public/media';
@@ -40,6 +52,11 @@ const reviews = JSON.parse(await readFile(reviewPath, 'utf8').catch(() => '{}'))
 let saving = Promise.resolve();
 const saveUuids = () => (saving = saving.then(() => writeFile(uuidPath, JSON.stringify(uuids, null, 1))));
 const saveReviews = () => (saving = saving.then(() => writeFile(reviewPath, JSON.stringify(reviews, null, 1))));
+const promptPath = `${ART}/prompts.json`;
+const prompts = JSON.parse(await readFile(promptPath, 'utf8').catch(() => '{}'));
+const savePrompts = () => (saving = saving.then(() => writeFile(promptPath, JSON.stringify(prompts, null, 1))));
+const sheets = DIRECT ? await characterSheets(ART) : {};
+const rawOf = (code) => (shared(code) ? `art/raw/${code}.jpg` : `${ART}/raw/${code}.jpg`);
 const NAMES = { alicia: 'Alicia (the woman)', daniel: 'Daniel', theo: 'Theo', kai: 'Kai' };
 await mkdir(OUT, { recursive: true });
 await mkdir(`${ART}/raw`, { recursive: true });
@@ -84,13 +101,14 @@ async function imageOf(code, reupload = false) {
   return uuids[key];
 }
 
+let imageCost = 0;
 const inflight = new Map();
 function gen(shot) {
   if (!inflight.has(shot.code)) inflight.set(shot.code, genOnce(shot));
   return inflight.get(shot.code);
 }
 
-async function genOnce(shot, attempt = 0, qa = 0, fixNote = '') {
+async function genOnce(shot, attempt = 0, qa = 0, fixNote = '', prevPrompt = '') {
   const out = `${OUT}/${shot.code}.webp`;
   if (shared(shot.code)) { await copyFile(`public/media/${shot.code}.webp`, out); return; }
   if (!force && (await exists(out)) && (await exists(`${ART}/raw/${shot.code}.jpg`))) return;
@@ -104,14 +122,41 @@ async function genOnce(shot, attempt = 0, qa = 0, fixNote = '') {
     images.push(refs[r]);
     notes.push(`Image ${images.length} shows ${r === 'alicia' ? 'the woman' : 'the man'} in this scene; keep the same face and hair exactly.`);
   }
+  const style = shot.style ?? manifest.style;
+  const setLine = `Turn the grey clay set in image 1 into a finished ${VARIANT === 'cgi' ? '3D game-CGI' : 'photoreal'} scene: keep its layout, architecture and camera, and give every surface real materials, colour and light.`;
   let prompt;
-  if (shot.raw) prompt = shot.prompt;
-  else if (shot.parent) prompt = shot.prompt;
-  else if (base) prompt = `Turn the grey clay set in image 1 into a finished ${VARIANT === 'cgi' ? '3D game-CGI' : 'photoreal'} scene: keep its layout, architecture and camera, and give every surface real materials, colour and light. ${shot.style ?? manifest.style}\nScene: ${shot.prompt}\n${notes.join(' ')}`;
-  else prompt = `${shot.style ?? manifest.style}\nScene: ${shot.prompt}\n${notes.join(' ')}`;
-  if (fixNote) prompt = `${prompt}\nImportant: ${fixNote}`;
+  let directed = null;
+  if (DIRECT && !shot.raw && shot.refs.length) {
+    // reuse the directed prompt from an earlier run of the same attempt, unless the beat changed
+    const old = prompts[shot.code]?.find((p) => p.qa === qa && p.source === shot.prompt && !force);
+    if (old && !fixNote) directed = old.directed;
+    else {
+      const ims = [];
+      if (base) ims.push({ role: shot.parent ? 'parent' : 'set', path: rawOf(base) });
+      for (const r of shot.refs) ims.push({ role: 'ref', ref: r, path: `${ART}/refs/${r}.jpg` });
+      directed = (await direct({ shot, images: ims, sheets, retry: fixNote ? { previous: prevPrompt, issues: fixNote } : null })).prompt;
+    }
+  }
+  if (directed) {
+    if (shot.parent) prompt = `${directed}\n${style}`;
+    else if (base) prompt = `${setLine} ${style}\nScene: ${directed}`;
+    else prompt = `${style}\nScene: ${directed}`;
+  } else {
+    if (shot.raw) prompt = shot.prompt;
+    else if (shot.parent) prompt = shot.prompt;
+    else if (base) prompt = `${setLine} ${style}\nScene: ${shot.prompt}\n${notes.join(' ')}`;
+    else prompt = `${style}\nScene: ${shot.prompt}\n${notes.join(' ')}`;
+    if (fixNote) prompt = `${prompt}\nImportant: ${fixNote}`;
+  }
+  const model = modelFor(shot, qa);
+  if (directed) {
+    const log = (prompts[shot.code] ??= []).filter((p) => p.qa !== qa);
+    log.push({ qa, model, source: shot.prompt, directed });
+    prompts[shot.code] = log.sort((a, b) => a.qa - b.qa);
+    await savePrompts();
+  }
   const [width, height] = SIZES[shot.size] ?? SIZES.portrait;
-  const task = { taskType: 'imageInference', model: MODEL, width, height, numberResults: 1, outputFormat: 'JPG', positivePrompt: prompt.slice(0, 2900) };
+  const task = { taskType: 'imageInference', model, width, height, numberResults: 1, outputFormat: 'JPG', includeCost: true, positivePrompt: prompt.slice(0, 2900) };
   if (images.length) task.inputs = { referenceImages: images };
   let r;
   try { [r] = await runware([task], { retries: 2 }); }
@@ -119,8 +164,9 @@ async function genOnce(shot, attempt = 0, qa = 0, fixNote = '') {
     if (attempt >= 2) throw e;
     if (/verify file type|invalidMedia|failedToTransfer/.test(String(e)) && attempt === 0) await refreshRefs();
     await new Promise((ok) => setTimeout(ok, 4000));
-    return genOnce(shot, attempt + 1, qa, fixNote);
+    return genOnce(shot, attempt + 1, qa, fixNote, prevPrompt);
   }
+  imageCost += Number(r.cost) || 0;
   const raw = `${ART}/raw/${shot.code}.jpg`;
   for (let k = 0; ; k++) {
     try { await download(r.imageURL, raw); break; }
@@ -130,12 +176,12 @@ async function genOnce(shot, attempt = 0, qa = 0, fixNote = '') {
     const v = await review({ image: raw, refs: shot.refs.map((r) => ({ name: NAMES[r] ?? r, path: `${ART}/refs/${r}.jpg` })), brief: briefOf(shot, manifest.style), empty: isEmptyShot(shot) });
     const rec = (reviews[shot.code] ??= { attempts: [] });
     if (qa === 0) rec.attempts = [];
-    rec.attempts.push({ pass: v.pass, score: v.score, issues: v.issues, minor: v.minor, fix: v.fix, uuid: r.imageUUID, url: r.imageURL });
+    rec.attempts.push({ model, pass: v.pass, score: v.score, issues: v.issues, minor: v.minor, fix: v.fix, uuid: r.imageUUID, url: r.imageURL });
     await copyFile(raw, `${ART}/raw/${shot.code}.try${qa}.jpg`);
     if (!v.pass && qa + 1 < TRIES) {
       console.log('retry', shot.code, '|', v.issues.join(' | '));
       await saveReviews();
-      return genOnce(shot, 0, qa + 1, v.fix || v.issues.join('; '));
+      return genOnce(shot, 0, qa + 1, DIRECT && directed ? v.issues.join('; ') + (v.fix ? ` Suggested fix: ${v.fix}` : '') : v.fix || v.issues.join('; '), directed ?? '');
     }
     // keep the best attempt
     let best = 0;
@@ -165,7 +211,7 @@ for (const s of manifest.shots) {
 // clay and studio roots first so dependants can start sooner
 const rank = (s) => (s.group === 'clay' ? 0 : s.parent ? 2 : 1);
 todo.sort((a, b) => rank(a) - rank(b) || a.code.split('.').length - b.code.split('.').length);
-console.log(`${todo.length} shots to generate with ${MODEL}`);
+console.log(`${todo.length} shots to generate with ${MODEL} (two people and last retries: ${STRONG})${DIRECT ? ', prompts by the director' : ''}`);
 
 const queue = [...todo];
 const failed = [];
@@ -178,4 +224,6 @@ await Promise.all(Array.from({ length: CONC }, async () => {
 await saving;
 if (failed.length) { console.error(`Failed (${failed.length}):`, failed.join(',')); process.exitCode = 1; }
 else console.log('done');
+console.log(`image cost: ${imageCost.toFixed(4)} credits`);
+if (DIRECT) console.log(`director cost: ${directorCost().toFixed(4)} credits`);
 if (REVIEW) console.log(`review cost: ${reviewCost().toFixed(4)} credits`);
