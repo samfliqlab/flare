@@ -12,6 +12,11 @@ import { liveLine } from '../live/ai';
 import { bark, type BarkTrigger } from '../game/barks';
 import { storageKey } from '../variant';
 import { AVATAR_PRICE, avatarsOn, setAvatar } from '../game/avatar';
+import { swapShot } from '../live/looks';
+import liveShots from '../../content/cgi/live-shots.json';
+
+/** CGI copy: shots after a date that show her in the look the player chose (rendered live, per-avatar fallback). */
+const LIVE_SHOTS = liveShots as Record<string, string[]>;
 
 const KEY = storageKey('flare.save.v2');
 
@@ -209,6 +214,15 @@ export const useGame = create<State>((set, get) => {
     }
   };
 
+  /** The live render of a post-date shot with her chosen look, when there is one to make. */
+  const liveSwapFor = (code: string, run = get().save.run): Promise<string> | null => {
+    const s = get().save;
+    const dr = run?.date;
+    if (!avatarsOn || !dr?.liveUrl || !dr.score || dr.score.result === 'FAIL' || !s.settings.live || !s.settings.proxyUrl) return null;
+    if (!LIVE_SHOTS[dr.id]?.includes(code)) return null;
+    return swapShot(s.settings.proxyUrl, code, dr.liveUrl, config.live.revealTimeoutMs * 2);
+  };
+
   const advance = () => {
     for (let guard = 0; guard < 400; guard++) {
       const s = get().save; const run = s.run;
@@ -225,7 +239,13 @@ export const useGame = create<State>((set, get) => {
           // the CGI copy: after the intro flashback, she chooses who she is
           if (avatarsOn && !s.avatar && node.id === 'OP00.2') { stop(); patchRun((r) => ({ ...r, block: 'avatar', line: null })); return; }
           break;
-        case 'img': patchRun((r) => ({ ...r, img: node.code })); break;
+        case 'img': {
+          patchRun((r) => ({ ...r, img: node.code }));
+          const swap = liveSwapFor(node.code);
+          // the pre-built shot (her in the default look) shows at once; her own look fades in when it's ready
+          if (swap) swap.then((url) => { if (get().save.run?.img === node.code) patchRun((r) => ({ ...r, img: url })); }).catch(() => {});
+          break;
+        }
         case 'placeholder': if (skipping) { patchRun((r) => ({ ...r, img: node.code })); break; } patchRun((r) => ({ ...r, img: node.code, line: node })); return;
         case 'nar': case 'say': {
           if (node.cond) {
@@ -522,6 +542,8 @@ export const useGame = create<State>((set, get) => {
         if (sc.result === 'FAIL') audio.sfx('fail');
       }
       patchRun((r) => ({ ...r, block: null }));
+      // start her post-date shots now, so they are ready when the story gets there
+      for (const code of LIVE_SHOTS[d.id] ?? []) liveSwapFor(code)?.catch(() => {});
       advance();
     },
 

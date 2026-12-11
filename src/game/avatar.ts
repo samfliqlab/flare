@@ -3,11 +3,11 @@
 import { ART } from '../variant';
 import avatarCodes from '../../content/cgi/avatar-codes.json';
 
-export interface Avatar { id: string; skin: string; hair: string; eyes: string; clothes: string }
+export interface Avatar { id: string; skin: string; hair: string; eyes: string; clothes: string; everyday: string }
 export const AVATARS: Avatar[] = [
-  { id: 'alicia', skin: 'Warm olive', hair: 'Long chestnut waves', eyes: 'Honey brown', clothes: 'Cream knit + jeans' },
-  { id: 'nia', skin: 'Deep brown', hair: 'Long box braids', eyes: 'Dark brown', clothes: 'Denim jacket + black jeans' },
-  { id: 'rose', skin: 'Fair, freckled', hair: 'Copper shoulder waves', eyes: 'Grey-green', clothes: 'Sage cardigan + pleated skirt' },
+  { id: 'alicia', skin: 'Warm olive', hair: 'Long chestnut waves', eyes: 'Honey brown', clothes: 'Cream knit + jeans', everyday: 'a cream fine-knit sweater tucked into straight blue jeans and white sneakers' },
+  { id: 'nia', skin: 'Deep brown', hair: 'Long box braids', eyes: 'Dark brown', clothes: 'Denim jacket + black jeans', everyday: 'a light-wash denim jacket over a plain white tee, black skinny jeans and black ankle boots' },
+  { id: 'rose', skin: 'Fair, freckled', hair: 'Copper shoulder waves', eyes: 'Grey-green', clothes: 'Sage cardigan + pleated skirt', everyday: 'a soft sage cardigan over a white camisole, a pleated cream midi skirt and brown loafers' },
 ];
 export const AVATAR_PRICE = 100;
 export const avatarsOn = ART === 'cgi';

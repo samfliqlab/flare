@@ -3,6 +3,11 @@
 //   POST /reveal  { dateId, setting, who, venue, face, items:[{name,slot,thumb}], mode?, base?, size? } -> { url, prompt }
 //       Renders the player's styled look into the date venue (Flux Klein edit with references).
 //       mode 'dress': venue is the character already standing there; only the clothes change (styling preview).
+//   POST /look    { base, avatar, rest, items:[{name,slot,thumb}] } -> { url }   (CGI copy)
+//       Her full-body look on a grey studio sweep, from her avatar sheet and the item cards she has on so far.
+//   POST /swap    { base, code, avatar, look } -> { url }   (CGI copy)
+//       A story shot after the date, with her in the look she chose: the shot's plate (or her pre-rendered
+//       shot) plus the look render. The recipe for each shot is read from <base>swaps.json on Pages.
 //   POST /line    { guy, cat, stars, scene, options:[a,b], examples } -> { choice, reply, thought }
 //       Writes a power-up choice and his reaction in his voice.
 //   GET  /health  -> { ok, image, text }
@@ -104,6 +109,72 @@ async function reveal(body, env) {
   return { url: r.imageURL, prompt };
 }
 
+const AVATARS = ['alicia', 'nia', 'rose', 'model'];
+function liveBase(body, env) {
+  const base = String(body.base || '');
+  if (!base.endsWith('/') || !assetOk(base, env)) throw new Error('base url not allowed');
+  return base;
+}
+// look renders come back from Runware; only those may be passed on as references
+function lookOk(url, env) {
+  try { const u = new URL(url); return u.protocol === 'https:' && (env.LOOK_HOSTS || 'im.runware.ai').split(',').map((x) => x.trim()).includes(u.hostname); } catch { return false; }
+}
+
+async function look(body, env) {
+  const base = liveBase(body, env);
+  const av = AVATARS.includes(body.avatar) ? body.avatar : 'alicia';
+  const items = (Array.isArray(body.items) ? body.items : []).slice(0, 4).map((i) => ({ name: clip(i.name, 60), slot: clip(i.slot, 12), thumb: i.thumb })).filter((i) => assetOk(i.thumb, env));
+  const refs = [`${base}avatar.${av}.jpg`, ...items.map((i) => i.thumb)];
+  const who = av === 'model' ? 'Image 1 is the fashion model: keep her, her hair and her face turned partly away in shadow' : 'Image 1 is her character sheet: keep her face, skin tone, eyes and her exact hairstyle, length and colour (braids stay braids, curls stay curls)';
+  const worn = items.map((i, k) => `the ${i.name.toLowerCase()} (image ${k + 2})`).join(', ');
+  const rest = clip(body.rest, 160);
+  const prompt = `${STYLE_CGI}
+Full-body fashion reference of exactly one woman (a single person, shown once) on a plain light-grey studio background, standing in a relaxed three-quarter pose, head to toe in frame.
+${who}.
+${items.length ? `She wears ${worn}, matching each piece's colour, material and shape exactly.${rest ? ` For anything not listed she keeps ${rest}.` : ''}` : `She wears ${rest || 'her own clothes from image 1'}.`}
+The picture shows only her, once: no item cards, no product shots, no second figure.`;
+  const r = await runware(env, { taskType: 'imageInference', model: env.IMAGE_MODEL || 'bfl:flux@3-image-klein', width: 576, height: 1024, numberResults: 1, outputFormat: 'JPG', positivePrompt: prompt, inputs: { referenceImages: refs } });
+  return { url: r.imageURL };
+}
+
+const recipes = new Map();
+async function swapRecipe(base) {
+  const hit = recipes.get(base);
+  if (hit && Date.now() - hit.at < 600_000) return hit.data;
+  const res = await fetch(`${base}swaps.json`);
+  if (!res.ok) throw new Error(`no swaps.json (${res.status})`);
+  const data = await res.json();
+  recipes.set(base, { at: Date.now(), data });
+  return data;
+}
+const NAMES = { daniel: 'Daniel', theo: 'Theo', kai: 'Kai', gwen: 'Gwen', connor: 'Connor', maya: 'Maya' };
+
+async function swap(body, env) {
+  const base = liveBase(body, env);
+  const av = AVATARS.includes(body.avatar) && body.avatar !== 'model' ? body.avatar : 'alicia';
+  if (!lookOk(body.look, env)) throw new Error('look url not allowed');
+  const { style, swaps } = await swapRecipe(base);
+  const sw = swaps?.[clip(body.code, 24)];
+  if (!sw) throw new Error('no such shot');
+  let refs, prompt;
+  if (sw.kind === 'plate') {
+    refs = [`${base}${sw.plate.replace(/^live\//, '')}`, `${base}avatar.${av}.jpg`, body.look];
+    const guys = (sw.guys || []).filter((g) => NAMES[g]);
+    for (const g of guys) refs.push(`${base}sheet.${g}.jpg`);
+    prompt = `${style}
+Image 1 is a finished scene in which a grey clay mannequin stands in for a woman. Replace the mannequin with the woman in image 2: the same face, skin tone, eyes and exact hairstyle, wearing exactly the outfit shown in image 3, not the clothes in image 2. Put her exactly where the mannequin is, with the same pose, gesture, scale and direction, lit by the scene's own light. Keep everything else in image 1 the same: the camera, the set, the light and every other person. No grey mannequin and no mannequin stand may remain.
+Scene: ${sw.scene}
+${guys.map((g, k) => `Image ${k + 4} is ${NAMES[g]}'s character sheet, only to keep ${g === 'gwen' || g === 'maya' ? 'her' : 'his'} face right; leave ${g === 'gwen' || g === 'maya' ? 'her' : 'him'} as in image 1.`).join(' ')}`;
+  } else {
+    refs = [`${base}${sw.base.replace(/^live\//, '').replace('{avatar}', av)}`, body.look];
+    prompt = `${style}
+Edit image 1: change only the clothes of the woman in it, to exactly the outfit shown in image 2 (every piece, matching colour, material and shape). Keep her face, hair, pose, size and place, and keep everything else in image 1 exactly the same: the camera, the set, the light, the mural and any other person.
+Scene: ${sw.scene}`;
+  }
+  const r = await runware(env, { taskType: 'imageInference', model: env.IMAGE_MODEL || 'bfl:flux@3-image-klein', width: 768, height: 1376, numberResults: 1, outputFormat: 'JPG', positivePrompt: prompt.slice(0, 2900), inputs: { referenceImages: refs } });
+  return { url: r.imageURL };
+}
+
 function linePrompt(b) {
   const g = VOICES[b.guy];
   const cat = CATS[b.cat];
@@ -173,6 +244,8 @@ export default {
     try { body = await req.json(); } catch { return json({ error: 'bad json' }, 400, headers); }
     try {
       if (url.pathname === '/reveal') return json(await reveal(body, env), 200, headers);
+      if (url.pathname === '/look') return json(await look(body, env), 200, headers);
+      if (url.pathname === '/swap') return json(await swap(body, env), 200, headers);
       if (url.pathname === '/line') return json(await line(body, env), 200, headers);
       return json({ error: 'not found' }, 404, headers);
     } catch (e) {

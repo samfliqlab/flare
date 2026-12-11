@@ -3,7 +3,7 @@
 import type { Guy, Item, PUCat } from '../content';
 import { ART } from '../variant';
 
-export interface CallLog { kind: 'reveal' | 'line' | 'health'; ok: boolean; ms: number; detail: string; at: number }
+export interface CallLog { kind: 'reveal' | 'line' | 'health' | 'look' | 'swap'; ok: boolean; ms: number; detail: string; at: number }
 export const callLog: CallLog[] = [];
 const log = (e: CallLog) => { callLog.unshift(e); callLog.length = Math.min(callLog.length, 30); };
 
@@ -62,4 +62,16 @@ export async function health(proxy: string) {
     log({ kind: 'health', ok: false, ms: Math.round(performance.now() - t0), detail: String(e), at: Date.now() });
     return null;
   }
+}
+
+/** CGI copy: her full-body look from her avatar sheet and the pieces she has on so far. */
+export async function liveLook(r: { proxy: string; avatar: string; rest: string; items: Item[]; timeoutMs: number }): Promise<string> {
+  const body = { base: publicUrl('live/'), avatar: r.avatar, rest: r.rest, items: r.items.map((i) => ({ name: i.name, slot: i.slot, thumb: publicUrl(`live/items/${i.id}.jpg`) })) };
+  return (await post<{ url: string }>(r.proxy, '/look', body, r.timeoutMs, 'look')).url;
+}
+
+/** CGI copy: a story shot after the date, with her in the look she chose. */
+export async function liveSwap(r: { proxy: string; code: string; avatar: string; look: string; timeoutMs: number }): Promise<string> {
+  const body = { base: publicUrl('live/'), code: r.code, avatar: r.avatar, look: r.look };
+  return (await post<{ url: string }>(r.proxy, '/swap', body, r.timeoutMs, 'swap')).url;
 }
