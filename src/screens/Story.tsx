@@ -6,6 +6,8 @@ import { GUY_INFO, powerups, SPEAKER_COLOR, type Guy, type Timeline } from '../c
 import { Styling } from './Styling';
 import { Reveal } from './Reveal';
 import { audio } from '../audio/audio';
+import { AvatarScreen } from './Avatar';
+import { named, herName } from '../game/avatar';
 
 const NAMES: Record<string, string> = { ALICIA: 'Alicia', DANIEL: 'Daniel', THEO: 'Theo', KAI: 'Kai', FRAGMENT: 'The Fragment', CONNOR: 'Connor', MAYA: 'Mamá', NEWS: 'News', GWEN: 'Gwen' };
 
@@ -24,6 +26,7 @@ export function StoryScreen() {
   if (run.block === 'styling') return <Styling />;
   if (run.block === 'reveal') return <Reveal />;
   if (run.block === 'split') return <Split />;
+  if (run.block === 'avatar') return <AvatarScreen />;
 
   const line = run.line;
   const fragmentOnScreen = run.ep === 'HUB00' && /^HUB00\.[3-6]/.test(run.img ?? '');
@@ -37,11 +40,11 @@ export function StoryScreen() {
       {fragmentOnScreen && !card && <Orb style={{ left: '50%', top: '34%', marginLeft: -32 }} talking={line?.t === 'say' && line.who === 'FRAGMENT'} />}
       {!run.choice && !run.block && <button className="vn-tap" onClick={next} aria-label="Continue" />}
       {line && line.t === 'placeholder' && (
-        <div className="dialogue nar" onClick={next}><p>{line.text}</p></div>
+        <div className="dialogue nar" onClick={next}><p>{named(line.text)}</p></div>
       )}
       {line && (line.t === 'say' || line.t === 'nar') && <Dialogue />}
       {run.choice && <Choices />}
-      {run.block === 'place' && run.place && <PlaceCard name={run.place.name} />}
+      {run.block === 'place' && run.place && <PlaceCard name={named(run.place.name)} />}
       {run.block === 'timeline' && run.timelineCard && <TimelineCard t={run.timelineCard} />}
       {run.block === 'tutorial' && <HubTutorial />}
       {fxOn && <Fx name={fxOn.name} k={fxOn.key} />}
@@ -69,12 +72,12 @@ function Dialogue() {
   const line = useGame((s) => s.save.run?.line);
   const next = useGame((s) => s.next);
   if (!line || (line.t !== 'say' && line.t !== 'nar')) return null;
-  if (line.t === 'nar') return <div className="dialogue nar" onClick={next}><p>{line.text}</p></div>;
+  if (line.t === 'nar') return <div className="dialogue nar" onClick={next}><p>{named(line.text)}</p></div>;
   const color = SPEAKER_COLOR[line.who] ?? '#fff';
   return (
     <div className="dialogue" onClick={next} style={{ ['--who' as string]: color } as React.CSSProperties}>
-      <span className="who" style={{ color }}>{NAMES[line.who] ?? line.who}</span>
-      <p>{line.text}</p>
+      <span className="who" style={{ color }}>{line.who === 'ALICIA' ? herName() : NAMES[line.who] ?? line.who}</span>
+      <p>{named(line.text)}</p>
     </div>
   );
 }
@@ -86,14 +89,14 @@ function Choices() {
   return (
     <div className="choices">
       {choice.node.options.map((o) => (
-        <button key={o.id} className="choice" onClick={() => choose(o.id)}>{o.text}</button>
+        <button key={o.id} className="choice" onClick={() => choose(o.id)}>{named(o.text)}</button>
       ))}
       {choice.pus.map((p) => {
         const c = powerups.categories[p.cat];
         return (
           <button key={p.key} className="choice pu" onClick={() => !p.loading && choosePU(p.key)} style={{ animationDelay: '.1s' }}>
             <span className="pu-icon" style={{ color: c.color }} title={`${c.label} ${'★'.repeat(p.stars)}`}>{c.icon}</span>
-            <span style={{ flex: 1 }}>{p.loading ? <span className="shimmer" /> : p.text}</span>
+            <span style={{ flex: 1 }}>{p.loading ? <span className="shimmer" /> : named(p.text ?? '')}</span>
           </button>
         );
       })}

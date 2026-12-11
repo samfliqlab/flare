@@ -5,9 +5,11 @@ import { Design, MemoryBoard, Wardrobe } from './screens/Wardrobe';
 import { MemCard, MemoryViewer, PullOverlay } from './screens/Pull';
 import { Confirm, Crash, Dev, EndCard, PurchaseConfirm, Store, Title } from './screens/Meta';
 import { StabPop, Toasts } from './components/Bits';
+import { AvatarScreen } from './screens/Avatar';
 
 export default function App() {
   const screen = useGame((s) => s.screen);
+  const avatarEdit = useGame((s) => s.avatarEdit);
   return (
     <div className="frame">
       {screen === 'title' && <Title />}
@@ -18,6 +20,7 @@ export default function App() {
       {screen === 'memories' && <MemoryBoard />}
       {screen === 'design' && <Design />}
       {screen === 'end' && <EndCard />}
+      {avatarEdit && <AvatarScreen edit />}
       <PullOverlay />
       <MemCard />
       <MemoryViewer />

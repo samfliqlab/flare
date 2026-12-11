@@ -1,3 +1,4 @@
+import { named } from '../game/avatar';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useGame } from '../state/store';
 import { audio } from '../audio/audio';
@@ -102,7 +103,7 @@ export function Bubble({ style }: { style?: React.CSSProperties }) {
   const [show, setShow] = useState(false);
   useEffect(() => { if (!b) return; setShow(true); const t = setTimeout(() => setShow(false), 5200); return () => clearTimeout(t); }, [b]);
   if (!b || !show) return null;
-  return <div key={b.key} className="fragment-bubble" style={style} onClick={() => setShow(false)}>{b.text}</div>;
+  return <div key={b.key} className="fragment-bubble" style={style} onClick={() => setShow(false)}>{named(b.text)}</div>;
 }
 
 export function Toasts() {

@@ -11,6 +11,7 @@ import { audio, type Bed } from '../audio/audio';
 import { liveLine } from '../live/ai';
 import { bark, type BarkTrigger } from '../game/barks';
 import { storageKey } from '../variant';
+import { AVATAR_PRICE, avatarsOn, setAvatar } from '../game/avatar';
 
 const KEY = storageKey('flare.save.v2');
 
@@ -32,6 +33,7 @@ interface UI {
   confirm: { title: string; body: string; ok: string; onOk: () => void } | null;
   purchase: { title: string; price: string; grant: () => void } | null;
   memCard: { ids: string[]; resume: 'pull' | 'run' | null } | null;
+  avatarEdit: boolean;           // the change-your-look screen, opened from the hub or wardrobe
 }
 
 interface Actions {
@@ -53,6 +55,8 @@ interface Actions {
   skip: () => void;
   closeCard: () => void;
   closeMemCard: () => void;
+  pickAvatar: (id: string, name: string) => void;
+  changeAvatar: (id: string, name: string) => boolean;
   // date
   wear: (slot: Slot, itemId: string | null) => void;
   confirmLook: () => void;
@@ -216,7 +220,11 @@ export const useGame = create<State>((set, get) => {
       // anything that waits for the player ends a skip
       const stop = () => { if (get().save.run?.skipping) patchRun((r) => ({ ...r, skipping: false })); };
       switch (node.t) {
-        case 'scene': patchRun((r) => ({ ...r, loc: node.loc })); break;
+        case 'scene':
+          patchRun((r) => ({ ...r, loc: node.loc }));
+          // the CGI copy: after the intro flashback, she chooses who she is
+          if (avatarsOn && !s.avatar && node.id === 'OP00.2') { stop(); patchRun((r) => ({ ...r, block: 'avatar', line: null })); return; }
+          break;
         case 'img': patchRun((r) => ({ ...r, img: node.code })); break;
         case 'placeholder': if (skipping) { patchRun((r) => ({ ...r, img: node.code })); break; } patchRun((r) => ({ ...r, img: node.code, line: node })); return;
         case 'nar': case 'say': {
@@ -354,7 +362,7 @@ export const useGame = create<State>((set, get) => {
   };
 
   return {
-    screen: 'title', timelineGuy: null, storeOpen: false, devOpen: false, pullShow: null, memoryView: null, toasts: [], bubble: null, crash: false, confirm: null, purchase: null, memCard: null, stabPop: null,
+    screen: 'title', timelineGuy: null, storeOpen: false, devOpen: false, pullShow: null, memoryView: null, toasts: [], bubble: null, crash: false, confirm: null, purchase: null, memCard: null, stabPop: null, avatarEdit: false,
     save: load(),
     set: (p) => set(p),
     go: (screen) => {
@@ -456,6 +464,19 @@ export const useGame = create<State>((set, get) => {
       }
       patchRun((r) => ({ ...r, block: null, place: null, timelineCard: null }));
       advance();
+    },
+    pickAvatar: (id, name) => {
+      patch((s) => ({ ...s, avatar: id, name: name.trim() || 'Alicia' }));
+      if (get().save.run?.block === 'avatar') { patchRun((r) => ({ ...r, block: null })); advance(); }
+    },
+    changeAvatar: (id, name) => {
+      const s = get().save;
+      // a new look costs gems; a new name is free
+      if (id !== s.avatar && !get().spendGems(AVATAR_PRICE)) return false;
+      patch((x) => ({ ...x, avatar: id, name: name.trim() || 'Alicia' }));
+      set({ avatarEdit: false });
+      toast(id !== s.avatar ? 'New look saved' : 'Saved', 'reward');
+      return true;
     },
     closeMemCard: () => {
       const mc = get().memCard; if (!mc) return;
@@ -599,8 +620,10 @@ export const useGame = create<State>((set, get) => {
 
 // Persist the save (throttled).
 let saveTimer: number | undefined;
+setAvatar(useGame.getState().save.avatar, useGame.getState().save.name);
 useGame.subscribe((st, prev) => {
   if (st.save === prev.save) return;
+  if (st.save.avatar !== prev.save.avatar || st.save.name !== prev.save.name) setAvatar(st.save.avatar, st.save.name);
   clearTimeout(saveTimer);
   saveTimer = window.setTimeout(() => localStorage.setItem(KEY, JSON.stringify(st.save)), 250);
 });

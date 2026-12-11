@@ -1,3 +1,4 @@
+import { herName, named } from '../game/avatar';
 import { useEffect, useState } from 'react';
 import { useGame } from '../state/store';
 import { mediaUrl, Img } from '../components/Media';
@@ -146,8 +147,8 @@ export function MemoryViewer() {
       <div className="mem-label">{scene.title}</div>
       {ln && (
         <div className={`dialogue ${ln.who === 'NAR' ? 'nar' : ''}`} key={`${beat}.${line}`}>
-          {ln.who !== 'NAR' && <span className="who" style={{ color: ln.who === 'ALICIA' ? '#f3c9a8' : GUY_INFO[scene.guy].accent }}>{ln.who === 'ALICIA' ? 'Alicia' : GUY_INFO[scene.guy].short}</span>}
-          <p>{ln.text}</p><span className="more">{beat + 1}/{scene.beats.length}</span>
+          {ln.who !== 'NAR' && <span className="who" style={{ color: ln.who === 'ALICIA' ? '#f3c9a8' : GUY_INFO[scene.guy].accent }}>{ln.who === 'ALICIA' ? herName() : GUY_INFO[scene.guy].short}</span>}
+          <p>{named(ln.text)}</p><span className="more">{beat + 1}/{scene.beats.length}</span>
         </div>
       )}
       <button className="icon-btn" style={{ position: 'absolute', top: 'calc(var(--safe-top) + 12px)', right: 12, zIndex: 5 }} onClick={(e) => { e.stopPropagation(); close(); }} aria-label="Close">✕</button>

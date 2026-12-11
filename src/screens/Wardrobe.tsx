@@ -1,3 +1,4 @@
+import { AVATAR_PRICE, avatarsOn, herName } from '../game/avatar';
 import { useEffect, useState } from 'react';
 import { useGame } from '../state/store';
 import { Gem, ItemCard, TopBar } from '../components/Bits';
@@ -27,9 +28,14 @@ export function Wardrobe() {
         <button className="btn primary" style={{ flex: 1 }} onClick={() => { audio.sfx('tap'); wardrobePull(1); }}>Pull ×1{RULES.cardsPerDraw > 1 ? ` · ${RULES.cardsPerDraw} cards` : ''} · <Gem size={13} /> {config.prices.chest}</button>
         <button className="btn gold" style={{ flex: 1 }} onClick={() => { audio.sfx('tap'); wardrobePull(10); }}>×10{RULES.cardsPerDraw > 1 ? ` · ${10 * RULES.cardsPerDraw}` : ''} · <Gem size={13} /> {config.prices.tenPull.toLocaleString()}</button>
       </div>
+      {avatarsOn && (
+        <button className="btn ghost" style={{ margin: '0 14px 12px', width: 'calc(100% - 28px)' }} onClick={() => { audio.sfx('tap'); set({ avatarEdit: true }); }}>
+          Change your look · <Gem size={13} /> {AVATAR_PRICE} · rename free
+        </button>
+      )}
       <div className="fine" style={{ padding: '0 16px 10px' }}>Legendary guaranteed in {toPity} {RULES.cardsPerDraw > 1 ? 'cards' : 'pulls'} · now {(legendaryChance(s.pity) * 100).toFixed(0)}% · 10-pulls include a rare or better</div>
       <div className="filters">
-        <button className={`filter ${who === 'her' ? 'on' : ''}`} onClick={() => { setWho('her'); setSlot('all'); }}>For Alicia</button>
+        <button className={`filter ${who === 'her' ? 'on' : ''}`} onClick={() => { setWho('her'); setSlot('all'); }}>For {herName()}</button>
         <button className={`filter ${who === 'him' ? 'on' : ''}`} onClick={() => { setWho('him'); setSlot('all'); }}>For him</button>
         <span style={{ width: 8 }} />
         <button className={`filter ${slot === 'all' ? 'on' : ''}`} onClick={() => setSlot('all')}>All</button>

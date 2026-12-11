@@ -23,7 +23,7 @@ export interface Run {
   date: DateRun | null;
   lastDate: { date: Node; result: Node | null } | null;
   fx: { name: string; key: number } | null;
-  block: null | 'styling' | 'reveal' | 'pull' | 'memory' | 'split' | 'tutorial' | 'place' | 'timeline' | 'memcard';
+  block: null | 'avatar' | 'styling' | 'reveal' | 'pull' | 'memory' | 'split' | 'tutorial' | 'place' | 'timeline' | 'memcard';
   place: { code: string | null; name: string } | null;
   timelineCard: Timeline | null;
   skipping: boolean;
@@ -63,6 +63,8 @@ export interface Save {
   run: Run | null;
   settings: Settings;
   seen: Record<string, boolean>;
+  avatar: string | null;          // CGI copy: alicia / nia / rose, picked after the intro
+  name: string;                  // what the story calls her (default Alicia)
 }
 
 export function newSave(): Save {
@@ -88,5 +90,7 @@ export function newSave(): Save {
     run: null,
     settings: { muted: false, live: true, proxyUrl: config.live.proxyUrl, legendaryOnN: config.testLegendaryOnPull, forceRarity: null, forceResult: null },
     seen: {},
+    avatar: null,
+    name: 'Alicia',
   };
 }

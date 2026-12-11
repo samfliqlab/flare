@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
+import { avatarCode } from '../game/avatar';
+import { useGame } from '../state/store';
 
 const BASE = import.meta.env.BASE_URL;
 /** A media code ("D01.4.2", "ITEM.HC01") or a full URL (live renders). */
-export const mediaUrl = (code: string) => (/^(https?:|data:|blob:)/.test(code) ? code : `${BASE}media/${code}.webp`);
+export const mediaUrl = (code: string) => (/^(https?:|data:|blob:)/.test(code) ? code : `${BASE}media/${avatarCode(code)}.webp`);
 
 export function Img({ code, className = '', push = false, alt = '', label }: { code: string | null; className?: string; push?: boolean; alt?: string; label?: string }) {
   const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [code]);
+  const avatar = useGame((s) => s.save.avatar); // re-resolve per-avatar images when she changes her look
+  useEffect(() => setFailed(false), [code, avatar]);
   if (!code) return <div className={`shot-ph empty ${className}`} />;
   if (failed) {
     return <div className={`shot-ph ${className}`}><b>{label ?? 'Flare'}</b><span>{code}</span></div>;

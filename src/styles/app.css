@@ -503,3 +503,22 @@ img { user-select: none; -webkit-user-drag: none; }
 @keyframes sparkRing { from { transform: scale(0.4); opacity: 1; } to { transform: scale(6); opacity: 0; border-width: 0.5px; } }
 @keyframes sparkFly { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .spark-layer { display: none; } }
+
+/* avatar mode (CGI copy): who she is, then her name */
+.av-faces { display: flex; gap: 8px; }
+.av-face { width: 56px; height: 56px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line-strong); background: #ddd; padding: 0; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.av-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.av-face.on { border-color: var(--aurora); box-shadow: 0 0 0 2px rgba(125, 255, 196, 0.5); transform: translateY(-3px); }
+.av-head { position: absolute; left: 0; right: 0; bottom: calc(var(--safe-bottom) + 214px); z-index: 6; text-align: center; padding: 0 20px; pointer-events: none; }
+.av-head h2 { margin: 0; font-family: var(--display); font-size: 32px; font-weight: 600; letter-spacing: .04em; text-shadow: 0 2px 18px rgba(0,0,0,.85); }
+.av-head p { margin: 4px 0 0; font-size: 13px; color: #ece6ff; text-shadow: 0 1px 10px rgba(0,0,0,.9); }
+.av-attrs { position: absolute; left: 12px; right: 12px; bottom: calc(var(--safe-bottom) + 96px); z-index: 6; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.av-attr { padding: 8px 10px; background: rgba(12, 9, 22, 0.78); border-left: 2px solid var(--edge); backdrop-filter: blur(6px); clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); animation: rise .5s ease both; }
+.av-attr span { display: block; font-family: var(--display); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--text-dim); }
+.av-attr b { font-size: 14px; font-weight: 600; }
+.name-card { position: absolute; left: 12px; right: 12px; bottom: calc(var(--safe-bottom) + 16px); z-index: 6; padding: 20px 18px 18px; background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px), linear-gradient(160deg, rgba(22,16,34,.94), rgba(9,7,18,.92)); border: 1px solid rgba(255,255,255,.14); border-left: 2px solid var(--edge); border-radius: 3px; animation: rise .5s ease both; }
+.name-card h2 { margin: 0 0 4px; font-family: var(--display); font-size: 24px; font-weight: 600; letter-spacing: .03em; }
+.name-card p { margin: 0 0 14px; }
+.name-card input { width: 100%; margin-bottom: 14px; padding: 13px 14px; font: 600 20px var(--display); letter-spacing: .06em; color: var(--text); background: rgba(0,0,0,.45); border: 1px solid var(--line-strong); border-radius: 2px; outline: none; }
+.name-card input:focus { border-color: var(--edge); box-shadow: 0 0 0 2px rgba(255,196,120,.25); }
+.overlay-screen { position: absolute; inset: 0; z-index: 40; background: #07060d; }

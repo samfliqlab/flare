@@ -6,8 +6,14 @@ import { config, items, SLOT_LABEL, story, type Slot } from '../content';
 import { itemHints } from '../game/scoring';
 import { cachedLook, forgetLook, lookKey, renderLook } from '../live/looks';
 import { audio } from '../audio/audio';
+import { ART } from '../variant';
 
-export const DATE_TITLE: Record<string, string> = {
+export const DATE_TITLE: Record<string, string> = ART === 'cgi' ? {
+  TUT01: 'The storm look',
+  D01: 'Freshers Formal',
+  T01: 'First date: The Low Note',
+  K01: 'The Vellistra Gala',
+} : {
   TUT01: 'The storm look',
   D01: 'The Winter Formal',
   T01: 'Disguise Theo',

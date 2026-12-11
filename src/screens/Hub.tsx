@@ -1,3 +1,4 @@
+import { avatarsOn, herName } from '../game/avatar';
 import { useEffect, useState } from 'react';
 import { useGame } from '../state/store';
 import { Backdrop, Img } from '../components/Media';
@@ -45,8 +46,9 @@ export function Hub() {
 
       <Hotspot x={17} y={60} icon="👗" label="Wardrobe" n={newItems} onClick={() => go('wardrobe')} />
       <Hotspot x={82} y={47} icon="📌" label="Memory Board" n={unseenMem} onClick={() => go('memories')} />
-      <Hotspot x={74} y={68} icon="⧖" label="Stability" onClick={() => set({ bubble: { text: s.stab > 40 ? 'Holding. Barely. Like your posture.' : s.stab >= 20 ? 'The walls are getting thin. I can hear the other lives breathing.' : 'Alicia. I\'m serious now. Do something good. Fast.', key: Date.now() } })} />
+      <Hotspot x={74} y={68} icon="⧖" label="Stability" onClick={() => set({ bubble: { text: s.stab > 40 ? 'Holding. Barely. Like your posture.' : s.stab >= 20 ? 'The walls are getting thin. I can hear the other lives breathing.' : `${herName()}. I'm serious now. Do something good. Fast.`, key: Date.now() } })} />
       <Hotspot x={46} y={77} icon="🎨" label="Redecorate" onClick={() => { go('design'); setTimeout(() => say('design'), 300); }} />
+      {avatarsOn && <Hotspot x={12} y={24} icon="🪞" label="You" onClick={() => set({ avatarEdit: true })} />}
       <Hotspot x={88} y={24} icon="💎" label="Store" onClick={() => { set({ storeOpen: true }); say('store'); }} />
 
       <Orb style={{ left: '24%', top: '40%' }} talking={talk} onClick={() => say('idle')} />
