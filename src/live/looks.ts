@@ -2,8 +2,9 @@
 // Renders are cached by look (in memory and localStorage), so trying a combination again is instant.
 import { itemById, story, type Slot } from '../content';
 import { liveReveal } from './ai';
+import { storageKey } from '../variant';
 
-const KEY = 'flare.looks.v1';
+const KEY = storageKey('flare.looks.v1');
 const cache = new Map<string, string>(loadCache());
 const inflight = new Map<string, Promise<string>>();
 

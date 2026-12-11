@@ -1,6 +1,7 @@
 // Client for the live generation proxy (worker/), a Cloudflare Worker that holds the Runware key.
 // The page never sees the key. Everything here has a pre-built fallback, so the game plays without it.
 import type { Guy, Item, PUCat } from '../content';
+import { ART } from '../variant';
 
 export interface CallLog { kind: 'reveal' | 'line' | 'health'; ok: boolean; ms: number; detail: string; at: number }
 export const callLog: CallLog[] = [];
@@ -33,6 +34,7 @@ export async function liveReveal(r: RevealReq): Promise<string> {
     dateId: r.dateId,
     setting: r.setting,
     who: r.who,
+    style: ART === 'cgi' ? 'cgi' : undefined,
     mode: r.dress ? 'dress' : undefined,
     size: r.dress ? 'preview' : undefined,
     base: r.dress ? (r.who === 'him' ? 'a plain white undershirt and plain grey sweatpants, barefoot' : 'a plain nude-beige slip, barefoot') : undefined,

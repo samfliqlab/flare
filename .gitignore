@@ -4,3 +4,4 @@ art/raw
 *.local
 .DS_Store
 worker/.wrangler
+art/cgi/raw

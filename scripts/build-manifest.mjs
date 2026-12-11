@@ -5,15 +5,22 @@
 //   3. items        product shots on a soft grey sweep (Cover Club style)
 //   4. memories     POV photos of him (commons); 5-beat VN scenes (rares, legendaries)
 //   5. studio       the hub studio design chain: 000 -> x00 -> xy0 -> xyz, each an edit of its parent
-// Usage: node scripts/build-manifest.mjs
+// Usage: node scripts/build-manifest.mjs [--variant cgi]
+//   --variant cgi writes content/media-manifest.cgi.json: the same shots in the 3D game-CGI idol style.
 import { readFile, writeFile } from 'node:fs/promises';
 
 const story = JSON.parse(await readFile('content/story.json', 'utf8'));
 const items = JSON.parse(await readFile('content/items.json', 'utf8'));
 const memories = JSON.parse(await readFile('content/memories.json', 'utf8'));
 const studio = JSON.parse(await readFile('content/studio.json', 'utf8'));
+const VARIANT = process.argv.includes('--variant') ? process.argv[process.argv.indexOf('--variant') + 1] : null;
+if (VARIANT && VARIANT !== 'cgi') throw new Error(`unknown variant ${VARIANT}`);
 
-export const STYLE = 'Photoreal cinematic film still, warm glowing romantic colour grade, soft bloom and halation, gentle aurora green and violet accents in the light, 35mm film grain, shallow depth of field, intimate visual novel framing. No text, no captions, no logos, no watermark.';
+const STYLE_PHOTO = 'Photoreal cinematic film still, warm glowing romantic colour grade, soft bloom and halation, gentle aurora green and violet accents in the light, 35mm film grain, shallow depth of field, intimate visual novel framing. No text, no captions, no logos, no watermark.';
+
+const STYLE_CGI = 'Polished real-time 3D game CGI, Unreal Engine 5 style render from a premium otome romance game, not a photograph: handsome K-pop idol looks, smooth skin with soft subsurface scattering, silky strand-rendered hair, eyes of natural size and shape with realistic irises, soft relaxed eyelids and small gentle catchlights (never glowing, never wide or staring), soft cinematic lighting with a gentle rim light and light bloom, gentle aurora green and violet accents in the light, shallow depth of field, intimate visual novel framing. No text, no captions, no logos, no watermark.';
+const STYLE_CGI_SET = 'Polished real-time 3D game environment art, Unreal Engine 5 style background from a premium otome romance game, not a photograph: clean stylised materials, glossy cinematic lighting with gentle bloom, soft global illumination, gentle aurora green and violet accents in the light, shallow depth of field. No text, no captions, no logos, no watermark.';
+export const STYLE = VARIANT === 'cgi' ? STYLE_CGI : STYLE_PHOTO;
 
 const PEOPLE = {
   ALICIA: { ref: 'alicia', desc: 'the young woman from the reference (same face: honey-brown eyes, faint dimples, long wavy chestnut hair)' },
@@ -23,6 +30,11 @@ const PEOPLE = {
   CONNOR: { ref: null, desc: 'Connor, a broad 28-year-old man with a buzzcut' },
   MAYA: { ref: null, desc: 'Maya, a warm Latina woman in her thirties with long dark wavy hair' },
 };
+if (VARIANT === 'cgi') {
+  PEOPLE.DANIEL.desc = 'the young Korean-American man from the reference (same face, soft dark brown hair in a centre part)';
+  PEOPLE.THEO.desc = 'the young Korean man from the reference (same face, tousled ash-golden blond hair, small gold hoop earrings)';
+  PEOPLE.KAI.desc = 'the young Korean man from the reference (same face, black wavy curls over his brow, dark grey-green eyes, a faint scar through his eyebrow)';
+}
 
 const OUTFITS = {
   'Alicia.1': 'a cream cable-knit sweater dress under a camel wool coat, gold hoops',
@@ -214,8 +226,27 @@ for (const d of codes) {
   add({ code: `STUDIO.${d}`, group: 'studio', parent: `STUDIO.${p}`, loc: null, refs: [], prompt: `Edit this studio photo. Change only the ${slot.edit}: ${opt.desc}. Keep everything else exactly the same: same camera, same layout, same skylight with aurora, same positions of the racks, the corkboard, the three portrait frames and the cracked glass panel. Photoreal.` });
 }
 
+if (VARIANT === 'cgi') {
+  // Same shots, game-CGI wording. Product shots and grey clay sets stay as they are (they are reused, not regenerated).
+  for (const sh of shots) {
+    if (sh.group === 'item' || sh.group === 'clay') continue;
+    sh.prompt = sh.prompt
+      .replace(/Photoreal empty set/g, 'Empty 3D game set')
+      .replace(/ Photoreal\.$/, ' Polished 3D game CGI, same render style.')
+      .replace(/^Edit this (studio )?photo/, (m, st) => `Edit this ${st ?? ''}image`)
+      .replace(/^First-person point-of-view photo/, 'First-person point-of-view 3D CGI scene')
+      .replace(/nostalgic snapshot\./, `nostalgic moment. ${STYLE}`);
+    if (!sh.refs?.length && !['memory', 'look'].includes(sh.group)) {
+      // empty sets: an environment-only style, or the character words in STYLE_CGI add a person
+      sh.style = STYLE_CGI_SET;
+      const empty = /no people/i.test(sh.prompt) || ['studio', 'venue', 'estab'].includes(sh.group);
+      sh.prompt = sh.prompt.replace(STYLE, STYLE_CGI_SET);
+      if (empty) sh.prompt = sh.prompt.replace(/\s*No people\.?\s*$/, '') + ' An empty room: no people, no figures, no mannequins, no faces.';
+    }
+  }
+}
 const manifest = { style: STYLE, people: PEOPLE, shots };
-await writeFile('content/media-manifest.json', JSON.stringify(manifest, null, 1));
+await writeFile(VARIANT ? `content/media-manifest.${VARIANT}.json` : 'content/media-manifest.json', JSON.stringify(manifest, null, 1));
 const by = {};
 for (const s of shots) by[s.group] = (by[s.group] ?? 0) + 1;
 console.log(shots.length, 'shots', by);

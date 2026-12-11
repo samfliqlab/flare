@@ -9,8 +9,9 @@ import { pullOne, pullTen, type PullContext } from '../game/gacha';
 import { audio, type Bed } from '../audio/audio';
 import { liveLine } from '../live/ai';
 import { bark, type BarkTrigger } from '../game/barks';
+import { storageKey } from '../variant';
 
-const KEY = 'flare.save.v2';
+const KEY = storageKey('flare.save.v2');
 
 export type Screen = 'title' | 'story' | 'hub' | 'timeline' | 'wardrobe' | 'memories' | 'design' | 'end';
 export interface Toast { id: number; text: string; accent?: string; kind?: 'chem' | 'stab' | 'info' | 'reward' }

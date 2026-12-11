@@ -1,9 +1,11 @@
 // Generates every image in content/media-manifest.json through Runware (Flux Klein).
-// Usage: node scripts/gen-media.mjs [--force] [--only CODE,CODE] [--group scene,item] [--concurrency 6]
+// Usage: node scripts/gen-media.mjs [--force] [--only CODE,CODE] [--group scene,item] [--concurrency 6] [--variant cgi]
+// --variant cgi: reads content/media-manifest.cgi.json and art/cgi/refs, writes variants/cgi/media and art/cgi/raw.
+//   Clay sets, item product shots and the title sky have no people in them, so they are copied from the main set.
 // Needs RUNWARE_API_KEY (in the Claude cloud environment the proxy supplies it; in GitHub Actions it is a repo secret).
 // Skips any shot whose public/media/<code>.webp already exists, so re-running fills gaps.
 // Order matters: clay sets first, then scenes (edits of clay), then the studio chain (each an edit of its parent).
-import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, access, copyFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { runware, download } from './runware.mjs';
 
@@ -14,18 +16,23 @@ const only = arg('--only')?.split(',');
 const groups = arg('--group')?.split(',');
 const CONC = Number(arg('--concurrency') ?? 6);
 const MODEL = process.env.FLARE_IMAGE_MODEL ?? 'bfl:flux@3-image-klein';
+const VARIANT = arg('--variant');
+const ART = VARIANT ? `art/${VARIANT}` : 'art';
+const shared = (code) => !!VARIANT && /^(CLAY|ITEM|TITLE)\./.test(code);
 const SIZES = { portrait: [768, 1376], square: [768, 768] };
-const OUT = 'public/media';
+const OUT = VARIANT ? `variants/${VARIANT}/media` : 'public/media';
 
-const manifest = JSON.parse(await readFile('content/media-manifest.json', 'utf8'));
-const refs = JSON.parse(await readFile('art/refs/uploaded.json', 'utf8'));
-const uuidPath = 'art/uuids.json';
+const manifest = JSON.parse(await readFile(VARIANT ? `content/media-manifest.${VARIANT}.json` : 'content/media-manifest.json', 'utf8'));
+const refs = JSON.parse(await readFile(`${ART}/refs/uploaded.json`, 'utf8'));
+const uuidPath = `${ART}/uuids.json`;
 const uuids = JSON.parse(await readFile(uuidPath, 'utf8').catch(() => '{}'));
+// the main set's uploads, for shared (people-free) images
+const mainUuids = VARIANT ? JSON.parse(await readFile('art/uuids.json', 'utf8').catch(() => '{}')) : uuids;
 const exists = (p) => access(p).then(() => true, () => false);
 let saving = Promise.resolve();
 const saveUuids = () => (saving = saving.then(() => writeFile(uuidPath, JSON.stringify(uuids, null, 1))));
 await mkdir(OUT, { recursive: true });
-await mkdir('art/raw', { recursive: true });
+await mkdir(`${ART}/raw`, { recursive: true });
 
 const byCode = new Map(manifest.shots.map((s) => [s.code, s]));
 
@@ -35,13 +42,22 @@ const upload = async (file) => {
 };
 /** Re-upload the character refs (Runware sometimes stops serving an old upload). */
 async function refreshRefs() {
-  for (const r of Object.keys(refs)) refs[r] = await upload(`art/refs/${r}.jpg`);
-  await writeFile('art/refs/uploaded.json', JSON.stringify(refs, null, 2));
+  for (const r of Object.keys(refs)) refs[r] = await upload(`${ART}/refs/${r}.jpg`);
+  await writeFile(`${ART}/refs/uploaded.json`, JSON.stringify(refs, null, 2));
 }
 
 /** Runware UUID of a generated image (generating it first if needed; re-uploading the local file if asked). */
 async function imageOf(code, reupload = false) {
-  const raw = `art/raw/${code}.jpg`;
+  if (shared(code)) {
+    const key = `ref:${code}`;
+    if (!mainUuids[key] || reupload) {
+      const base = `art/raw/${code}.base.jpg`;
+      execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', `art/raw/${code}.jpg`, '-q:v', '3', base]);
+      mainUuids[key] = await upload(base);
+    }
+    return mainUuids[key];
+  }
+  const raw = `${ART}/raw/${code}.jpg`;
   if (!(await exists(raw))) {
     const dep = byCode.get(code);
     if (!dep) throw new Error(`missing dependency ${code}`);
@@ -50,7 +66,7 @@ async function imageOf(code, reupload = false) {
   // Runware returns progressive JPEGs, which it won't accept back as references: re-encode to baseline and upload.
   const key = `ref:${code}`;
   if (!uuids[key] || reupload) {
-    const base = `art/raw/${code}.base.jpg`;
+    const base = `${ART}/raw/${code}.base.jpg`;
     execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', raw, '-q:v', '3', base]);
     uuids[key] = await upload(base);
     await saveUuids();
@@ -66,7 +82,8 @@ function gen(shot) {
 
 async function genOnce(shot, attempt = 0) {
   const out = `${OUT}/${shot.code}.webp`;
-  if (!force && (await exists(out)) && (await exists(`art/raw/${shot.code}.jpg`))) return;
+  if (shared(shot.code)) { await copyFile(`public/media/${shot.code}.webp`, out); return; }
+  if (!force && (await exists(out)) && (await exists(`${ART}/raw/${shot.code}.jpg`))) return;
   const images = [];
   const notes = [];
   let base = null;
@@ -80,8 +97,8 @@ async function genOnce(shot, attempt = 0) {
   let prompt;
   if (shot.raw) prompt = shot.prompt;
   else if (shot.parent) prompt = shot.prompt;
-  else if (base) prompt = `Turn the grey clay set in image 1 into a finished photoreal scene: keep its layout, architecture and camera, and give every surface real materials, colour and light. ${manifest.style}\nScene: ${shot.prompt}\n${notes.join(' ')}`;
-  else prompt = `${manifest.style}\nScene: ${shot.prompt}\n${notes.join(' ')}`;
+  else if (base) prompt = `Turn the grey clay set in image 1 into a finished ${VARIANT === 'cgi' ? '3D game-CGI' : 'photoreal'} scene: keep its layout, architecture and camera, and give every surface real materials, colour and light. ${shot.style ?? manifest.style}\nScene: ${shot.prompt}\n${notes.join(' ')}`;
+  else prompt = `${shot.style ?? manifest.style}\nScene: ${shot.prompt}\n${notes.join(' ')}`;
   const [width, height] = SIZES[shot.size] ?? SIZES.portrait;
   const task = { taskType: 'imageInference', model: MODEL, width, height, numberResults: 1, outputFormat: 'JPG', positivePrompt: prompt.slice(0, 2900) };
   if (images.length) task.inputs = { referenceImages: images };
@@ -93,7 +110,7 @@ async function genOnce(shot, attempt = 0) {
     await new Promise((ok) => setTimeout(ok, 4000));
     return genOnce(shot, attempt + 1);
   }
-  const raw = `art/raw/${shot.code}.jpg`;
+  const raw = `${ART}/raw/${shot.code}.jpg`;
   for (let k = 0; ; k++) {
     try { await download(r.imageURL, raw); break; }
     catch (e) { if (k >= 4) throw e; await new Promise((ok) => setTimeout(ok, 3000 * (k + 1))); }
