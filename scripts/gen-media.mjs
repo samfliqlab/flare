@@ -5,10 +5,9 @@
 //   the best attempt. Results go to <art>/review.json.
 // --variant cgi: reads content/media-manifest.cgi.json and art/cgi/refs, writes variants/cgi/media and art/cgi/raw.
 //   Clay sets, item product shots and the title sky have no people in them, so they are copied from the main set.
-// Model routing: FLUX Klein by default (cheap, good on one person). Shots with two people go to a stronger
-//   model (FLARE_STRONG_MODEL, default GPT Image 2), since Klein tends to split them into panels; so does the
-//   last review retry of any shot.
-// Prompt director (on by default with --variant; --no-direct turns it off): for every shot with a character
+// Model routing (opt-in): with FLARE_STRONG_MODEL set, shots with two people and the last review retry of any
+//   shot go to that model instead of Klein.
+// Prompt director (opt-in with --direct; tried and judged worse than hand-written prompts): for every shot with a character
 //   in it, a vision model (scripts/direct-prompt.mjs) looks at the images the render gets and writes the
 //   prompt, including a detailed identity description of each person; on a review retry it rewrites the
 //   prompt from the reviewer's findings. Prompts are logged to <art>/prompts.json.
@@ -30,12 +29,12 @@ const CONC = Number(arg('--concurrency') ?? 6);
 const REVIEW = args.includes('--review');
 const TRIES = Number(arg('--tries') ?? 3);
 const MODEL = process.env.FLARE_IMAGE_MODEL ?? 'bfl:flux@3-image-klein';
-const STRONG = process.env.FLARE_STRONG_MODEL ?? 'openai:gpt-image@2';
+const STRONG = process.env.FLARE_STRONG_MODEL ?? null; // e.g. openai:gpt-image@2 (off: the art director preferred Klein throughout)
 const VARIANT = arg('--variant');
 const ART = VARIANT ? `art/${VARIANT}` : 'art';
-const DIRECT = !!VARIANT && !args.includes('--no-direct');
+const DIRECT = args.includes('--direct'); // off by default: the art director preferred the hand-written prompts
 /** Klein for one person; the stronger model for two people, and for the last retry. */
-const modelFor = (shot, qa) => (shot.refs.length >= 2 || (REVIEW && qa >= 2) ? STRONG : MODEL);
+const modelFor = (shot, qa) => (STRONG && (shot.refs.length >= 2 || (REVIEW && qa >= 2)) ? STRONG : MODEL);
 const shared = (code) => !!VARIANT && /^(CLAY|ITEM|TITLE)\./.test(code);
 const SIZES = { portrait: [768, 1376], square: [768, 768] };
 const OUT = VARIANT ? `variants/${VARIANT}/media` : 'public/media';
@@ -211,7 +210,7 @@ for (const s of manifest.shots) {
 // clay and studio roots first so dependants can start sooner
 const rank = (s) => (s.group === 'clay' ? 0 : s.parent ? 2 : 1);
 todo.sort((a, b) => rank(a) - rank(b) || a.code.split('.').length - b.code.split('.').length);
-console.log(`${todo.length} shots to generate with ${MODEL} (two people and last retries: ${STRONG})${DIRECT ? ', prompts by the director' : ''}`);
+console.log(`${todo.length} shots to generate with ${MODEL} ${STRONG ? ` (two people and last retries: ${STRONG})` : ''}${DIRECT ? ', prompts by the director' : ''}`);
 
 const queue = [...todo];
 const failed = [];

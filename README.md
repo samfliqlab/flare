@@ -63,8 +63,7 @@ npm run build && npm run build:cgi                            # dist/ and dist/c
 
 ### Models and prompts
 
-- **Image models.** FLUX 3 Klein renders most shots (about 0.005 credits each). Shots with two people go to GPT Image 2 (`FLARE_STRONG_MODEL`, about 0.01), because Klein tends to split them into two panels; so does the last review retry of any shot. Override the default with `FLARE_IMAGE_MODEL`.
-- **Prompt director** (`scripts/direct-prompt.mjs`, on with `--variant`, off with `--no-direct`). For every shot with a character in it, Opus 4.8 (`FLARE_DIRECTOR`) looks at the images the render will get (the set layout or parent image, and each face reference) and writes the prompt: which image is which person, a detailed identity description of each, and one concrete frame with a pose that keeps hands simple. The identity descriptions are written once per character into `art/<variant>/refs/sheets.json` (edit them there; delete one to rewrite it). On a review retry the director rewrites the prompt from the reviewer's findings. Every prompt is logged in `art/<variant>/prompts.json`.
+FLUX 3 Klein renders everything from the hand-written manifest prompts. Two experiments are kept as opt-ins but were judged worse by the art director (people morphing together, busier colour): `FLARE_STRONG_MODEL=openai:gpt-image@2` routes two-person shots and last retries to GPT Image 2, and `--direct` has Opus write each prompt from the images (`scripts/direct-prompt.mjs`, character sheets in `art/<variant>/refs/sheets.json`).
 
 ### Quality review (`--review`)
 
