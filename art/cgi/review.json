@@ -19,17 +19,14 @@
  "PORTRAIT.THEO": {
   "attempts": [
    {
+    "model": "bfl:flux@3-image-klein",
     "pass": true,
-    "score": 3,
+    "score": 0,
     "issues": [],
-    "minor": [
-     "eyes: The left eye (viewer's right) appears very slightly smaller and the iris catches a warm amber-orange tint that reads as faintly glowing compared to the more natural brown in the reference; asymmetry is noticeable on close inspection.",
-     "limbs: The hands resting at the bottom of frame appear to belong to two different people or are oddly merged — the fingers and skin tone shift suggests a second set of hands partially fused with the subject's, likely a generation artifact.",
-     "hand (the man (possibly merged hands)): Two hands appear merged/overlapping in a way that makes the finger boundaries ambiguous at the overlap zone. Individual fingers are mostly distinguishable and counts are plausible, but the junction where the two hands meet shows slight blending/fusing of skin surfaces, particularly around the lower palm area, which would be noticeable to an attentive player. Additionally, a small blue paint/ink artifact is visible on one finger that may be intentional but looks like a stray texture bleed if not part of the character's design."
-    ],
+    "minor": [],
     "fix": "",
-    "uuid": "024415a3-93c3-4ef1-a898-eecfa91c4eb9",
-    "url": "https://im.runware.ai/image/os/a06dlim3/ws/3/ii/024415a3-93c3-4ef1-a898-eecfa91c4eb9.jpg"
+    "uuid": "e674a9f9-04a3-41c7-bb2b-9900f3c9bfb0",
+    "url": "https://im.runware.ai/image/os/a02d21/ws/3/ii/e674a9f9-04a3-41c7-bb2b-9900f3c9bfb0.jpg"
    }
   ],
   "kept": 0,
@@ -73,66 +70,68 @@
  "REVEAL.D01": {
   "attempts": [
    {
-    "pass": false,
-    "score": 21,
-    "issues": [
-     "limbs: Left hand (on bed) appears malformed/fused with gloved fingers; right hand looks slightly flat but passable.",
-     "hand (the woman's left hand): Left hand shows fingers that are too long and uniform, with unnatural spacing and slightly waxy/melted appearance; proportions and joint definition look anatomically off."
-    ],
-    "minor": [
-     "brief: Dress, camel coat, crossbody bag, snow at window and warm light match; but she is standing in a bedroom, not at the top of dorm stairs, and wears no visible loafers."
-    ],
-    "fix": "Render her standing at the top of dorm stairs wearing tan loafers, with both hands anatomically correct and ungloved.",
-    "uuid": "2a368ed2-c811-4dde-85a3-2fd33c84be46",
-    "url": "https://im.runware.ai/image/os/a01d21/ws/3/ii/2a368ed2-c811-4dde-85a3-2fd33c84be46.jpg"
-   },
-   {
+    "model": "bfl:flux@3-image-klein",
     "pass": true,
     "score": 3,
     "issues": [],
     "minor": [
-     "body: Left arm (viewer's right) appears slightly shorter than the right arm and hangs at an unnaturally stiff angle; coat sleeve on that side is also noticeably shorter, cutting off above the wrist while the opposite sleeve reaches the hand.",
-     "limbs: Left hand is barely visible and appears partially merged with the coat hem; the crossbody bag strap masks the left wrist connection in a way that looks like the hand is missing rather than hidden.",
-     "brief: Outfit matches (oatmeal knit midi dress, camel wool coat, tan crossbody bag, snow at window) but: (1) no tan loafers are visible — feet are cropped out; (2) character is making direct eye contact with the viewer rather than 'looking down shyly' as briefed; (3) setting reads as a studio/bedroom, not specifically 'top of dorm stairs'."
+     "body: The figure appears to be standing directly on top of scattered books and sketchbooks on the floor with no sense of weight displacement — feet appear to float slightly above the surface clutter. Additionally, the head-to-body ratio reads slightly large for a full-length shot.",
+     "identity: Alicia in the reference has distinctly warm brown eyes, defined brows, and a slightly wider facial structure with fuller lips. The render's face reads slightly narrower and younger-looking, reducing likeness confidence. Hair colour and general style are acceptable.",
+     "brief: Brief specifies 'top of the dorm stairs' but the scene shows a dorm bedroom interior with no staircase or stair landing visible. The character is standing among floor clutter rather than at a stair head. All clothing items (oatmeal knit midi dress, tan loafers, camel coat, tan crossbody bag) are correctly rendered. Warm light and snow at window are present. Shy downward look is correct. Stair setting is missing."
     ],
     "fix": "",
-    "uuid": "c0409bd0-5ac5-41d7-8332-6c9caa8370ef",
-    "url": "https://im.runware.ai/image/os/a09dlim3/ws/3/ii/c0409bd0-5ac5-41d7-8332-6c9caa8370ef.jpg"
+    "uuid": "469090bb-31fe-49f8-bc24-016b2b34197d",
+    "url": "https://im.runware.ai/image/os/a10dlim3/ws/3/ii/469090bb-31fe-49f8-bc24-016b2b34197d.jpg"
    }
   ],
-  "kept": 1,
+  "kept": 0,
   "flagged": false
  },
  "OP00.N2": {
   "attempts": [
    {
+    "model": "bfl:flux@3-image-klein",
     "pass": false,
-    "score": 30,
+    "score": 21,
     "issues": [
-     "brief: Expression is a calm, pleasant smile, not shocked or frightened; she is not looking down at someone kneeling. Aurora and glitch distortion are present.",
-     "hand (the woman's left hand): Right-side hand reads oddly: the fingers appear overly long and the thumb/index transition is ambiguous, with knuckle placement and finger spacing looking slightly fused and melted into the blanket. Proportions unnatural for a visible hand.",
-     "eyes (the woman (Alicia)): Irises are bright amber/golden with a lit-from-within quality and heavy highlights, matching the rejected glowing-iris examples rather than the deep, natural, darker-than-skin tones of the approved set."
+     "hand (the woman's left hand): Left hand clutching scarf; the finger arrangement is confusing - the thumb/index junction looks fused and one digit appears to merge oddly into the scarf, with unclear separation and an unnatural bend at the knuckle area.",
+     "eyes (the woman): Irises are bright, saturated amber/honey with strong internal luminosity and heavy highlights, reading as glowing like the rejected examples rather than the deep natural iris colour of the approved set. Eyes also appear slightly wide and glassy."
     ],
-    "minor": [],
-    "fix": "Make her expression shocked and frightened with wide eyes and parted mouth, head tilted down to stare at someone kneeling in front of her.",
-    "uuid": "c7e1b7ce-c925-41c3-9315-2fc86f6528fe",
-    "url": "https://im.runware.ai/image/os/a06dlim3/ws/3/ii/c7e1b7ce-c925-41c3-9315-2fc86f6528fe.jpg"
+    "minor": [
+     "brief: Rooftop, aurora, string lights and blanket present; expression reads apprehensive but not clearly shocked/frightened, and no visible kneeling person she stares down at (gaze is off to the side, not down)."
+    ],
+    "fix": "Make her clearly wide-eyed and frightened, gaze directed downward at a person kneeling in front of her, with a faint digital glitch distortion in the aurora light.",
+    "uuid": "5b856822-38ad-49c9-861a-17fefdf44b44",
+    "url": "https://im.runware.ai/image/os/a02d21/ws/3/ii/5b856822-38ad-49c9-861a-17fefdf44b44.jpg"
    },
    {
+    "model": "bfl:flux@3-image-klein",
+    "pass": false,
+    "score": 11,
+    "issues": [
+     "eyes (Alicia): Irises are bright, saturated amber/honey that appear lit from within with strong highlights, reading as glowing rather than a deep natural honey-brown darker than the skin. Eyes also look wide and staring, closer to the rejected examples than the approved ones."
+    ],
+    "minor": [
+     "brief: Rooftop, night, string lights, green aurora and faint glitch present, but her expression reads calm/neutral rather than shocked and frightened."
+    ],
+    "fix": "Give Alicia a clearly shocked and frightened expression with wide startled eyes and parted lips as she stares down.",
+    "uuid": "61285143-06c1-46f0-a853-e999144b8da8",
+    "url": "https://im.runware.ai/image/os/a08dlim3/ws/3/ii/61285143-06c1-46f0-a853-e999144b8da8.jpg"
+   },
+   {
+    "model": "openai:gpt-image@2",
     "pass": true,
-    "score": 3,
+    "score": 1,
     "issues": [],
     "minor": [
-     "body: Alicia appears to be wearing an open lavender cable-knit cardigan, not a wool blanket wrap as specified in the brief. The garment reads as clothing, not a blanket draped around her. No major proportion issues otherwise.",
-     "limbs: Alicia's right hand resting on the kneeling figure's back/shoulder appears to have slightly fused or under-defined fingers at the contact point; individual fingers are not clearly resolved and merge into the fabric.",
-     "brief: Rooftop night setting with aurora and string lights is well-executed. Shocked/frightened expression and downward gaze toward the kneeling figure read clearly. However, the brief calls for a 'wool blanket' wrap (not a cardigan) and a 'faint digital glitch distortion in the light' — no glitch/distortion effect is present in the render."
+     "brief: Rooftop, night, blanket, aurora, glitch distortion and shocked expression present, but no kneeling person is visible for her to stare down at"
     ],
     "fix": "",
-    "uuid": "bd62074a-4559-4785-9b58-b84030a31c9f",
-    "url": "https://im.runware.ai/image/os/a02d21/ws/3/ii/bd62074a-4559-4785-9b58-b84030a31c9f.jpg"
+    "uuid": "ce55ad1f-b97d-49c3-b80b-8c0fa7e44743",
+    "url": "https://im.runware.ai/image/os/a03d21/ws/3/ii/ce55ad1f-b97d-49c3-b80b-8c0fa7e44743.jpg"
    }
   ],
-  "kept": 1,
+  "kept": 2,
   "flagged": false
  },
  "REVEAL.K01": {
@@ -300,76 +299,90 @@
  "D01.2.2": {
   "attempts": [
    {
-    "pass": false,
-    "score": 11,
-    "issues": [
-     "brief: Setting is an office-like interior, not a dorm stairwell; subject is not looking up stunned at camera from the bottom of stairs."
-    ],
-    "minor": [
-     "text: Garbled text/logo visible on the blazer pocket area."
-    ],
-    "fix": "Place him at the bottom of a dorm stairwell gazing up at the camera with a stunned, lips-parted expression, and remove the garbled text on the blazer pocket.",
-    "uuid": "e3b9bd30-3b3c-42fa-8f5b-6019daae76dc",
-    "url": "https://im.runware.ai/image/os/a01d21/ws/3/ii/e3b9bd30-3b3c-42fa-8f5b-6019daae76dc.jpg"
-   },
-   {
+    "model": "bfl:flux@3-image-klein",
     "pass": true,
-    "score": 1,
+    "score": 2,
     "issues": [],
     "minor": [
-     "brief: Brief specifies a dorm stairwell looking up at the camera; the background is a dorm bedroom interior (bed, desk, fairy lights, window) — no stairwell is visible. The 'looking up' camera angle is also closer to eye-level rather than a clear low-angle upward shot. Stunned parted-lip expression is well executed."
+     "brief: Blazer, cream knit and patterned tie present, stunned parted-lips expression fits; but setting is a bedroom-like room, not a dorm stairwell.",
+     "hand (the man's right hand): Hand is in a relaxed hanging pose with fingers curled. The thumb appears hidden or obscured; four fingers are visible but their tips are soft and blurred, with the lower fingers melting slightly into one another. Finger separation and nail detail are indistinct due to depth-of-field blur, making exact digit count uncertain. Overall anatomy is plausible but lacks crisp definition a player might notice."
     ],
     "fix": "",
-    "uuid": "bdbe1021-648f-4548-8f6f-541a9a0d51d8",
-    "url": "https://im.runware.ai/image/os/a04d20/ws/3/ii/bdbe1021-648f-4548-8f6f-541a9a0d51d8.jpg"
+    "uuid": "321b3530-23f9-44ef-a4f1-4215c9f6f003",
+    "url": "https://im.runware.ai/image/os/a06dlim3/ws/3/ii/321b3530-23f9-44ef-a4f1-4215c9f6f003.jpg"
    }
   ],
-  "kept": 1,
+  "kept": 0,
   "flagged": false
  },
  "T01.2.2": {
   "attempts": [
    {
-    "pass": false,
-    "score": 10,
-    "issues": [
-     "hand (the man's left hand): Left hand partially obscured by jacket hem. Thumb and fingers appear fused/melted into a smooth blob with poorly defined separations; finger tips blur together. Looks anatomically off."
-    ],
-    "minor": [],
-    "fix": "Render both hands with clearly separated fingers, natural finger length, and symmetric arm length hanging evenly at the sides.",
-    "uuid": "383a6203-0d2b-464d-9190-50ba3d7dc52b",
-    "url": "https://im.runware.ai/image/os/a10dlim3/ws/3/ii/383a6203-0d2b-464d-9190-50ba3d7dc52b.jpg"
-   },
-   {
+    "model": "bfl:flux@3-image-klein",
     "pass": true,
     "score": 2,
     "issues": [],
     "minor": [
-     "body: The outer black jacket reads as a leather bomber/zip jacket rather than a hoodie — the hood attached behind the neck looks vestigial and oddly small, noticeable to players. Torso and arm proportions are otherwise fine.",
-     "brief: Jacket looks more like a leather bomber than a paint-flecked black hoodie (the brief specifies a hoodie with paint flecks). Paint splatter is present on the shirt beneath but the outer garment material and silhouette mismatch the brief. The black mask pulled down around the neck is present (black turtleneck-style collar fulfils this). Cream linen pants are correct. Hood is technically attached but reads as leather, not hoodie fabric."
+     "body: Left arm (viewer's right) appears slightly shorter than the right arm hanging at his side, and the torso reads a touch short relative to the leg length, but not severely distracting.",
+     "limbs: Left hand is hidden in pocket; right hand is visible but fingers appear slightly stubby and partially merged at the base. No extra or missing limbs."
     ],
     "fix": "",
-    "uuid": "6ca00fd3-e769-42e7-9929-f67219c6f606",
-    "url": "https://im.runware.ai/image/os/a04d20/ws/3/ii/6ca00fd3-e769-42e7-9929-f67219c6f606.jpg"
+    "uuid": "10a98c13-4783-4e93-b416-93182a6cee6c",
+    "url": "https://im.runware.ai/image/os/a07dlim3/ws/3/ii/10a98c13-4783-4e93-b416-93182a6cee6c.jpg"
    }
   ],
-  "kept": 1,
+  "kept": 0,
   "flagged": false
  },
  "T01.4.1": {
   "attempts": [
    {
-    "pass": true,
-    "score": 0,
-    "issues": [],
+    "model": "openai:gpt-image@2",
+    "pass": false,
+    "score": 20,
+    "issues": [
+     "brief: Walking two-shot with arm around shoulders is present, but there is no patrol car with Connor leaning on it; a civilian car and no Connor figure appear instead.",
+     "hand (Theo's left hand): Left hand hangs in a relaxed pose. The fingers appear fused/melted into an indistinct blob with poor separation and ambiguous count; thumb barely defined. Joints and finger lengths read as unnatural, a defect a player would notice."
+    ],
     "minor": [],
-    "fix": "",
-    "uuid": "512050a4-fc51-4d91-a9da-885cd20a90f2",
-    "url": "https://im.runware.ai/image/os/a05d22/ws/3/ii/512050a4-fc51-4d91-a9da-885cd20a90f2.jpg"
+    "fix": "Add a parked police patrol car ahead with a man (Connor) leaning on its door, replacing the civilian car.",
+    "uuid": "e595b0a1-9626-44d4-8bc8-29faf02b4dbd",
+    "url": "https://im.runware.ai/image/os/a08dlim3/ws/3/ii/e595b0a1-9626-44d4-8bc8-29faf02b4dbd.jpg"
+   },
+   {
+    "model": "openai:gpt-image@2",
+    "pass": false,
+    "score": 31,
+    "issues": [
+     "hand (Alicia's right hand): Fingers appear fused/merged with poor separation; the thumb and knuckle area read as a blurred blob. Finger lengths and joints are indistinct, reading as melted.",
+     "proportions (Alicia): torso too short: 1.0 head-lengths from chin to hip (about 2.5-3 is natural)",
+     "proportions (Alicia): torso too short: 1.1 head-lengths from chin to hip (about 2.5-3 is natural)"
+    ],
+    "minor": [
+     "brief: Two-shot with arm around shoulders and patrol car with emergency lights is present, but Connor leaning on the door is not clearly visible."
+    ],
+    "fix": "Add Connor clearly leaning on the open patrol car door ahead of the couple.",
+    "uuid": "00f7ca1e-85b3-45e1-8ea7-8993e24f1a92",
+    "url": "https://im.runware.ai/image/os/a03d21/ws/3/ii/00f7ca1e-85b3-45e1-8ea7-8993e24f1a92.jpg"
+   },
+   {
+    "model": "openai:gpt-image@2",
+    "pass": false,
+    "score": 21,
+    "issues": [
+     "proportions (Alicia): head too big for the body: only 4.4 head-heights tall (an adult is about 7-8)",
+     "proportions (Alicia): head too big for the body: only 4.7 head-heights tall (an adult is about 7-8)"
+    ],
+    "minor": [
+     "brief: Two-shot and patrol car present, but they are standing/posing rather than walking, and Connor (a man leaning on the car door) is not visible."
+    ],
+    "fix": "Show the couple mid-stride walking toward camera, and add a man (Connor) leaning on the patrol car door ahead.",
+    "uuid": "db869eed-2f65-4bb8-aeb7-eaf79b5404d6",
+    "url": "https://im.runware.ai/image/os/a03d21/ws/3/ii/db869eed-2f65-4bb8-aeb7-eaf79b5404d6.jpg"
    }
   ],
   "kept": 0,
-  "flagged": false
+  "flagged": true
  },
  "K01.1.4": {
   "attempts": [
@@ -406,114 +419,62 @@
  "K01.2.2": {
   "attempts": [
    {
-    "pass": false,
-    "score": 10,
-    "issues": [
-     "hand (the man's left hand): Thumb and fingers curl around the box, but the finger arrangement is ambiguous: the index appears abnormally short/stubby and the finger bases look fused where they meet the box, giving an unclear digit count and unnatural proportions."
-    ],
-    "minor": [],
-    "fix": "Render Daniel's hands separately with clearly articulated individual fingers and no skin-mesh merging where both hands grip the open ring box.",
-    "uuid": "df29c95b-f7da-4ab1-930b-6585bc0263e9",
-    "url": "https://im.runware.ai/image/os/a03d21/ws/3/ii/df29c95b-f7da-4ab1-930b-6585bc0263e9.jpg"
-   },
-   {
-    "pass": false,
-    "score": 11,
-    "issues": [
-     "hand (the man's left hand (holding box top)): Left hand holding box top; fingers appear overly long and the finger spacing/joints look unnatural, with the ring finger and little finger seeming elongated and awkwardly bent, giving a mildly melted/malformed look."
-    ],
-    "minor": [
-     "text: Green/colored glitch-like strips in the background read as stray text/symbols, though likely intended as glitch distortion."
-    ],
-    "fix": "Remove the colored text-like strips in the background, replacing them with soft bokeh glitch glow only.",
-    "uuid": "8fb4c004-25be-4b8c-8786-f381113b12f0",
-    "url": "https://im.runware.ai/image/os/a08dlim3/ws/3/ii/8fb4c004-25be-4b8c-8786-f381113b12f0.jpg"
-   },
-   {
+    "model": "bfl:flux@3-image-klein",
     "pass": true,
-    "score": 1,
+    "score": 0,
     "issues": [],
-    "minor": [
-     "limbs: The left hand (from viewer's perspective, right side of image) holding the ring box has an oddly splayed, slightly stubby thumb and the finger count is ambiguous at the edge of the box — a player would notice it looks slightly off."
-    ],
+    "minor": [],
     "fix": "",
-    "uuid": "7b2bba84-2d18-48b7-8d5a-be3544740029",
-    "url": "https://im.runware.ai/image/os/a08dlim3/ws/3/ii/7b2bba84-2d18-48b7-8d5a-be3544740029.jpg"
+    "uuid": "8d185044-f67b-483a-9cdb-4046e4532d09",
+    "url": "https://im.runware.ai/image/os/a08dlim3/ws/3/ii/8d185044-f67b-483a-9cdb-4046e4532d09.jpg"
    }
   ],
-  "kept": 2,
+  "kept": 0,
   "flagged": false
  },
  "K01.3.1": {
   "attempts": [
    {
-    "pass": false,
-    "score": 21,
-    "issues": [
-     "limbs: Hands are oddly clasped/stacked with ambiguous finger count and awkward joint arrangement at bottom.",
-     "eyes (Kai): Irises are a bright, luminous yellow-green that reads as lit from within — far closer to the rejected glowing examples than the approved deep-brown naturals. The pale, over-saturated colour is brighter than the surrounding skin and will read as creepy or supernatural unless that is an intentional character trait explicitly approved by the art director. Additionally, a stray render artefact line is visible cutting across the left brow area."
-    ],
-    "minor": [
-     "brief: City at night visible through window, but no loosened tie shown; he wears an open-collar shirt instead."
-    ],
-    "fix": "Render hands cleanly with correct five-finger anatomy resting naturally, and add a loosened tie around his collar.",
-    "uuid": "8d62e396-d6c0-4f2f-bf40-af0c69c43445",
-    "url": "https://im.runware.ai/image/os/a10dlim3/ws/3/ii/8d62e396-d6c0-4f2f-bf40-af0c69c43445.jpg"
-   },
-   {
-    "pass": false,
-    "score": 11,
-    "issues": [
-     "limbs: Hands are awkwardly positioned and the fingers of the lower-left hand appear elongated/overlapping oddly, with ambiguous connection."
-    ],
-    "minor": [
-     "hand (the man's left hand (lower)): Left hand (near tie) reads naturally, but the fingers of the partially-visible second hand at right have slightly uneven lengths and thin, soft tips that look faintly rubbery; minor rendering softness rather than clear anatomical error."
-    ],
-    "fix": "Render both hands with natural finger length, correct count and clear separation, in a relaxed believable pose.",
-    "uuid": "59871fd0-681a-4de5-a53e-ecf6182e8374",
-    "url": "https://im.runware.ai/image/os/a05d22/ws/3/ii/59871fd0-681a-4de5-a53e-ecf6182e8374.jpg"
-   },
-   {
+    "model": "bfl:flux@3-image-klein",
     "pass": true,
-    "score": 2,
+    "score": 3,
     "issues": [],
     "minor": [
-     "limbs: Both hands float oddly in front of torso without clear interaction; fingers slightly stiff but connected correctly.",
-     "brief: City at night through window present, but no visible tie (shirt is open-collar, no loosened tie as described)."
+     "body: The right arm resting on the railing appears slightly elongated relative to the torso; the elbow-to-wrist segment looks longer than expected for the visible body height. Noticeable but not jarring.",
+     "identity: Suit colour renders as very dark navy/black rather than the clearly navy blue of the reference; minor colour-shift in this lighting. Hair style and face shape match well. No tie is present — the brief specifies a loosened tie but none is visible in either the render or the reference outfit, so this is a brief compliance issue rather than an identity mismatch.",
+     "brief: Brief calls for a loosened tie; no tie is present at all. Glass balcony and city-below setting are well represented. Overall mood matches."
     ],
     "fix": "",
-    "uuid": "2d13d925-30fe-44f6-828a-1222f3191af1",
-    "url": "https://im.runware.ai/image/os/a02d21/ws/3/ii/2d13d925-30fe-44f6-828a-1222f3191af1.jpg"
+    "uuid": "9581d16e-6975-4e1f-96e0-d6e5a6856ed4",
+    "url": "https://im.runware.ai/image/os/a03d21/ws/3/ii/9581d16e-6975-4e1f-96e0-d6e5a6856ed4.jpg"
    }
   ],
-  "kept": 2,
+  "kept": 0,
   "flagged": false
  },
  "MEM.R01.2": {
   "attempts": [
    {
+    "model": "bfl:flux@3-image-klein",
     "pass": false,
-    "score": 20,
+    "score": 10,
     "issues": [
-     "hand (the man's left hand on the silk): Left hand resting on silk; fingers appear overly long and slightly waxy/smoothed, with the finger spacing and knuckle definition looking unnatural, giving a mildly melted appearance a player could notice.",
-     "eyes: Both eyes appear to have an orange-amber glow/wash over the irises, giving an unnatural luminous appearance inconsistent with the reference's natural brown eyes. The right eye (viewer's left) also reads slightly more open than the left, creating mild asymmetry."
+     "hand (the man's right hand): Right hand resting on surface; thumb appears occluded/absent and finger separation is poorly defined. Fingers look overly uniform in length with waxy, slightly fused appearance near the tips, which a player would notice."
     ],
     "minor": [],
-    "fix": "Render irises as natural warm brown with no emissive glow or orange tint; ensure both eyes are the same size, level, and softly lit by the lamp rather than self-illuminated.",
-    "uuid": "288c700c-54ce-4a66-8172-855143179a61",
-    "url": "https://im.runware.ai/image/os/a03d21/ws/3/ii/288c700c-54ce-4a66-8172-855143179a61.jpg"
+    "fix": "Render Theo's right hand with five clearly separated fingers gripping the brush naturally, and ensure his irises are warm matte brown without any inner glow or orange luminosity.",
+    "uuid": "8f66de06-57df-4fff-9e69-463aa832ea0f",
+    "url": "https://im.runware.ai/image/os/a02d21/ws/3/ii/8f66de06-57df-4fff-9e69-463aa832ea0f.jpg"
    },
    {
+    "model": "bfl:flux@3-image-klein",
     "pass": true,
-    "score": 2,
+    "score": 0,
     "issues": [],
-    "minor": [
-     "eyes: The right eye (viewer's left) appears very slightly narrower and more shadowed than the left, creating a subtle asymmetry. Neither eye glows or bulges, but the slight mismatch is noticeable on close inspection.",
-     "limbs: The left hand (resting flat on the silk) has fingers that appear slightly fused/merged at the base, lacking clear individual separation. A player would notice this on the prominent foreground hand."
-    ],
+    "minor": [],
     "fix": "",
-    "uuid": "d59d9e70-75cb-46a3-9eee-1ae44396b873",
-    "url": "https://im.runware.ai/image/os/a02d21/ws/3/ii/d59d9e70-75cb-46a3-9eee-1ae44396b873.jpg"
+    "uuid": "c7333339-b513-4b71-9005-71922124d2db",
+    "url": "https://im.runware.ai/image/os/a08dlim3/ws/3/ii/c7333339-b513-4b71-9005-71922124d2db.jpg"
    }
   ],
   "kept": 1,
@@ -559,6 +520,84 @@
    }
   ],
   "kept": 2,
+  "flagged": false
+ },
+ "HUB00.1.2": {
+  "attempts": [
+   {
+    "model": "openai:gpt-image@2",
+    "pass": false,
+    "score": 10,
+    "issues": [
+     "eyes (the man): Only one eye is visible due to crop; the eye region is largely obscured by pants/lower body, making it impossible to properly assess both eyes. Cannot confirm matched, aligned, natural eyes."
+    ],
+    "minor": [],
+    "fix": "Ensure Alicia's right arm is clearly visible emerging from the blanket edge, slightly lengthen her torso, and brighten her hair highlights and necklace pendant to better match her reference portrait.",
+    "uuid": "18860270-aaa6-4db6-bc49-da33cfc07fdf",
+    "url": "https://im.runware.ai/image/os/a09dlim3/ws/3/ii/18860270-aaa6-4db6-bc49-da33cfc07fdf.jpg"
+   },
+   {
+    "model": "openai:gpt-image@2",
+    "pass": false,
+    "score": 30,
+    "issues": [
+     "brief: Brief calls for Alicia running to a stairwell door with blanket falling, Daniel half-standing with an open ring box; instead both stand calmly posing, no stairwell door, no ring box, no urgency.",
+     "hand (the woman's left hand): The hand emerges from the lavender knit sleeve gripping the planter edge, but the fingers are poorly defined and appear partially fused/melted into a blob. Finger separation is unclear and the thumb is not readable; digit shapes lack natural joints and look blurred, which a player would notice.",
+     "proportions (Alicia): head too big for the body: only 4.9 head-heights tall (an adult is about 7-8)"
+    ],
+    "minor": [],
+    "fix": "Show Alicia mid-run toward a visible stairwell door with the blanket slipping off her shoulders, and Daniel half-rising from a chair holding an open ring box.",
+    "uuid": "1a8c6926-7a23-47ea-b1bb-a10e917c0f81",
+    "url": "https://im.runware.ai/image/os/a03d21/ws/3/ii/1a8c6926-7a23-47ea-b1bb-a10e917c0f81.jpg"
+   },
+   {
+    "model": "openai:gpt-image@2",
+    "pass": false,
+    "score": 40,
+    "issues": [
+     "brief: Brief calls for Alicia running for a stairwell door with a blanket falling off, and Daniel half-standing with ring still open. Instead both stand casually; no blanket, no ring, Daniel is fully standing. Action not depicted.",
+     "proportions (the woman): head too big for the body: only 3.7 head-heights tall (an adult is about 7-8)",
+     "proportions (the woman): torso too short: 1.0 head-lengths from chin to hip (about 2.5-3 is natural)",
+     "proportions (the man): head too big for the body: only 4.1 head-heights tall (an adult is about 7-8)"
+    ],
+    "minor": [],
+    "fix": "Show Alicia mid-run toward a stairwell door with a blanket slipping off her shoulders, and Daniel half-risen from a chair holding an open ring box.",
+    "uuid": "10cf0e0c-9392-4ad3-97eb-1f02db4b80b6",
+    "url": "https://im.runware.ai/image/os/a01d21/ws/3/ii/10cf0e0c-9392-4ad3-97eb-1f02db4b80b6.jpg"
+   }
+  ],
+  "kept": 0,
+  "flagged": true
+ },
+ "MEM.L03.4": {
+  "attempts": [
+   {
+    "model": "openai:gpt-image@2",
+    "pass": false,
+    "score": 10,
+    "issues": [
+     "hand (the man's right hand): No hand is visible in this crop. The image shows a woman's neck, chest, white top, lavender cardigan, a dark blazer cuff with buttons, and a gold necklace. No fingers or hand anatomy are present to evaluate."
+    ],
+    "minor": [],
+    "fix": "Render Kai with his reference's sharper, narrower jaw, add a faint scar through his left eyebrow, and ensure the hand cupping Alicia's jaw has five clearly separated fingers with a visible thumb.",
+    "uuid": "85672c1f-7d7e-46c7-b877-28ce7eb4682a",
+    "url": "https://im.runware.ai/image/os/a05d22/ws/3/ii/85672c1f-7d7e-46c7-b877-28ce7eb4682a.jpg"
+   },
+   {
+    "model": "openai:gpt-image@2",
+    "pass": true,
+    "score": 2,
+    "issues": [],
+    "minor": [
+     "face: Kai's face in the scene reads slightly younger and softer than the reference; the jaw is a touch rounder and the faint scar through his eyebrow is absent. Alicia's face is a reasonable match. Neither defect breaks the scene badly but the scar omission is a notable identity-adjacent issue.",
+     "identity: Kai is missing the signature faint scar through his eyebrow from the reference. His wavy black hair and overall silhouette match well. Alicia's chestnut wavy hair, lavender cardigan, white cami and gold pendant necklace all match; her face shape and features are a solid match to the reference."
+    ],
+    "fix": "",
+    "uuid": "432ccd57-44f9-4ade-83d8-6ee0a794f790",
+    "url": "https://im.runware.ai/image/os/a06dlim3/ws/3/ii/432ccd57-44f9-4ade-83d8-6ee0a794f790.jpg"
+   }
+  ],
+  "kept": 1,
   "flagged": false
  }
 }
