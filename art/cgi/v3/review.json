@@ -1,0 +1,824 @@
+{
+ "OP00.4.1": {
+  "pass": true,
+  "issues": [],
+  "minor": []
+ },
+ "OP00.N1": {
+  "pass": false,
+  "issues": [
+   "text: Heavy garbled caption text and chyron lettering across the lower third of the TV screen; brief requires no readable text.",
+   "empty: The brief states the scene must be EMPTY of people. A female news anchor figure is clearly visible on the TV screen. This is a recognisable human face and body, violating the empty-scene requirement.",
+   "text: Multiple lines of garbled, pseudo-random text are visible on the TV screen (news ticker and chyron areas), including strings resembling 'UOITINIES TOMSIANG', 'DIAENS + FOUSNG', and other illegible letter sequences. The brief explicitly requires no readable text anywhere."
+  ],
+  "minor": [
+   "empty: The brief says the scene must be empty of people; the news anchor is a visible face/person on the TV screen. This is required by the broadcast content, so it's borderline, but technically a person appears."
+  ]
+ },
+ "OP00.5.1": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "limbs: Only one foot is clearly visible and both feet appear partially merged/indistinct at the platform edge; toes on the visible foot look somewhat fused. Arms appear correct.",
+   "brief: Unexplained green and purple lens-flare/glow blobs on the back wall are distracting and inconsistent with a plain afternoon studio setting described in the brief. The platform is present and correct; the slip, racks of clothes, and back-to-camera pose all match."
+  ]
+ },
+ "OP00.1.2": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "limbs: Maya's clasped hands show finger-count and finger-length ambiguity at the join — fingers appear slightly fused or blended where the hands meet, noticeable on close inspection.",
+   "hand (Maya's clasped hands (both)): Two hands are visible (belonging to two characters), clasped/intertwined on grass. The left hand (Maya's, foreground) shows 4 fingers clearly with the thumb partially tucked — proportions and knuckle structure look natural. The right hand (background character) shows approximately 4-5 fingers, with some overlap and occlusion due to the intertwined pose. One concern: the index finger of the foreground left hand appears slightly short relative to the middle finger, and the transition between the two hands at the interlocking point looks mildly fused/merged rather than cleanly separated, which could read as a minor blending artifact to an observant player. No gross extra or missing fingers detected beyond pose-based occlusion."
+  ]
+ },
+ "OP00.4.2": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "limbs: Only one arm (the right hand holding the portfolio) is visible; the left arm is entirely absent behind the portfolio with no elbow or forearm peek visible even where the shirt sleeve would logically show at the bottom-left of the portfolio. For a leaning pose this is borderline acceptable but the missing left limb looks amputated rather than naturally hidden.",
+   "brief: Portfolio is held against the chest rather than tucked flat under the arm as specified. Sleeves appear unrolled/full-length rather than rolled. Background reads more like a clothing boutique/storage rack than a bright Brooklyn fashion studio in late morning (lacks large windows or daylight feel). Ink on fingers is present (dark nail/ink marks on right hand). Teasing smile and doorway lean are well-executed."
+  ]
+ },
+ "OP00.6.1": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "limbs: The left hand holding the blanket shows only three clearly defined fingers with the thumb ambiguously merged; digit count and separation are uncertain and would be noticed in close inspection."
+  ]
+ },
+ "OP00.7.4": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "body: The kneeling pose makes the torso appear slightly short relative to the leg length, and the rear (left) leg seems somewhat compressed. Noticeable but acceptable for a kneeling low-angle shot.",
+   "identity: Hair in the render reads more as loose curls pushed back; the reference shows tighter, shorter curls closer to the scalp. The brief also specifies curls falling over the brow, but hair is swept back. Facial structure matches the reference adequately.",
+   "brief: Bow tie is navy/dark blue matching the suit — acceptable. Aurora is green and purple (brief says green only, minor). Curls are not falling over the brow as specified. Ring in box is very small and barely visible. Otherwise setting, pose, tuxedo, and ring box all match well."
+  ]
+ },
+ "OP00.7.5": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "limbs: The character appears to be kneeling on both knees rather than the classic single-knee proposal pose specified in the brief. The rear foot/ankle area is partially visible but the distinction between one-knee and two-knee kneeling is ambiguous and players may notice the pose does not match the romantic single-knee convention.",
+   "brief: Aurora is present and green (correct). Rooftop gravel, string lights, ring box, cream linen shirt, and barefoot are all correct. However, the pose reads as two-knees-down rather than a clear single-knee kneel, which is a key romantic story beat. The aurora also includes purple tones not specified, but that is cosmetically acceptable."
+  ]
+ },
+ "OP00.1.1": {
+  "pass": true,
+  "issues": [],
+  "minor": []
+ },
+ "OP00.7.3": {
+  "pass": true,
+  "issues": [],
+  "minor": []
+ },
+ "OP00.1.3": {
+  "pass": false,
+  "issues": [
+   "hand (the girl's right hand (reaching up)): Fingers reaching up appear partly fused and oddly bent; the fingertips blur together where they contact the arm, giving a melted, indistinct silhouette. Count is ambiguous."
+  ],
+  "minor": []
+ },
+ "OP00.7.6": {
+  "pass": true,
+  "issues": [],
+  "minor": []
+ },
+ "HUB00.5.1": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "brief: Brief calls for a corkboard of photos and three empty portrait frames on the brick wall — the wall has cardboard sketch panels but no recognisable photo corkboard and no three distinct empty portrait frames. The 'cracked glass panel glowing faintly' is not visible. Clothing racks and aurora through the skylight are present and correct. Warm lamps are on. Overall mood matches but several specific props are missing or substituted."
+  ]
+ },
+ "HUB00.1.1": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "limbs: The right hand wrapped around the base of the ring box merges slightly with the box geometry — fingers are partially fused to the box edge and lack clear separation, which a player would notice at this focal-point prop.",
+   "brief: Daniel is seated/leaning rather than clearly kneeling; the brief specifies a kneeling pose. The ring in the box lacks a prominent gemstone — it reads more as a plain band, reducing the engagement-ring readability. Aurora is present and fading, rooftop night setting is correct, camel overcoat and cream knit sweater are correct."
+  ]
+ },
+ "HUB00.2.1": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "brief: Brief calls for a shaky POV with motion blur and flickering harsh ceiling lights in a dark hallway. The render is sharp and static with no motion blur, the alley is open-topped (not an enclosed indoor studio hallway), the ceiling lights appear steady rather than flickering, and the aurora-borealis/cityscape sky background is inconsistent with an interior studio hallway brief. Atmosphere and setting partially match but key brief elements (motion blur, flicker, enclosed indoor feel) are absent."
+  ]
+ },
+ "HUB00.6.1": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "brief: Studio at night with lamp is shown, but the brief's three portrait frames (two glowing) and the closed door with warm light under it are absent; instead there is a cluster of small sketch cards and no visible door."
+  ]
+ },
+ "D01.1.2": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "brief: Background reads as a warehouse/storage area with boxes rather than a college dorm hallway. The coloured ambient lighting (green, purple) feels more like a club or server room than warm afternoon dorm light. The brief specifies a crowded dorm hallway with warm afternoon light; the setting is off enough that an attentive player would question the location. Character mood, costume and framing are correct."
+  ]
+ },
+ "D01.2.2": {
+  "pass": false,
+  "issues": [
+   "text: The phone screen is covered in large amounts of pseudo-readable garbled text across all chat messages, timestamps, and UI labels. The brief specifies no readable text; a player would immediately notice the nonsensical letter strings filling the entire screen."
+  ],
+  "minor": [
+   "text: The phone screen shows garbled, illegible chat text and UI characters; brief asks for no readable text, which is satisfied, but scrambled glyphs look like defective rendering."
+  ]
+ },
+ "D01.2.5": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "body: Torso foreshortening from the high camera angle is handled reasonably, but the arms appear slightly short relative to the torso depth visible — the forearms reach toward camera but upper arms feel compressed beyond expected perspective foreshortening. Noticeable but not a re-render-level break.",
+   "limbs: Both hands are partially visible and structurally plausible, but the right hand (viewer left) shows mild finger merging — the index and middle fingers appear fused at the base. Minor but a player would notice on a close CG card."
+  ]
+ },
+ "D01.2.3": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "brief: He is in a bedroom near a bed and desk, not a dorm doorway open to a hallway; white shirt with rolled sleeves and tie held in hand are correct."
+  ]
+ },
+ "D01.4.3": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "body: Shoulders appear somewhat broad relative to the head and the 'slightly too-big suit' brief softens this, but the torso is quite long between chest and hips making the lower arms sit at an unnaturally low position. Arms also look slightly short relative to torso depth.",
+   "limbs: Both visible hands appear slightly undersized and the fingers look subtly fused/merged — left hand in particular shows indistinct finger separation that a player would notice at normal viewing distance."
+  ]
+ },
+ "D01.2.6": {
+  "pass": true,
+  "issues": [],
+  "minor": []
+ },
+ "T01.2.1": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "text: The phone screen displays garbled but legible-looking Latin-script characters and UI text fragments that a player would notice as pseudo-text rather than a clean notification glow. Brief specifies no readable text."
+  ]
+ },
+ "D01.2.4": {
+  "pass": false,
+  "issues": [
+   "eyes (Gwen): Irises are a bright, lit-from-within amber/honey that is more saturated than the surrounding skin and carries strong glassy highlights, matching the rejected glowing-iris examples rather than the deep natural tones of the approved set."
+  ],
+  "minor": []
+ },
+ "K01.1.3": {
+  "pass": true,
+  "issues": [],
+  "minor": []
+ },
+ "D01.3.1": {
+  "pass": false,
+  "issues": [
+   "brief: Brief asks for a wide shot where nobody faces the camera; this is a close-up portrait of a man looking directly at the camera. No visible DJ/stage, punch bowl present off to side but focus is wrong.",
+   "eyes (foreground man): Irises are bright amber/yellow-green and look lit from inside with heavy highlights, matching the rejected glowing-iris examples rather than the deep natural approved ones.",
+   "proportions (background man far left (navy suit)): legs too short: 33% of height (about 45-50% is natural)"
+  ],
+  "minor": []
+ },
+ "D01.4.2": {
+  "pass": true,
+  "issues": [],
+  "minor": []
+ },
+ "K01.1.2": {
+  "pass": false,
+  "issues": [
+   "hand (Maya's left hand): Left hand holds the plate edge. Fingers appear slightly elongated and the spacing/bending near the knuckles looks unnatural, with the index and middle fingers somewhat blurred and fused together at the base. Thumb placement is awkward relative to the grip."
+  ],
+  "minor": []
+ },
+ "K01.2.1": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "limbs: Both hands holding the envelope are partially visible but fingers appear slightly stubby and foreshortened in an unnatural way due to extreme perspective; left hand thumb area looks fused/merged with envelope edge.",
+   "text: The word 'Maya' appears on the envelope in gold lettering. Per brief this is intentional gold lettering, so this is acceptable by brief — however the font renders slightly clipped on the right edge, cutting off slightly.",
+   "hand (Maya's left hand): Thumb and three fingers clearly visible gripping the envelope; the pinky appears tucked behind and is not visible, which is plausible for the grip. However, the index finger looks slightly elongated and the transition from palm to fingers appears somewhat soft/melted at the knuckle line, losing crisp joint definition. Not a gross deformity but noticeable on close inspection."
+  ]
+ },
+ "T01.3.3": {
+  "pass": false,
+  "issues": [
+   "empty: Brief says no people in the bar in frame, but Kai himself is present as a full figure in the scene.",
+   "single: Kai appears twice: as a real person in the bar and on the TV mural, violating no-duplicate rule and the no-people brief.",
+   "brief: Brief requires an empty bar with only the TV showing Kai's mural face; instead a live Kai is seated in frame.",
+   "empty: The brief states NO PEOPLE in the bar in frame. Kai himself is prominently present as a full figure in the scene, which directly contradicts the brief. The TV easter-egg face is acceptable per brief, but the main character should not be physically present in the bar."
+  ],
+  "minor": [
+   "text: Garbled lettering visible on the album/record covers on the shelves."
+  ]
+ },
+ "K01.4.2": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "brief: Kai is seen from behind in a dark suit on a night balcony, but he faces outward toward the aurora/cityscape rather than walking away into a golden ballroom through glass doors; the golden interior is to his left, not ahead."
+  ]
+ },
+ "K01.4.1": {
+  "pass": true,
+  "issues": [],
+  "minor": []
+ },
+ "K01.2.2": {
+  "pass": false,
+  "issues": [
+   "proportions (Kai): torso too short: 1.0 head-lengths from chin to hip (about 2.5-3 is natural)"
+  ],
+  "minor": []
+ },
+ "K01.3.1": {
+  "pass": false,
+  "issues": [
+   "eyes (musician figure 1 (leftmost on stage)): Image is too blurry and low-resolution to resolve iris detail — eyes are indistinct smears; cannot confirm safe colour or alignment. Treat as unverifiable and fail until a sharper render is provided.",
+   "eyes (musician figure 2): Same extreme blur as image 7; iris colour, glow status and eye alignment are all unreadable. Fail pending a usable render.",
+   "eyes (musician figure 3): Facial detail lost to motion/depth-of-field blur; eyes cannot be evaluated for glow, alignment or life. Fail pending a usable render.",
+   "eyes (musician figure 4): Sharpest of the four background figures but still significantly soft; irises read as mid-brown with no obvious glow, however detail is insufficient to confidently approve. Recommend a closer or higher-resolution crop before sign-off."
+  ],
+  "minor": []
+ },
+ "K01.3.2": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "brief: Daniel is holding the ring box and donors in black are present in the glass rooftop setting, but the green digital distortion/glitch effect around Daniel is very subtle and confined to the background cityscape lighting rather than clearly wrapping around Daniel himself as the brief specifies. The 'searching the crowd' expression reads more as direct-camera eye contact. Otherwise setting and costume match well."
+  ]
+ },
+ "T01.1.2.rose": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "text: The UI chrome on the phone screen contains garbled but visually present pseudo-text strings (username area, caption block, status bar) that a player would notice as illegible gibberish rather than clean placeholder UI.",
+   "hand (holder's right hand): Thumb and four fingers are partially visible gripping the phone. The thumb appears unnaturally thick and slightly blurred where it meets the phone edge, and the transition between the index and middle fingers shows mild fusing/merging at the base. One finger is obscured by the phone frame which is acceptable, but the visible digit proportions are slightly off — the pinky appears stubby and the overall hand looks slightly bloated near the palm edge."
+  ]
+ },
+ "T01.1.2.nia": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "text: Multiple instances of garbled, pseudo-readable text appear on the phone screen (username, caption, status bar time '0021'). Brief specifies no readable text. The text is scrambled but still visually present and noticeable to players.",
+   "hand (holder's right hand (and partial left hand fingers on right edge)): The thumb is partially visible wrapping around the back of the phone, and four fingers are visible on the front face. The thumb appears slightly stubby and blends unnaturally into the phone edge. The index finger knuckle transitions look slightly melted/soft compared to expected joint definition, but overall the hand reads as plausible. One finger on the right edge appears to belong to a second hand but is partially cropped and blurred, making its anatomy ambiguous. No obvious extra or fused fingers on the primary holding hand, but the thumb-to-palm junction lacks clean articulation."
+  ]
+ },
+ "T01.1.2.alicia": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "text: UI text on the phone screen (username, caption, like count) contains garbled but letter-like glyphs that are readable enough to notice as pseudo-text. Brief requires no readable text."
+  ]
+ },
+ "HUB00.4.1.alicia": {
+  "pass": false,
+  "issues": [
+   "brief: The woman does not glow from within, her body is not cracking into three beams pulling in three directions; she is a normal standing portrait. Rooftop and aurora present but the core supernatural transformation is missing."
+  ],
+  "minor": []
+ },
+ "HUB00.4.1.rose": {
+  "pass": true,
+  "issues": [],
+  "minor": []
+ },
+ "HUB00.4.1.nia": {
+  "pass": false,
+  "issues": [
+   "hand (the woman's right hand): Fingers appear elongated and somewhat melted/blurred toward the tips; the index and middle fingers lack clear joint definition and the pinky curls unnaturally, giving a soft blob-like quality at the fingertips."
+  ],
+  "minor": [
+   "brief: Rooftop, night, aurora, golden light beams and a dark tear with a diving spark are present, but the body is not clearly 'cracking into three beams pulling three directions'; POV is frontal eye-level, not high looking down.",
+   "hand (the woman's left hand): Thumb is largely hidden by the pose; visible fingers are soft with weak joint definition and the fingers blend together near the tips, but overall proportions are mostly plausible."
+  ]
+ },
+ "T01.3.2.alicia": {
+  "pass": false,
+  "issues": [
+   "empty: Brief says no people in bar, but the TV shows a video of a woman's face in a park setting instead of a street mural; a face appears where only a mural photo should be.",
+   "brief: TV shows a plain video portrait of the woman, not a news report photo of a huge street mural glowing green and violet on brick.",
+   "empty: The TV screen displays a realistic photographic face of a woman (appears to be the same character), not a mural illustration. The brief requires NO people in frame; a recognisable face on the TV screen violates the empty-bar requirement as a player would clearly notice a face displayed on the monitor."
+  ],
+  "minor": [
+   "text: Record spines show garbled text including 'BUSHWICK' and other faux titles."
+  ]
+ },
+ "T01.4.1.nia": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "face: Mural face has a slightly idealized but acceptable structure; however the mural face's skin tone reads as notably lighter/more olive-green tinted than the warm brown reference skin tone — the green glow overwhelms the correct skin tone so the mural does not read as matching the character.",
+   "identity: Foreground woman matches reference well (braided ponytail, denim jacket, earring visible). However she wears a pink skirt and white sneakers whereas reference shows black jeans and black boots — outfit does not match reference sheet. Mural hair is rendered green (from glow) instead of the character's dark black braids, making the mural identity ambiguous."
+  ]
+ },
+ "T01.3.2.nia": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "empty: Brief says no people in the bar in frame; there are none, but a face appears on the TV screen, which is intended by the brief as a news photo.",
+   "text: Record covers and spines contain stray lettering (e.g. 'BUSHWICK'), and the TV has small text; brief asks for no readable text."
+  ]
+ },
+ "T01.4.1.rose": {
+  "pass": true,
+  "issues": [],
+  "minor": []
+ },
+ "T01.4.1.alicia": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "identity: The foreground woman is seen from behind so full identity check is limited, but outfit does not match the reference (reference: beige sweater + blue jeans; render: denim jacket + pink midi skirt). The mural face matches the reference woman's face shape, skin tone and wavy dark hair reasonably well. The foreground woman's hair colour (auburn/red-brown) is a reasonable match but hair is notably longer and wavier than the reference.",
+   "brief: Scene mostly matches the brief (wet Bushwick street, huge mural face, ladder, hooded figure with spray can, woman walking from behind looking up). Two deviations: (1) the hooded figure is climbing the ladder rather than standing at the top of it; (2) the woman's outfit differs from the reference sheet (should be beige top and blue jeans).",
+   "hand (hooded figure (right hand, holding spray can)): Right hand gripping the wall top is partially obscured by the ledge and body angle. Only 2 fingers are discernible; the remaining digits are plausibly hidden by the pose and grip. However, the visible fingers appear slightly stubby and lack clear joint definition, with the knuckle structure merging into the wall surface — a minor rendering artifact a close viewer would notice."
+  ]
+ },
+ "T01.3.2.rose": {
+  "pass": false,
+  "issues": [
+   "empty: Brief says no people in the bar, but a face appears on the TV mural news report AND framed photos on the shelves show faces of people.",
+   "hand (the woman's left hand): Left hand has a melted/fused appearance; fingers blend together with unclear separation, thumb placement looks off and the knuckle area reads as a blob. Digit count ambiguous due to fusion.",
+   "eyes (the woman): Irises are a bright, saturated yellow-green that appears lit from within, closer to the rejected glowing-iris examples than the approved deep natural colours. Eyes also read somewhat wide and glassy."
+  ],
+  "minor": [
+   "text: The TV news report shows garbled caption text along the bottom."
+  ]
+ },
+ "T01.4.2.alicia": {
+  "pass": false,
+  "issues": [
+   "eyes (the mural woman): Mural woman's irises appear bright amber/light hazel with a luminous, lit-from-within quality and heavy highlights, closer to the rejected glowing-iris examples than the approved deep natural colours."
+  ],
+  "minor": []
+ },
+ "T01.4.2.rose": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "body: Theo's left leg (rear leg on ladder) is bent at an awkward angle with the knee pulled very high relative to the hip, creating an unnatural climbing pose. His torso also appears slightly short against leg length, but within acceptable stylised range.",
+   "limbs: Theo's right foot on the lower ladder rung appears to merge/fuse with the ladder rung and the left foot placement is ambiguous — the rear foot connection to the ankle is poorly defined and looks floating.",
+   "identity: Theo matches reference well (blond hair, face shape, build). The mural face matches the reference woman's red hair, green eyes and freckles well, but the mural woman's jaw is slightly broader and the nose more prominent than the reference — noticeable on close inspection."
+  ]
+ },
+ "T01.4.2.nia": {
+  "pass": false,
+  "issues": [
+   "eyes (the mural woman): Mural woman's irises are bright saturated pale green that appears lit from within, brighter than natural and closer to the rejected glowing-iris examples. Reads as glassy and staring."
+  ],
+  "minor": []
+ },
+ "T01.4.3.alicia": {
+  "pass": false,
+  "issues": [
+   "hand (Theo's right hand): Hand appears small, dark and blurred with poorly defined fingers that blend into an indistinct blob; joints and finger separation not clearly readable."
+  ],
+  "minor": []
+ },
+ "T01.4.3.nia": {
+  "pass": false,
+  "issues": [
+   "eyes (the mural woman): Irises are bright, saturated amber/honey that appear lit from within with strong highlights, closely matching the rejected glowing-iris examples rather than the deep natural tones of the approved set."
+  ],
+  "minor": []
+ },
+ "T01.4.3.rose": {
+  "pass": false,
+  "issues": [
+   "hand (the running man's left hand): Running man's left hand is blurred and partially melted into a blob from motion/low detail; finger separation unclear and shape indistinct.",
+   "eyes (the mural woman): Irises are a bright, saturated yellow-green that reads as glowing and lit from within, closer to the rejected examples than the approved deep natural tones. Eyes also appear slightly wide and staring."
+  ],
+  "minor": []
+ },
+ "OP00.2.1.alicia": {
+  "pass": false,
+  "issues": [
+   "identity: Reference woman has long wavy brown hair; render shows short tousled dark hair and a different, more androgynous face shape. Clear identity mismatch."
+  ],
+  "minor": []
+ },
+ "OP00.2.1.nia": {
+  "pass": false,
+  "issues": [
+   "identity: Reference woman has dark skin and long braided hair; render shows a light-skinned woman with loose brown hair. Does not match."
+  ],
+  "minor": [
+   "brief: Matches bedroom, gasp, hand at chest, phone lit on pillow; but light is purple/pink dusk rather than clearly dawn morning. Odd green lens-flare dots scattered on face and scene."
+  ]
+ },
+ "OP00.2.1.rose": {
+  "pass": false,
+  "issues": [
+   "identity: Reference shows a woman with red/ginger bob hair; render shows dark brown wavy hair, different face shape. Not the same person."
+  ],
+  "minor": []
+ },
+ "OP00.7.2.rose": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "limbs: Left hand (viewer's right) appears slightly enlarged and the fingers lack individual knuckle definition compared to right hand, giving a subtle bloated quality a player would notice on close inspection."
+  ]
+ },
+ "OP00.7.2.alicia": {
+  "pass": false,
+  "issues": [
+   "hand (the woman's left hand): Primary left hand shows four fingers plus thumb, but the ring/little finger region appears fused and the finger spacing/length is unnatural. A second hand (thumb side) at lower left is partially melted/blurred into the arm, making digit boundaries indistinct.",
+   "eyes (the woman): Irises are a bright, saturated amber-green that appears lit from within and brighter/more saturated than natural eyes, matching the rejected glowing-iris examples rather than the deep natural colours of the approved set. The heavy green cast across the face amplifies the glowing effect."
+  ],
+  "minor": []
+ },
+ "OP00.7.2.nia": {
+  "pass": false,
+  "issues": [
+   "hand (the woman's left hand): Primary hand shows four fingers plus thumb, but finger proportions look slightly off. A second hand/thumb intrudes at lower left with an unnaturally positioned thumb blending oddly, creating confusing overlapping anatomy.",
+   "eyes (the woman): Irises are bright, saturated yellow-green and appear lit from within, with a strong green glow cast across the eye area. This matches the rejected glowing-iris examples rather than the deep natural colours of the approved set. Eyes also read somewhat glassy and staring.",
+   "eyes (woman): Irises display strong internal luminosity — the left eye in particular has a bright green glow bloom (visible lens-flare-style highlight bleeding across the cheek) making the iris look lit from within rather than naturally reflecting ambient light. The iris colour reads as vivid glowing green, far closer to the rejected examples than the approved deep grey-green reference for Kai. Additionally, the two irises show a slight colour/saturation mismatch under the asymmetric green light hit, and the overall wet-glossy skin with the unnatural green bloom gives a glassy, doll-like quality that players will immediately notice."
+  ],
+  "minor": []
+ },
+ "OP00.7.1.alicia": {
+  "pass": false,
+  "issues": [
+   "proportions (the woman): head too big for the body: only 4.1 head-heights tall (an adult is about 7-8)",
+   "proportions (Daniel): head too big for the body: only 3.9 head-heights tall (an adult is about 7-8)",
+   "proportions (woman): head too big for the body: only 4.5 head-heights tall (an adult is about 7-8)"
+  ],
+  "minor": [
+   "body: The woman's legs appear slightly elongated under the short dress, but acceptable for idealised style.",
+   "brief: Woman wears a blanket-like wrap but is looking at Daniel, not up at the sky; otherwise matches rooftop, fairy lights, skyline, green sky."
+  ]
+ },
+ "OP00.7.1.rose": {
+  "pass": false,
+  "issues": [
+   "proportions (Daniel): head too big for the body: only 5.0 head-heights tall (an adult is about 7-8)"
+  ],
+  "minor": []
+ },
+ "OP00.7.1.nia": {
+  "pass": false,
+  "issues": [
+   "proportions (the woman): head too big for the body: only 3.7 head-heights tall (an adult is about 7-8)",
+   "proportions (the man): head too big for the body: only 4.1 head-heights tall (an adult is about 7-8)"
+  ],
+  "minor": [
+   "body: The woman's legs appear slightly short relative to her torso and the standing disc under her feet looks odd.",
+   "identity: Woman's braided hairstyle matches reference, but she is barefoot on a pedestal disc rather than wearing boots; Daniel matches reference well."
+  ]
+ },
+ "OP00.N2.alicia": {
+  "pass": false,
+  "issues": [
+   "hand (the woman's left hand): Left hand in a pinching pose; the fingers are oddly short and thick, the thumb/finger arrangement reads as fused or stubby, and the knuckle-to-tip proportions look wrong, giving a melted blob impression."
+  ],
+  "minor": []
+ },
+ "OP00.N2.rose": {
+  "pass": false,
+  "issues": [
+   "hand (the man's hand (raised)): Man's curled hand reads as a melted blob; fingers fuse together with unclear joints and an ambiguous thumb, and the pinched grip looks anatomically muddled."
+  ],
+  "minor": [
+   "identity: Woman's hair in render is darker brown/wavy and shorter-styled; reference shows brighter ginger-red bob. Hair color and tone differ noticeably."
+  ]
+ },
+ "OP00.N2.nia": {
+  "pass": false,
+  "issues": [
+   "identity: The woman does not match the reference: reference shows a Black woman with long braided hair; render shows a light-skinned person with short dark tousled hair and does not read clearly as female.",
+   "brief: Woman wears a wool coat/sweater, not a blanket; the other figure is standing/leaning, not clearly kneeling. Aurora and glitch present.",
+   "hand (the man's left hand): Man's hand gripping/curled; thumb and fingers appear clustered and partly fused with an oddly short, blob-like thumb and unclear finger separation. Joints and digit count are ambiguous, reading as anatomically off."
+  ],
+  "minor": []
+ },
+ "HUB00.1.2.alicia": {
+  "pass": false,
+  "issues": [
+   "proportions (the woman): head too big for the body: only 4.0 head-heights tall (an adult is about 7-8)"
+  ],
+  "minor": [
+   "identity: Woman resembles reference reasonably; man's face is somewhat generic but close to Daniel's hairstyle and features.",
+   "brief: Daniel kneels with open ring box correctly, but the woman is not running toward a stairwell door and wears a camel coat, not a falling wool blanket; no visible door."
+  ]
+ },
+ "HUB00.1.2.nia": {
+  "pass": false,
+  "issues": [
+   "hand (the man's right hand): Resting hand on knee shows soft, undefined fingers with blurred/melted knuckle separation; fingertips lack clear definition and the fingers blend together in a slightly blobby way.",
+   "proportions (the woman): head too big for the body: only 4.3 head-heights tall (an adult is about 7-8)",
+   "proportions (the woman): legs too short: 33% of height (about 45-50% is natural)"
+  ],
+  "minor": [
+   "brief: Daniel kneels on one knee with open ring box (good), but the woman is calmly walking, not running toward a stairwell door; no door visible and blanket is held over arm, not falling off shoulders."
+  ]
+ },
+ "HUB00.1.2.rose": {
+  "pass": false,
+  "issues": [
+   "hand (the woman's left hand holding blanket): Woman's hand gripping blanket; fingers appear partly fused and oddly short, with a melted/blobby look at the fingertips. Thumb placement and joint definition are unclear and unnatural.",
+   "proportions (the woman): head too big for the body: only 4.8 head-heights tall (an adult is about 7-8)",
+   "proportions (the woman): legs too short: 33% of height (about 45-50% is natural)"
+  ],
+  "minor": [
+   "brief: Rooftop at night with aurora, Daniel kneeling with open ring box, and woman present are shown; however she walks calmly rather than running toward a stairwell door, and the blanket is draped over her arm rather than falling off her shoulders, and no stairwell door is visible."
+  ]
+ },
+ "HUB00.3.1.alicia": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "brief: Woman sits against a closed door with knees up, but the dominant lighting is purple/magenta rather than green aurora, and no skylight is suggested."
+  ]
+ },
+ "HUB00.3.1.nia": {
+  "pass": false,
+  "issues": [
+   "identity: The seated woman does not match the reference: reference has long braided ponytail, denim jacket, white top, black jeans and boots; render shows short braids, beige coat, skirt and flats.",
+   "brief: Brief calls for the woman sitting against a closed door with knees up, breathing hard, foreground figure; instead a man dominates the frame and the woman sits mid-floor beside furniture, not against a door with knees up.",
+   "eyes (the woman): Only the top of the head and forehead are visible; the eyes are cropped out of frame and cannot be assessed."
+  ],
+  "minor": []
+ },
+ "HUB00.3.1.rose": {
+  "pass": false,
+  "issues": [
+   "proportions (woman): torso too short: 1.2 head-lengths from chin to hip (about 2.5-3 is natural)"
+  ],
+  "minor": []
+ },
+ "HUB00.3.2.nia": {
+  "pass": false,
+  "issues": [
+   "proportions (woman): torso too short: 0.8 head-lengths from chin to hip (about 2.5-3 is natural)"
+  ],
+  "minor": []
+ },
+ "HUB00.3.2.alicia": {
+  "pass": false,
+  "issues": [
+   "brief: Brief states the woman sits against a door alone with a green-gold spark peeling from her chest; instead she stands beside a man, and the spark hovers between the two, not at her eye level. Pose, solo framing, and door setting are all wrong."
+  ],
+  "minor": []
+ },
+ "HUB00.3.2.rose": {
+  "pass": false,
+  "issues": [
+   "brief: The woman is standing beside a man and smiling at the viewer, not sitting against a door staring; the man is not mentioned in the brief, and the spark is between them rather than peeling out of her chest at eye level. Brief action is not depicted."
+  ],
+  "minor": []
+ },
+ "D01.1.1.alicia": {
+  "pass": false,
+  "issues": [
+   "proportions (Daniel): torso too short: 1.1 head-lengths from chin to hip (about 2.5-3 is natural)"
+  ],
+  "minor": [
+   "identity: Woman's hair is lighter/redder and more voluminous than reference; Daniel's reference shows lighter styled hair but render is acceptably close."
+  ]
+ },
+ "D01.1.1.nia": {
+  "pass": false,
+  "issues": [
+   "identity: The woman wears a grey hoodie instead of her reference denim jacket/white tee; Daniel's reference is grey tee and grey pants but navy hoodie and jeans are required by brief, which matches brief but not his reference outfit — faces/hair are reasonable matches.",
+   "proportions (Daniel): torso too short: 0.8 head-lengths from chin to hip (about 2.5-3 is natural)"
+  ],
+  "minor": []
+ },
+ "D01.1.1.rose": {
+  "pass": false,
+  "issues": [
+   "limbs: A disembodied foot/white sneaker and leg appears near the woman's feet behind the man, not connecting to any body; also a stray white shoe/leg beneath the box at lower left.",
+   "proportions (the man): torso too short: 0.7 head-lengths from chin to hip (about 2.5-3 is natural)"
+  ],
+  "minor": []
+ },
+ "D01.2.1.rose": {
+  "pass": false,
+  "issues": [
+   "identity: The seated woman has red hair matching Gwen's reference, but she should be the plain woman (ref image 3, blond bob). Gwen (blond bob, gold streak) is the one at the mirror, so the red-haired seated woman does not match either reference correctly; the woman's identity is wrong.",
+   "single: Image is split into a collage: Gwen appears twice (full-length at mirror top-left and a close-up top-right panel), violating single continuous picture.",
+   "hand (Gwen's right hand (close-up panel)): Fingers appear elongated and the finger spacing/webbing looks off; the ring/pinky area reads slightly fused with unnatural lengths near the collarbone.",
+   "hand (the seated woman's hands (holding phone)): Both hands holding phone show too many finger segments/overlapping digits; finger count and joints are confused, reading as extra or fused fingers.",
+   "single: The image is clearly a composite/collage: there are two inset panels (a top-right close-up of Gwen and a bottom-right panel of the red-haired woman on the bed) overlaid on the main scene. This is not one continuous picture — it is split into panels and Gwen appears twice."
+  ],
+  "minor": [
+   "body: Gwen's standing figure has slightly elongated torso/arms relative to her short lower body, but acceptable."
+  ]
+ },
+ "D01.3.2.alicia": {
+  "pass": false,
+  "issues": [
+   "proportions (the man): head too big for the body: only 4.2 head-heights tall (an adult is about 7-8)",
+   "proportions (the woman): head too big for the body: only 4.1 head-heights tall (an adult is about 7-8)"
+  ],
+  "minor": [
+   "identity: Woman matches reference reasonably. Daniel's reference shows a softer, rounder youthful face with lighter styling; render shows a more mature angular face, a moderate deviation."
+  ]
+ },
+ "D01.2.1.nia": {
+  "pass": false,
+  "issues": [
+   "identity: The woman who should be present (Image 2, dark-skinned with braids and denim jacket) does not appear at all; only Gwen is shown, duplicated.",
+   "single: Image is split into panels/collage and Gwen appears three times.",
+   "brief: The upset woman on the other bed is missing; instead Gwen appears multiple times, and there is only one bed shown.",
+   "single: The image is clearly a collage: it contains at least three separate panels (main large scene, top-right close-up inset, and a smaller bedroom inset). Gwen also appears in multiple panels, violating the single-continuous-image requirement."
+  ],
+  "minor": []
+ },
+ "D01.4.1.alicia": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "body: The man's suit jacket is visibly oversized (per brief intention), but his torso appears slightly elongated relative to leg length. The woman's legs look slightly short relative to her torso, possibly due to coat length masking the knee line.",
+   "limbs: The woman's left arm is not visible at all and appears absent or fully hidden behind her body/coat in an unnatural way; her right arm holding the bag looks slightly stiff and disconnected at the shoulder junction.",
+   "identity: Woman matches reference reasonably (wavy brown hair, hoop earrings, necklace, similar facial structure). Daniel's hair is longer and swept differently than the reference (reference shows shorter, neater cut); face shape is acceptable but hair is a noticeable deviation.",
+   "brief: Characters are standing side by side correctly, but the brief specifies 'not quite looking at each other' — the woman is looking toward the camera/viewer and the man slightly away, which only partially conveys awkward avoidance. The formal dance-floor string-light atmosphere is well captured. No visible dancing couples in background to reinforce 'slow song / couples pair off' context.",
+   "hand (woman's right hand (holding bag)): Four fingers are clearly visible (index through pinky); the thumb appears tucked behind or merged into the bag strap/edge rather than naturally wrapping around it. The visible fingers look plausible in length and separation, but the thumb's absence from view combined with a slightly stiff, flat curl raises a minor anatomical concern — it reads as potentially fused or hidden unnaturally rather than a clean grip pose. No gross extra or melted digits detected."
+  ]
+ },
+ "D01.2.1.alicia": {
+  "pass": false,
+  "issues": [
+   "body: Gwen (left standing figure) has an extremely elongated torso and oversized upper body relative to her legs; proportions appear distorted and larger than the scene.",
+   "identity: The seated woman has brown hair and matches Gwen's reference (bob/blond) poorly; actually the two standing portraits are both Gwen, but the brown-haired woman does not match her reference (she should have long wavy brown hair, which roughly matches, but Gwen's blond bob only appears, no clear match of the woman reference).",
+   "single: Image is split into panels: a large left panel, an upper-right close-up, and a lower-right panel, with Gwen appearing twice.",
+   "hand (Gwen's right hand (upper-right panel)): Fingers appear flat and oddly proportioned; the phone held to the face looks translucent/fused with fingers, and finger spacing/lengths read as waxy and unnatural.",
+   "hand (the woman's hands with phone): Two hands gripping phone show too many visible digits clustered together; fingers appear fused/overlapping in a blobby mass with unclear separation.",
+   "single: The image is a composite/collage: the main scene occupies the left ~65% and there are two inset panels on the right (a close-up bust of Gwen and a mid-shot of the woman on the bed). This is not one continuous picture — it is a multi-panel layout. Gwen also effectively appears twice (main view and inset)."
+  ],
+  "minor": []
+ },
+ "D01.3.2.nia": {
+  "pass": false,
+  "issues": [
+   "proportions (the man): head too big for the body: only 4.0 head-heights tall (an adult is about 7-8)",
+   "proportions (the woman): head too big for the body: only 3.8 head-heights tall (an adult is about 7-8)"
+  ],
+  "minor": [
+   "identity: Woman's hair matches braided style but reference shows a denim jacket outfit; man resembles Daniel well."
+  ]
+ },
+ "D01.4.1.rose": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "body: The woman's torso appears slightly short relative to her leg length, making her upper body feel compressed. Daniel's proportions are largely acceptable given the 'slightly too-big suit' brief intent.",
+   "limbs: The woman's left arm is not visible at all and her right arm is partially obscured by the bag in a way that makes it hard to confirm a natural hang. Daniel's left hand/arm disappears behind his body without a natural silhouette. No extra limbs detected.",
+   "identity: The woman's outfit differs from reference: reference shows a sage green cardigan over a white top with a cream pleated skirt; render shows a camel overcoat over a ribbed knit dress with a crossbody bag — hair colour and style match well. Daniel's face, hair colour and style match the reference adequately; outfit change to charcoal suit is per brief.",
+   "brief: Scene captures the string-light evening venue and the two characters standing side by side, but they are not quite 'awkward' — they are standing fairly comfortably and Daniel is looking toward the woman rather than away. No visible dance floor or other couples pairing off. The 'slow song' atmosphere is partially conveyed by the lighting but the social dynamic of the brief is weakly expressed."
+  ]
+ },
+ "D01.3.2.rose": {
+  "pass": false,
+  "issues": [
+   "proportions (Daniel): head too big for the body: only 4.2 head-heights tall (an adult is about 7-8)",
+   "proportions (the woman): head too big for the body: only 4.1 head-heights tall (an adult is about 7-8)",
+   "proportions (Woman): head too big for the body: only 4.8 head-heights tall (an adult is about 7-8)"
+  ],
+  "minor": []
+ },
+ "D01.5.1.nia": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "limbs: The woman's left arm/hand is not visible and appears tucked or hidden in an ambiguous way beneath the draped jacket; the man's left arm hangs but his left hand is partially obscured at frame edge. No extra limbs, but the woman's right arm connection under the jacket lapel looks slightly merged with the jacket fabric.",
+   "identity: Daniel matches reference well (face shape, dark side-swept hair, slim build). The woman matches reference face shape and box braids, but in the render her braids are worn long and loose down her back whereas the reference shows them typically pulled back; earrings are present (consistent). Overall recognisable but braid styling differs from reference.",
+   "brief: Night college quad with iron lamp posts and two characters walking and smiling is well-realised. However, the jacket draped over the woman's shoulders reads as her own oversized blazer rather than clearly Daniel's charcoal suit jacket placed on top of her outfit — the colour is a medium charcoal/dark grey which is close but the transition from her beige knit dress underneath is ambiguous. The 'loosened tie' is present. Setting and mood match well overall."
+  ]
+ },
+ "D01.5.1.alicia": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "brief: Overall scene matches well: night quad, lamp posts, Daniel in white shirt and loosened tie, jacket draped over woman's shoulders, walking close and smiling. However, the path beneath them appears to be grass lawn rather than a clearly defined 'lawn path', and the quad setting reads more as a park than a college quad. Additionally the woman appears to be wearing a long camel coat of her own rather than the jacket clearly sitting as a draped blazer only — the garment reads ambiguously. These are minor scene-dressing issues a player would notice but would not necessarily break immersion."
+  ]
+ },
+ "D01.4.1.nia": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "body: Daniel's suit reads as slightly large/boxy (intentional per brief), but his torso appears marginally long relative to leg length. The woman's legs appear slightly short relative to her torso. Both are noticeable but do not break immersion severely.",
+   "identity: Daniel matches reference well (face shape, dark hair, Asian features). The woman matches reference in hair style (long box braids in ponytail) and face shape, but her outfit (camel coat over ribbed dress with loafers) differs entirely from the reference casual denim-and-black-jeans look — acceptable for a formal event context, though earring detail is consistent. Identity is recognisable. No major identity failure.",
+   "brief: Setting reads more like an empty event hall or gallery than a lively student union formal with couples on a dance floor. No other couples or dancers are visible in the background, reducing the 'slow song starts and couples pair off' atmosphere. The two characters are side by side but are actively looking at each other rather than 'not quite looking at each other' as briefed — this contradicts the awkward-avoidance mood. String lights are present and appropriate."
+  ]
+ },
+ "D01.5.1.rose": {
+  "pass": true,
+  "issues": [],
+  "minor": [
+   "body: The woman's torso appears slightly short relative to her legs; her head-to-body ratio is marginally large compared to Daniel's, noticeable in the side-by-side composition.",
+   "limbs: Daniel's left arm/hand is not visible at all — it appears to be hidden behind the woman or absent; in a walking pose where both arms should be loosely visible, one disappearing entirely is noticeable.",
+   "brief: Overall scene matches well: night college quad, iron lamp posts, Daniel in white shirt and loosened tie, woman with jacket over shoulders, walking close and smiling. However the jacket draped over the woman reads as her wearing a blazer normally rather than clearly draped over both shoulders of her existing outfit, which slightly loses the romantic 'gentleman's jacket' narrative beat."
+  ]
+ },
+ "T01.3.1.alicia": {
+  "pass": true,
+  "issues": [],
+  "minor": []
+ },
+ "T01.3.1.nia": {
+  "pass": true,
+  "issues": [],
+  "minor": []
+ },
+ "T01.3.1.rose": {
+  "pass": false,
+  "issues": [
+   "hand (the woman's hands (clasped in lap)): The hands are clasped in the lap behind the glass; almost no fingers are clearly visible and the form reads as a soft, melted blob with no distinguishable, well-defined digits or natural joints."
+  ],
+  "minor": [
+   "text: Faint illegible text appears on a framed poster in the background.",
+   "hand (Theo's right hand on table): Five digits present with natural lengths and joints, overall plausible pose on the table. However, there is an odd green/teal discoloration patch on the back of the hand that reads as a texture/rendering artifact."
+  ]
+ },
+ "T01.1.1.alicia": {
+  "pass": false,
+  "issues": [
+   "proportions (the woman): head too big for the body: only 3.8 head-heights tall (an adult is about 7-8)",
+   "proportions (the woman): torso too short: 1.0 head-lengths from chin to hip (about 2.5-3 is natural)",
+   "proportions (the man (Connor)): head too big for the body: only 3.3 head-heights tall (an adult is about 7-8)",
+   "proportions (the man (Connor)): legs too short: 32% of height (about 45-50% is natural)"
+  ],
+  "minor": []
+ },
+ "T01.1.1.nia": {
+  "pass": false,
+  "issues": [
+   "identity: The woman's reference shows a Black woman with long box braids; the render shows a light-skinned woman with short brown hair, completely different person.",
+   "proportions (the woman): head too big for the body: only 4.2 head-heights tall (an adult is about 7-8)",
+   "proportions (the woman): torso too short: 1.2 head-lengths from chin to hip (about 2.5-3 is natural)",
+   "proportions (the man (Connor)): head too big for the body: only 3.7 head-heights tall (an adult is about 7-8)"
+  ],
+  "minor": []
+ },
+ "K01.1.1.alicia": {
+  "pass": true,
+  "issues": [],
+  "minor": []
+ },
+ "T01.1.1.rose": {
+  "pass": false,
+  "issues": [
+   "hand (the man's hands): Man's both hands holding phone; finger count and arrangement look confused, fingers appear fused/overlapping unnaturally around the device with unclear knuckle placement.",
+   "proportions (the man): head too big for the body: only 4.9 head-heights tall (an adult is about 7-8)"
+  ],
+  "minor": [
+   "identity: Woman's hair is brown here but reddish/auburn in reference; otherwise close. Connor matches reasonably."
+  ]
+ },
+ "K01.1.4.alicia": {
+  "pass": false,
+  "issues": [
+   "brief: Woman at window from behind is correct, but across the street are tall modern buildings in daylight, not a huge dark house with all-black windows, and it is not clearly evening."
+  ],
+  "minor": [
+   "identity: Reference has brunette wavy hair; render shows red/auburn hair, so hair color differs."
+  ]
+ },
+ "K01.1.4.nia": {
+  "pass": false,
+  "issues": [
+   "brief: Scene is a daytime-lit dining room; across the street are pale/light grey buildings, not a huge dark modern house with every window black. Lighting reads as dusk at best, not clearly evening."
+  ],
+  "minor": []
+ },
+ "K01.1.4.rose": {
+  "pass": false,
+  "issues": [
+   "brief: She faces back but is turned toward the viewer, not looking out the window; and the view outside is a lit cityscape, not a huge dark modern house with black windows. A faceless mannequin-like figure also appears outside the window."
+  ],
+  "minor": []
+ },
+ "K01.1.1.nia": {
+  "pass": false,
+  "issues": [
+   "eyes: Several seated guests in the middle of the table have warped, melted or asymmetric eyes; some faces are indistinct.",
+   "face: Central seated figures show distorted facial proportions and smeared features typical of crowd AI artifacts.",
+   "hand (the foreground right man's hand): Hand on plate shows distorted finger lengths and ambiguous joint structure; fingers appear partly fused/melted with unclear separation.",
+   "proportions (the standing woman in doorway): head too big for the body: only 3.7 head-heights tall (an adult is about 7-8)",
+   "proportions (the standing woman in doorway): legs too short: 12% of height (about 45-50% is natural)"
+  ],
+  "minor": [
+   "limbs: Overlapping seated guests have ambiguous arm/hand placement that is hard to attribute to one body.",
+   "hand (the foreground left man's hand): Fist resting on table; knuckles and finger segmentation look slightly soft and merged, but overall plausible closed-hand pose."
+  ]
+ },
+ "K01.1.1.rose": {
+  "pass": false,
+  "issues": [
+   "proportions (standing woman in doorway): head too big for the body: only 3.6 head-heights tall (an adult is about 7-8)",
+   "proportions (standing woman in doorway): torso too short: 1.2 head-lengths from chin to hip (about 2.5-3 is natural)"
+  ],
+  "minor": [
+   "identity: Standing woman matches red hair and green attire, but her hairstyle is longer and wavier than the reference bob, and outfit is a wrap dress rather than cardigan/skirt."
+  ]
+ }
+}
